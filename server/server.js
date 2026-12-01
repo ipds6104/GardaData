@@ -71,6 +71,7 @@ const phenomenaRoutes = require('./routes/phenomena');
 const laporanRoutes = require('./routes/laporan');
 const kbliRoutes = require('./routes/kbli');
 const kbjiRoutes = require('./routes/kbji');
+const pendidikanRoutes = require('./routes/pendidikan');
 const analyticsRoutes = require('./routes/analytics');
 const mitraRoutes = require('./routes/mitra');
 const pengolahanRoutes = require('./routes/pengolahan');
@@ -83,6 +84,7 @@ app.use('/api/phenomena', phenomenaRoutes);
 app.use('/api/laporan', laporanRoutes);
 app.use('/api/kbli', kbliRoutes);
 app.use('/api/kbji', kbjiRoutes);
+app.use('/api/pendidikan', pendidikanRoutes);
 app.use('/api/analytics', analyticsRoutes);
 app.use('/api/mitra', mitraRoutes);
 

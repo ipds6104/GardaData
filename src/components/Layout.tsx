@@ -2,7 +2,7 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { LogOut, Settings, BookOpenCheck, Briefcase, User, Menu, X, Home, BookOpen, Map, FileEdit, Users, TrendingUp, 
   MonitorPlay, Ruler, Search, Moon, Bell, Activity, Database, WifiOff, RefreshCw, 
   MapPin, ScanLine, Award, ChevronLeft, ChevronRight, HelpCircle, Sun, Palette, Sparkles,
-  Maximize2, Minimize2, Calculator, BarChart3, ShieldCheck
+  Maximize2, Minimize2, Calculator, BarChart3, ShieldCheck, GraduationCap
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { useAuth, isAhmadAuliaUser } from '../lib/auth';
@@ -159,7 +159,8 @@ export const Layout: React.FC<LayoutProps> = ({ children, currentPage = 'landing
       currentPage === 'peta-responden-se2026' || 
       currentPage === 'rasionalitas-ntb' ||
       currentPage === 'kbli-2025' ||
-      currentPage === 'kbji-2014'
+      currentPage === 'kbji-2014' ||
+      currentPage === 'kode-pendidikan'
     ) {
       setIsSidebarCollapsed(true);
     }
@@ -170,6 +171,9 @@ export const Layout: React.FC<LayoutProps> = ({ children, currentPage = 'landing
     ...((user?.role === 'admin' || user?.role === 'petugas' || user?.role === 'petugas_pengolahan') ? [
       { id: 'kbli-2025', title: 'KBLI 2025', desc: 'Klasifikasi Baku Lapangan Usaha Indonesia 2025 standar BPS', keywords: ['kbli', 'kbli 2025', 'konsep', 'definisi', 'lapangan usaha', 'se2026', 'sektor', 'industri'] },
       { id: 'kbji-2014', title: 'KBJI 2026', desc: 'Klasifikasi Baku Jabatan Indonesia 2026 konsep dan definisi tugas', keywords: ['kbji', 'kbji 2026', 'jabatan', 'pekerjaan', 'profesi', 'tugas', 'fungsi', 'mempawah'] }
+    ] : []),
+    ...((user?.role && user.role !== 'tamu') ? [
+      { id: 'kode-pendidikan', title: 'Kode Pendidikan', desc: 'Klasifikasi Kode Pendidikan Menurut Bidang Studi Sakernas Agustus 2025', keywords: ['pendidikan', 'kode pendidikan', 'jurusan', 'prodi', 'sma', 'smk', 'kuliah', 'sarjana', 'diploma', 'toga'] }
     ] : []),
     { id: 'imputation', title: 'Imputasi Susenas-Seruti', desc: 'Panduan nilai imputasi lapangan', keywords: ['imputasi', 'susenas', 'seruti', 'nilai', 'batas'] },
     { id: 'infrastructure', title: 'Infrastruktur Desa', desc: 'Monitoring infrastruktur pendukung desa', keywords: ['infrastruktur', 'desa', 'fasilitas', 'pasar', 'sekolah'] },
@@ -239,6 +243,9 @@ export const Layout: React.FC<LayoutProps> = ({ children, currentPage = 'landing
         ...((user?.role === 'admin' || user?.role === 'petugas' || user?.role === 'petugas_pengolahan') ? [
           { id: 'kbli-2025', label: 'KBLI 2025', icon: BookOpenCheck },
           { id: 'kbji-2014', label: 'KBJI 2026', icon: Briefcase }
+        ] : []),
+        ...((user?.role && user.role !== 'tamu') ? [
+          { id: 'kode-pendidikan', label: 'Kode Pendidikan', icon: GraduationCap }
         ] : []),
         { id: 'imputation', label: 'Imputasi Susenas-Seruti', icon: FileEdit },
         { id: 'infrastructure', label: 'Infrastruktur Desa', icon: Map },

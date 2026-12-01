@@ -1,0 +1,4460 @@
+{
+  "source": "Data kode pendidikan.pdf",
+  "title": "III. KODE PENDIDIKAN MENURUT BIDANG STUDI",
+  "document": "SAKERNAS AGUSTUS 2025",
+  "extraction_method": "pymupdf4llm (marker-compatible PDF extraction)",
+  "sections": [
+    {
+      "kode_bagian": "A",
+      "nama_bidang_studi": "A. PENDIDIKAN MENENGAH: SMA/MA",
+      "tipe_tabel": "hierarki",
+      "rumpun": [
+        {
+          "nama_rumpun": "Umum",
+          "jurusan": [
+            {
+              "kode": "001",
+              "nama_jurusan": "Matematika dan Ilmu Pengetahuan Alam",
+              "kompetensi_keahlian": [
+                "Fisika",
+                "Biologi",
+                "IPA"
+              ]
+            },
+            {
+              "kode": "002",
+              "nama_jurusan": "Ilmu Pengetahuan Sosial",
+              "kompetensi_keahlian": [
+                "Sosial",
+                "IPS"
+              ]
+            },
+            {
+              "kode": "003",
+              "nama_jurusan": "Bahasa dan Budaya",
+              "kompetensi_keahlian": [
+                "Bahasa dan Budaya"
+              ]
+            },
+            {
+              "kode": "004",
+              "nama_jurusan": "Keagamaan",
+              "kompetensi_keahlian": [
+                "Keagamaan"
+              ]
+            }
+          ]
+        }
+      ],
+      "khusus": [
+        {
+          "kode": "998",
+          "nama": "Lainnya"
+        },
+        {
+          "kode": "999",
+          "nama": "Tidak Tahu"
+        }
+      ]
+    },
+    {
+      "kode_bagian": "B",
+      "nama_bidang_studi": "B. PENDIDIKAN MENENGAH: SMK/MAK",
+      "tipe_tabel": "hierarki",
+      "rumpun": [
+        {
+          "nama_rumpun": "Teknologi dan Rekayasa",
+          "jurusan": [
+            {
+              "kode": "005",
+              "nama_jurusan": "Teknologi Konstruksi dan Properti",
+              "kompetensi_keahlian": [
+                "Konstruksi Gedung, Sanitasi dan Perawatan",
+                "Konstruksi Jalan, Irigasi dan Jembatan",
+                "Bisnis Konstruksi dan Properti",
+                "Desain Pemodelan dan Informasi Bangunan"
+              ]
+            },
+            {
+              "kode": "006",
+              "nama_jurusan": "Teknik Geomatika dan Geospasial",
+              "kompetensi_keahlian": [
+                "Teknik Geomatika",
+                "Informasi Geospasial"
+              ]
+            },
+            {
+              "kode": "007",
+              "nama_jurusan": "Teknik Ketenagalistrikan",
+              "kompetensi_keahlian": [
+                "Teknik Pembangkit Tenaga Listrik",
+                "Teknik Jaringan Tenaga Listrik",
+                "Teknik Instalasi Tenaga Listrik",
+                "Teknik Otomasi Industri",
+                "Teknik Pendinginan dan Tata Udara",
+                "Teknik Tenaga Listrik"
+              ]
+            },
+            {
+              "kode": "008",
+              "nama_jurusan": "Teknik Mesin",
+              "kompetensi_keahlian": [
+                "Teknik Pemesinan",
+                "Teknik Pengelasan",
+                "Teknik Pengecoran Logam",
+                "Teknik Mekanik Industri",
+                "Teknik Perancangan dan Gambar Mesin",
+                "Teknik Fabrikasi Logam dan Manufaktur"
+              ]
+            },
+            {
+              "kode": "009",
+              "nama_jurusan": "Teknologi Pesawat Udara",
+              "kompetensi_keahlian": [
+                "Airframe Power Plant",
+                "Aircraft Machining",
+                "Aircraft Sheet Metal Forming",
+                "Airframe Mechanic",
+                "Aircraft Electricity",
+                "Aviation Electronics",
+                "Electrical Avionics"
+              ]
+            },
+            {
+              "kode": "010",
+              "nama_jurusan": "Teknik Grafika",
+              "kompetensi_keahlian": [
+                "Desain Grafika",
+                "Produksi Grafika"
+              ]
+            },
+            {
+              "kode": "011",
+              "nama_jurusan": "Teknik Instrumentasi Industri",
+              "kompetensi_keahlian": [
+                "Teknik Instrumentasi Logam",
+                "Instrumentasi dan Otomatisasi Proses"
+              ]
+            },
+            {
+              "kode": "012",
+              "nama_jurusan": "Teknik Industri",
+              "kompetensi_keahlian": [
+                "Teknik Pengendalian Produksi",
+                "Teknik Tata Kelola Logistik"
+              ]
+            },
+            {
+              "kode": "013",
+              "nama_jurusan": "Teknologi Tekstil",
+              "kompetensi_keahlian": [
+                "Teknik Pemintalan Serat Buatan",
+                "Teknik Pembuatan Benang",
+                "Teknik Pembuatan Kain",
+                "Teknik Penyempurnaan Tekstil"
+              ]
+            },
+            {
+              "kode": "014",
+              "nama_jurusan": "Teknik Kimia",
+              "kompetensi_keahlian": [
+                "Analisis Pengujian Laboratorium",
+                "Kimia Industri",
+                "Kimia Analisis",
+                "Kimia Tekstil"
+              ]
+            }
+          ]
+        },
+        {
+          "nama_rumpun": "Rumpun/ Bidang Keahlian",
+          "jurusan": [
+            {
+              "kode": "015",
+              "nama_jurusan": "Teknik Otomotif",
+              "kompetensi_keahlian": [
+                "Teknik Kendaraan Ringan Otomotif",
+                "Teknik dan Bisnis Sepeda Motor",
+                "Teknik Alat Berat",
+                "Teknik Bodi Otomotif",
+                "Teknik Ototronik",
+                "Teknik dan Managemen Perawatan Otomotif",
+                "Otomotif Daya dan Konversi Energi"
+              ]
+            },
+            {
+              "kode": "016",
+              "nama_jurusan": "Teknik Perkapalan",
+              "kompetensi_keahlian": [
+                "Konstruksi Kapal Baja",
+                "Konstruksi Kapal Non Baja",
+                "Teknik Pemesinan Kapal",
+                "Teknik Pengelasan Kapal",
+                "Teknik Kelistrikan Kapal",
+                "Desain dan Rancang Bangun Kapal",
+                "Interior Kapal"
+              ]
+            },
+            {
+              "kode": "017",
+              "nama_jurusan": "Teknik Elektronika",
+              "kompetensi_keahlian": [
+                "Teknik Audio Video",
+                "Teknik Elektronika Industri",
+                "Teknik Mekatronika",
+                "Teknik Elektronika Daya dan Komunikasi",
+                "Instrumentasi Medik"
+              ]
+            }
+          ]
+        },
+        {
+          "nama_rumpun": "Energi dan Pertambangan",
+          "jurusan": [
+            {
+              "kode": "018",
+              "nama_jurusan": "Teknik Perminyakan",
+              "kompetensi_keahlian": [
+                "Teknik Produksi Minyak dan Gas",
+                "Teknik Pemboran Minyak dan Gas",
+                "Teknik Pengolahan Minyak, Gas dan Petrokimia"
+              ]
+            },
+            {
+              "kode": "019",
+              "nama_jurusan": "Geologi Pertambangan",
+              "kompetensi_keahlian": [
+                "Geologi Pertambangan"
+              ]
+            },
+            {
+              "kode": "020",
+              "nama_jurusan": "Teknik Energi Terbarukan",
+              "kompetensi_keahlian": [
+                "Teknik Energi Surya, Hidro, dan Angin",
+                "Teknik Energi Biomasa"
+              ]
+            }
+          ]
+        },
+        {
+          "nama_rumpun": "Teknologi Informasi dan Komunikasi",
+          "jurusan": [
+            {
+              "kode": "021",
+              "nama_jurusan": "Teknik Komputer dan Informatika",
+              "kompetensi_keahlian": [
+                "Rekayasa Perangkat Lunak",
+                "Teknik Komputer dan Jaringan",
+                "Multimedia",
+                "Sistem Informatika, Jaringan dan Aplikasi"
+              ]
+            },
+            {
+              "kode": "022",
+              "nama_jurusan": "Teknik Telekomunikasi",
+              "kompetensi_keahlian": [
+                "Teknik Transmisi Telekomunikasi",
+                "Teknik Jaringan Akses Telekomunikasi"
+              ]
+            }
+          ]
+        },
+        {
+          "nama_rumpun": "Kesehatan dan Pekerjaan Sosial",
+          "jurusan": [
+            {
+              "kode": "023",
+              "nama_jurusan": "Keperawatan",
+              "kompetensi_keahlian": [
+                "Asisten Keperawatan"
+              ]
+            },
+            {
+              "kode": "024",
+              "nama_jurusan": "Kesehatan Gigi",
+              "kompetensi_keahlian": [
+                "Dental Asisten"
+              ]
+            },
+            {
+              "kode": "025",
+              "nama_jurusan": "Teknologi Laboratorium Medik",
+              "kompetensi_keahlian": [
+                "Teknologi Laboratorium Medik"
+              ]
+            },
+            {
+              "kode": "026",
+              "nama_jurusan": "Farmasi",
+              "kompetensi_keahlian": [
+                "Farmasi Klinis dan Komunitas",
+                "Farmasi Industri"
+              ]
+            }
+          ]
+        },
+        {
+          "nama_rumpun": "Rumpun/ Bidang Keahlian",
+          "jurusan": [
+            {
+              "kode": "027",
+              "nama_jurusan": "Pekerjaan Sosial",
+              "kompetensi_keahlian": [
+                "Social Care (Keperawatan Sosial)",
+                "Caregiver"
+              ]
+            }
+          ]
+        },
+        {
+          "nama_rumpun": "Agribisnis dan Agroteknologi",
+          "jurusan": [
+            {
+              "kode": "028",
+              "nama_jurusan": "Agribisnis Tanaman",
+              "kompetensi_keahlian": [
+                "Agribisnis Tanaman Pangan dan Hortikultura",
+                "Agribisnis Tanaman Perkebunan",
+                "Pemuliaan dan Perbenihan Tanaman",
+                "Lanskap dan Pertamanan",
+                "Produksi dan Pengelolaan Perkebunan",
+                "Agribisnis Organik Ekologi"
+              ]
+            },
+            {
+              "kode": "029",
+              "nama_jurusan": "Agribisnis Ternak",
+              "kompetensi_keahlian": [
+                "Agribisnis Ternak Ruminansia",
+                "Agribisnis Ternak Unggas",
+                "Industri Peternakan"
+              ]
+            },
+            {
+              "kode": "030",
+              "nama_jurusan": "Kesehatan Hewan",
+              "kompetensi_keahlian": [
+                "Keperawatan Hewan",
+                "Kesehatan dan Reproduksi Hewan"
+              ]
+            },
+            {
+              "kode": "031",
+              "nama_jurusan": "Agribisnis Pengolahan Hasil Pertanian",
+              "kompetensi_keahlian": [
+                "Agribisnis Pengolahan Hasil Pertanian",
+                "Pengawasan Mutu Hasil Pertanian",
+                "Agroindustri"
+              ]
+            },
+            {
+              "kode": "032",
+              "nama_jurusan": "Teknik Pertanian",
+              "kompetensi_keahlian": [
+                "Alat Mesin Pertanian",
+                "Otomatisasi Pertanian"
+              ]
+            },
+            {
+              "kode": "033",
+              "nama_jurusan": "Kehutanan",
+              "kompetensi_keahlian": [
+                "Teknik Inventarisasi dan Pemetaan Hutan",
+                "Teknik Konservasi Sumber Daya Alam",
+                "Teknik Rehabilitas dan Reklamasi Hutan",
+                "Teknologi Produksi Hasil Hutan"
+              ]
+            }
+          ]
+        },
+        {
+          "nama_rumpun": "Kemaritiman",
+          "jurusan": [
+            {
+              "kode": "034",
+              "nama_jurusan": "Pelayaran Kapal Penangkap Ikan",
+              "kompetensi_keahlian": [
+                "Nautika Kapal Penangkap Hutan",
+                "Teknika Kapal Penangkap Hutan"
+              ]
+            },
+            {
+              "kode": "035",
+              "nama_jurusan": "Peklayaran Kapal Niaga",
+              "kompetensi_keahlian": [
+                "Nautika Kapal Niaga",
+                "Teknika Kapal Niaga"
+              ]
+            },
+            {
+              "kode": "036",
+              "nama_jurusan": "Perikanan",
+              "kompetensi_keahlian": [
+                "Agribisnis Perikanan Air Tawar",
+                "Agribisnis Perikanan Air Payau dan Laut",
+                "Agribisnis Ikan Hias",
+                "Agribisnis Rumput Laut",
+                "Industri Perikanan Laut"
+              ]
+            },
+            {
+              "kode": "037",
+              "nama_jurusan": "Pengolahan Hasil Perikanan",
+              "kompetensi_keahlian": [
+                "Agribisnis Pengolahan Hasil Perikanan"
+              ]
+            }
+          ]
+        },
+        {
+          "nama_rumpun": "Bisnis dan Managemen",
+          "jurusan": [
+            {
+              "kode": "038",
+              "nama_jurusan": "Bisnis dan Pemasaran",
+              "kompetensi_keahlian": [
+                "Bisnis Daring dan Pemasaran"
+              ]
+            },
+            {
+              "kode": "039",
+              "nama_jurusan": "Managemen Perkantoran",
+              "kompetensi_keahlian": [
+                "Otomatisasi dan Tata Kelola Perkantoran"
+              ]
+            }
+          ]
+        },
+        {
+          "nama_rumpun": "Rumpun/ Bidang Keahlian",
+          "jurusan": [
+            {
+              "kode": "040",
+              "nama_jurusan": "Akutansi dan Keuangan",
+              "kompetensi_keahlian": [
+                "Akuntansi dan Keuangan Lembaga",
+                "Perbankan dan Keuangan Mikro",
+                "Perbankan Syariah"
+              ]
+            }
+          ]
+        },
+        {
+          "nama_rumpun": "Pariwisata",
+          "jurusan": [
+            {
+              "kode": "041",
+              "nama_jurusan": "Perhotelan dan Jasa Pariwisata",
+              "kompetensi_keahlian": [
+                "Usaha Perjalanan Wisata",
+                "Perhotelan",
+                "Wisata Bahari dan Ekowisata"
+              ]
+            },
+            {
+              "kode": "042",
+              "nama_jurusan": "Kuliner",
+              "kompetensi_keahlian": [
+                "Tata Boga"
+              ]
+            },
+            {
+              "kode": "043",
+              "nama_jurusan": "Tata Kecantikan",
+              "kompetensi_keahlian": [
+                "Tata Kecantikan Kulit dan Rambut",
+                "Spa dan Beauty Therapy"
+              ]
+            },
+            {
+              "kode": "044",
+              "nama_jurusan": "Tata Busana",
+              "kompetensi_keahlian": [
+                "Tata Busana",
+                "Desain Fesyen"
+              ]
+            }
+          ]
+        },
+        {
+          "nama_rumpun": "Seni dan Industri Kreatif",
+          "jurusan": [
+            {
+              "kode": "045",
+              "nama_jurusan": "Seni Rupa",
+              "kompetensi_keahlian": [
+                "Seni Lukis",
+                "Seni Patung",
+                "Desain Komunikasi Visual",
+                "Desain Interior dan Teknik Furnitur",
+                "Animasi"
+              ]
+            },
+            {
+              "kode": "046",
+              "nama_jurusan": "Desain dan Produk Kreatif Kriya",
+              "kompetensi_keahlian": [
+                "Kriya Kreatif Batik dan Tekstil",
+                "Kriya Kreatif Kulit dan Imitasi",
+                "Kriya Kreatif Keramik",
+                "Kriya Kreatif Logam Logam dan Perhiasan",
+                "Kriya Kreatif Kayu dan Rotan"
+              ]
+            },
+            {
+              "kode": "047",
+              "nama_jurusan": "Seni Musik",
+              "kompetensi_keahlian": [
+                "Seni Musik Klasik",
+                "Seni Musik Populer"
+              ]
+            },
+            {
+              "kode": "048",
+              "nama_jurusan": "Seni Tari",
+              "kompetensi_keahlian": [
+                "Seni Tari",
+                "Penataan Tari"
+              ]
+            },
+            {
+              "kode": "049",
+              "nama_jurusan": "Seni Karawitan",
+              "kompetensi_keahlian": [
+                "Seni Karawitan",
+                "Penataan Karawitan"
+              ]
+            },
+            {
+              "kode": "050",
+              "nama_jurusan": "Seni Pedalangan",
+              "kompetensi_keahlian": [
+                "Seni Pedalangan"
+              ]
+            },
+            {
+              "kode": "051",
+              "nama_jurusan": "Seni Teater",
+              "kompetensi_keahlian": [
+                "Pemeranan",
+                "Tata Artistik Teater"
+              ]
+            },
+            {
+              "kode": "052",
+              "nama_jurusan": "Seni Broadcasting dan Film",
+              "kompetensi_keahlian": [
+                "Produksi dan Siaran Program Radio",
+                "Produksi dan Siaran Program Televisi",
+                "Produksi Film dan Program Televisi"
+              ]
+            }
+          ]
+        }
+      ],
+      "khusus": [
+        {
+          "kode": "998",
+          "nama": "Lainnya"
+        },
+        {
+          "kode": "999",
+          "nama": "Tidak Tahu"
+        }
+      ]
+    },
+    {
+      "kode_bagian": "C.1",
+      "nama_bidang_studi": "C. PERGURUAN TINGGI (SWASTA): 1. DI/DII/DIII",
+      "tipe_tabel": "flat",
+      "items": [
+        {
+          "kode": "001",
+          "nama_prodi": "Fisioterapi"
+        },
+        {
+          "kode": "002",
+          "nama_prodi": "Okupasi Terapi"
+        },
+        {
+          "kode": "003",
+          "nama_prodi": "Pengobatan Tradisional"
+        },
+        {
+          "kode": "004",
+          "nama_prodi": "Kesehatan Daerah Terpencil"
+        },
+        {
+          "kode": "005",
+          "nama_prodi": "Teknik Gigi"
+        },
+        {
+          "kode": "006",
+          "nama_prodi": "Manajemen Industri Jasa Makanan Dan Gizi"
+        },
+        {
+          "kode": "007",
+          "nama_prodi": "Keselamatan Kesehatan Kerja"
+        },
+        {
+          "kode": "008",
+          "nama_prodi": "Teknologi Laboratorium Medis"
+        },
+        {
+          "kode": "009",
+          "nama_prodi": "Administrasi Rumah Sakit"
+        },
+        {
+          "kode": "010",
+          "nama_prodi": "Rekam Medis dan Informasi Kesehatan"
+        },
+        {
+          "kode": "011",
+          "nama_prodi": "Keperawatan"
+        },
+        {
+          "kode": "012",
+          "nama_prodi": "Kebidanan"
+        },
+        {
+          "kode": "013",
+          "nama_prodi": "Teknologi Instrumentasi"
+        },
+        {
+          "kode": "014",
+          "nama_prodi": "Teknologi Listrik"
+        },
+        {
+          "kode": "015",
+          "nama_prodi": "Metrologi dan Instrumentasi"
+        },
+        {
+          "kode": "016",
+          "nama_prodi": "Teknik Mesin"
+        },
+        {
+          "kode": "017",
+          "nama_prodi": "Teknik Otomotif"
+        },
+        {
+          "kode": "018",
+          "nama_prodi": "Teknik Sipil"
+        },
+        {
+          "kode": "019",
+          "nama_prodi": "Teknik Sipil Bangunan Gedung"
+        },
+        {
+          "kode": "020",
+          "nama_prodi": "Gambar Arsitektur"
+        },
+        {
+          "kode": "021",
+          "nama_prodi": "Teknologi Kimia"
+        },
+        {
+          "kode": "022",
+          "nama_prodi": "Analis Kimia"
+        },
+        {
+          "kode": "023",
+          "nama_prodi": "Teknik Geomatika"
+        },
+        {
+          "kode": "024",
+          "nama_prodi": "Fisika"
+        },
+        {
+          "kode": "025",
+          "nama_prodi": "Teknik Mineral"
+        },
+        {
+          "kode": "026",
+          "nama_prodi": "Teknik Perminyakan Dan Gas Bumi"
+        },
+        {
+          "kode": "027",
+          "nama_prodi": "Teknik Geologi Terapan"
+        },
+        {
+          "kode": "028",
+          "nama_prodi": "Perencanaan Tata Ruang Wilayah Dan Kota"
+        },
+        {
+          "kode": "029",
+          "nama_prodi": "Survey Pemetaan dan Informasi Geografis"
+        },
+        {
+          "kode": "030",
+          "nama_prodi": "Teknik Perencanaan dan Kota K. Pekalongan"
+        },
+        {
+          "kode": "031",
+          "nama_prodi": "Teknologi Perancangan dan Konstruksi Kapal"
+        },
+        {
+          "kode": "032",
+          "nama_prodi": "Transportasi"
+        },
+        {
+          "kode": "033",
+          "nama_prodi": "Teknologi Pulp dan Kertas"
+        },
+        {
+          "kode": "034",
+          "nama_prodi": "Agroindustri"
+        },
+        {
+          "kode": "035",
+          "nama_prodi": "Supervisor Jaminan Mutu Pangan"
+        },
+        {
+          "kode": "036",
+          "nama_prodi": "Teknologi Hasil Pertanian"
+        },
+        {
+          "kode": "037",
+          "nama_prodi": "Teknologi Produksi dan Pengembangan Masyarakat Pertanian"
+        },
+        {
+          "kode": "038",
+          "nama_prodi": "Teknologi dan Manajemen Produksi Perkebunan"
+        },
+        {
+          "kode": "039",
+          "nama_prodi": "Otomasi Sistem Instrumentasi"
+        },
+        {
+          "kode": "040",
+          "nama_prodi": "Laboratorium Sains"
+        },
+        {
+          "kode": "041",
+          "nama_prodi": "Kimia"
+        },
+        {
+          "kode": "042",
+          "nama_prodi": "Farmasi"
+        },
+        {
+          "kode": "043",
+          "nama_prodi": "Analis Farmasi dan Makanan"
+        },
+        {
+          "kode": "044",
+          "nama_prodi": "Statistika"
+        },
+        {
+          "kode": "045",
+          "nama_prodi": "Penginderaan Jauh dan Sistem Informasi Geografi"
+        },
+        {
+          "kode": "046",
+          "nama_prodi": "Manajemen Agribisnis"
+        },
+        {
+          "kode": "047",
+          "nama_prodi": "Komunikasi"
+        },
+        {
+          "kode": "048",
+          "nama_prodi": "Teknologi Industri Benih"
+        },
+        {
+          "kode": "049",
+          "nama_prodi": "Perencanaan Sumber Daya Lahan"
+        },
+        {
+          "kode": "050",
+          "nama_prodi": "Budidaya Tanaman Pangan"
+        },
+        {
+          "kode": "051",
+          "nama_prodi": "Produksi Ternak"
+        },
+        {
+          "kode": "052",
+          "nama_prodi": "Usaha Budi Daya Ternak"
+        },
+        {
+          "kode": "053",
+          "nama_prodi": "Agribisnis Peternakan"
+        },
+        {
+          "kode": "054",
+          "nama_prodi": "Biologi"
+        },
+        {
+          "kode": "055",
+          "nama_prodi": "Budidaya Kelautan"
+        },
+        {
+          "kode": "056",
+          "nama_prodi": "Teknologi Hasil Perikanan"
+        },
+        {
+          "kode": "057",
+          "nama_prodi": "Budidaya Perikanan"
+        },
+        {
+          "kode": "058",
+          "nama_prodi": "Budidaya Perikanan Kab Lombok Utara"
+        },
+        {
+          "kode": "059",
+          "nama_prodi": "Budidaya Perairan K. Bima"
+        },
+        {
+          "kode": "060",
+          "nama_prodi": "Budidaya Hutan"
+        },
+        {
+          "kode": "061",
+          "nama_prodi": "Konservasi Sumberdaya Hutan"
+        },
+        {
+          "kode": "062",
+          "nama_prodi": "Pengelolaan Hutan"
+        },
+        {
+          "kode": "063",
+          "nama_prodi": "Perkebunan"
+        },
+        {
+          "kode": "064",
+          "nama_prodi": "Kesehatan Hewan"
+        },
+        {
+          "kode": "065",
+          "nama_prodi": "Budidaya Tanaman Perkebunan"
+        },
+        {
+          "kode": "066",
+          "nama_prodi": "Teknik Informatika"
+        },
+        {
+          "kode": "067",
+          "nama_prodi": "Teknik Komputer"
+        },
+        {
+          "kode": "068",
+          "nama_prodi": "Teknologi Informasi"
+        },
+        {
+          "kode": "069",
+          "nama_prodi": "Komputer dan Sistem Informasi"
+        },
+        {
+          "kode": "070",
+          "nama_prodi": "Komputerisasi Akuntansi"
+        },
+        {
+          "kode": "071",
+          "nama_prodi": "Manajemen Administrasi"
+        },
+        {
+          "kode": "072",
+          "nama_prodi": "Bisnis Internasional"
+        },
+        {
+          "kode": "073",
+          "nama_prodi": "Manajemen"
+        },
+        {
+          "kode": "074",
+          "nama_prodi": "Manajemen Perusahaan"
+        },
+        {
+          "kode": "075",
+          "nama_prodi": "Administrasi Keuangan Dan Perbankan"
+        },
+        {
+          "kode": "076",
+          "nama_prodi": "Manajemen Kampus Kab Rembang"
+        },
+        {
+          "kode": "077",
+          "nama_prodi": "Akuntansi"
+        },
+        {
+          "kode": "078",
+          "nama_prodi": "Perpajakan"
+        },
+        {
+          "kode": "079",
+          "nama_prodi": "Administrasi Negara"
+        },
+        {
+          "kode": "080",
+          "nama_prodi": "Administrasi Perkantoran"
+        },
+        {
+          "kode": "081",
+          "nama_prodi": "Kesekretariatan"
+        },
+        {
+          "kode": "082",
+          "nama_prodi": "Administrasi Perpajakan"
+        },
+        {
+          "kode": "083",
+          "nama_prodi": "Administrasi Pertanahan"
+        },
+        {
+          "kode": "084",
+          "nama_prodi": "Hubungan Masyarakat"
+        },
+        {
+          "kode": "085",
+          "nama_prodi": "Jurnalistik"
+        },
+        {
+          "kode": "086",
+          "nama_prodi": "Periklanan Kreatif"
+        },
+        {
+          "kode": "087",
+          "nama_prodi": "Penyiaran Multimedia"
+        },
+        {
+          "kode": "089",
+          "nama_prodi": "Kearsipan"
+        },
+        {
+          "kode": "090",
+          "nama_prodi": "Perpustakaan"
+        },
+        {
+          "kode": "091",
+          "nama_prodi": "Bahasa Inggris"
+        },
+        {
+          "kode": "092",
+          "nama_prodi": "Bahasa Jepang"
+        },
+        {
+          "kode": "093",
+          "nama_prodi": "Bahasa Mandarin"
+        },
+        {
+          "kode": "094",
+          "nama_prodi": "Bahasa Korea"
+        },
+        {
+          "kode": "095",
+          "nama_prodi": "Batik dan Fashion"
+        },
+        {
+          "kode": "096",
+          "nama_prodi": "Kriya Seni"
+        },
+        {
+          "kode": "097",
+          "nama_prodi": "Teknik Pembuatan Tenun Ikat"
+        },
+        {
+          "kode": "098",
+          "nama_prodi": "Desain Komunikasi Visual"
+        },
+        {
+          "kode": "099",
+          "nama_prodi": "Game Animasi"
+        },
+        {
+          "kode": "100",
+          "nama_prodi": "Animasi"
+        },
+        {
+          "kode": "101",
+          "nama_prodi": "Kriya"
+        },
+        {
+          "kode": "102",
+          "nama_prodi": "Karawitan"
+        },
+        {
+          "kode": "103",
+          "nama_prodi": "Tari"
+        },
+        {
+          "kode": "104",
+          "nama_prodi": "Pariwisata"
+        },
+        {
+          "kode": "105",
+          "nama_prodi": "Manajemen Perhotelan"
+        },
+        {
+          "kode": "106",
+          "nama_prodi": "Usaha Perjalanan Wisata"
+        },
+        {
+          "kode": "107",
+          "nama_prodi": "Tata Busana"
+        },
+        {
+          "kode": "108",
+          "nama_prodi": "Tata Boga"
+        },
+        {
+          "kode": "109",
+          "nama_prodi": "Tata Rias"
+        },
+        {
+          "kode": "110",
+          "nama_prodi": "Administrasi Asuransi & Aktuaria"
+        },
+        {
+          "kode": "111",
+          "nama_prodi": "Ekonomika Terapan"
+        },
+        {
+          "kode": "998",
+          "nama_prodi": "Lainnya"
+        },
+        {
+          "kode": "999",
+          "nama_prodi": "Tidak Tahu"
+        }
+      ]
+    },
+    {
+      "kode_bagian": "C.2",
+      "nama_bidang_studi": "C. PERGURUAN TINGGI (SWASTA): 2. DIV",
+      "tipe_tabel": "flat",
+      "items": [
+        {
+          "kode": "001",
+          "nama_prodi": "Fisioterapi"
+        },
+        {
+          "kode": "002",
+          "nama_prodi": "Teknologi Radiologi Pencitraan"
+        },
+        {
+          "kode": "003",
+          "nama_prodi": "Pengobatan Tradisional"
+        },
+        {
+          "kode": "004",
+          "nama_prodi": "Keselamatan Dan Kesehatan Kerja"
+        },
+        {
+          "kode": "005",
+          "nama_prodi": "Manajemen Informasi Kesehatan"
+        },
+        {
+          "kode": "006",
+          "nama_prodi": "Kebidanan"
+        },
+        {
+          "kode": "007",
+          "nama_prodi": "Teknologi Rekayasa Instrumentasi dan Kontrol"
+        },
+        {
+          "kode": "008",
+          "nama_prodi": "Teknik Listrik Industri"
+        },
+        {
+          "kode": "009",
+          "nama_prodi": "Teknologi Rekayasa Elektro"
+        },
+        {
+          "kode": "010",
+          "nama_prodi": "Rekayasa Perancangan Mekanik"
+        },
+        {
+          "kode": "011",
+          "nama_prodi": "Teknologi Rekayasa Mesin"
+        },
+        {
+          "kode": "012",
+          "nama_prodi": "Teknik Otomotif"
+        },
+        {
+          "kode": "013",
+          "nama_prodi": "Teknologi Rekayasa Manufaktur"
+        },
+        {
+          "kode": "014",
+          "nama_prodi": "Teknologi Rekayasa Konversi Energi"
+        },
+        {
+          "kode": "015",
+          "nama_prodi": "Teknik Pengelolaan dan Perawatan Alat Berat"
+        },
+        {
+          "kode": "016",
+          "nama_prodi": "Teknik Sipil"
+        },
+        {
+          "kode": "017",
+          "nama_prodi": "Teknologi Rekayasa Konstruksi Bangunan Air"
+        },
+        {
+          "kode": "018",
+          "nama_prodi": "Teknologi Rekayasa Pelaksanaan Bangunan Sipil"
+        },
+        {
+          "kode": "019",
+          "nama_prodi": "Teknik Pengelolaan dan Pemeliharaan Infrastruktur Sipil"
+        },
+        {
+          "kode": "020",
+          "nama_prodi": "Teknologi Industri Kimia"
+        },
+        {
+          "kode": "021",
+          "nama_prodi": "Teknik Elektronika"
+        },
+        {
+          "kode": "022",
+          "nama_prodi": "Perencanaan Tata Ruang dan Pertanahan"
+        },
+        {
+          "kode": "023",
+          "nama_prodi": "Teknologi Survei dan Pemetaan Dasar"
+        },
+        {
+          "kode": "024",
+          "nama_prodi": "Teknologi Rekayasa Otomasi"
+        },
+        {
+          "kode": "025",
+          "nama_prodi": "Teknologi Rekayasa Konstruksi Perkapalan"
+        },
+        {
+          "kode": "026",
+          "nama_prodi": "Transportasi"
+        },
+        {
+          "kode": "027",
+          "nama_prodi": "Pengembangan Produk Agroindustri"
+        },
+        {
+          "kode": "028",
+          "nama_prodi": "Statistika Bisnis"
+        },
+        {
+          "kode": "029",
+          "nama_prodi": "Sistem Informasi Geografis"
+        },
+        {
+          "kode": "030",
+          "nama_prodi": "Teknologi Produksi Ternak"
+        },
+        {
+          "kode": "031",
+          "nama_prodi": "Pengelolaan Hutan"
+        },
+        {
+          "kode": "032",
+          "nama_prodi": "Teknologi Veteriner"
+        },
+        {
+          "kode": "033",
+          "nama_prodi": "Teknologi Rekayasa Internet"
+        },
+        {
+          "kode": "034",
+          "nama_prodi": "Manajemen Informatika"
+        },
+        {
+          "kode": "035",
+          "nama_prodi": "Informasi dan Humas"
+        },
+        {
+          "kode": "036",
+          "nama_prodi": "Teknologi Rekayasa Perangkat Lunak"
+        },
+        {
+          "kode": "037",
+          "nama_prodi": "Pembangunan Ekonomi Kewilayahan"
+        },
+        {
+          "kode": "038",
+          "nama_prodi": "Keuangan Daerah"
+        },
+        {
+          "kode": "039",
+          "nama_prodi": "Pemasaran Digital"
+        },
+        {
+          "kode": "040",
+          "nama_prodi": "Manajemen dan Penilaian Properti"
+        },
+        {
+          "kode": "041",
+          "nama_prodi": "Perbankan"
+        },
+        {
+          "kode": "042",
+          "nama_prodi": "Akuntansi Perpajakan"
+        },
+        {
+          "kode": "043",
+          "nama_prodi": "Akuntansi Sektor Publik"
+        },
+        {
+          "kode": "044",
+          "nama_prodi": "Tata Boga"
+        },
+        {
+          "kode": "045",
+          "nama_prodi": "Administrasi Keuangan Publik"
+        },
+        {
+          "kode": "046",
+          "nama_prodi": "Administrasi Perkantoran"
+        },
+        {
+          "kode": "047",
+          "nama_prodi": "Demografi dan Pencatatan Sipil"
+        },
+        {
+          "kode": "048",
+          "nama_prodi": "Bisnis Logistik"
+        },
+        {
+          "kode": "049",
+          "nama_prodi": "Administrasi Pemerintahan"
+        },
+        {
+          "kode": "050",
+          "nama_prodi": "Pengelolaan Arsip dan Rekaman Informasi"
+        },
+        {
+          "kode": "051",
+          "nama_prodi": "Bahasa Inggris"
+        },
+        {
+          "kode": "052",
+          "nama_prodi": "Bahasa dan Budaya Tiongkok"
+        },
+        {
+          "kode": "053",
+          "nama_prodi": "Pendidikan Tata Rias Dan Kecantikan"
+        },
+        {
+          "kode": "054",
+          "nama_prodi": "Kepelatihan Olahraga"
+        },
+        {
+          "kode": "055",
+          "nama_prodi": "Tari Sunda"
+        },
+        {
+          "kode": "056",
+          "nama_prodi": "Batik"
+        },
+        {
+          "kode": "057",
+          "nama_prodi": "Keris dan Senjata Tradisional"
+        },
+        {
+          "kode": "058",
+          "nama_prodi": "Desain Mode"
+        },
+        {
+          "kode": "059",
+          "nama_prodi": "Desain Grafis"
+        },
+        {
+          "kode": "060",
+          "nama_prodi": "Animasi"
+        },
+        {
+          "kode": "061",
+          "nama_prodi": "Manajemen Produksi Media"
+        },
+        {
+          "kode": "062",
+          "nama_prodi": "Produksi Film dan Televisi"
+        },
+        {
+          "kode": "063",
+          "nama_prodi": "Penyajian Musik"
+        },
+        {
+          "kode": "064",
+          "nama_prodi": "Televisi Dan Film"
+        },
+        {
+          "kode": "065",
+          "nama_prodi": "Bisnis Perjalanan Wisata"
+        },
+        {
+          "kode": "066",
+          "nama_prodi": "Manajemen Perhotelan"
+        },
+        {
+          "kode": "067",
+          "nama_prodi": "Pariwisata"
+        },
+        {
+          "kode": "068",
+          "nama_prodi": "Bisnis Internasional"
+        },
+        {
+          "kode": "069",
+          "nama_prodi": "Pariwisata Bahari"
+        },
+        {
+          "kode": "070",
+          "nama_prodi": "Tata Busana"
+        },
+        {
+          "kode": "071",
+          "nama_prodi": "Tata Rias dan Kecantikan"
+        },
+        {
+          "kode": "998",
+          "nama_prodi": "Lainnya"
+        },
+        {
+          "kode": "999",
+          "nama_prodi": "Tidak Tahu"
+        }
+      ]
+    },
+    {
+      "kode_bagian": "D.1",
+      "nama_bidang_studi": "D. PERGURUAN TINGGI (NEGERI DAN KEDINASAN): 1. DI/DII/DIII",
+      "tipe_tabel": "flat",
+      "items": [
+        {
+          "kode": "001",
+          "nama_prodi": "Keperawatan"
+        },
+        {
+          "kode": "002",
+          "nama_prodi": "Elektronika Industri"
+        },
+        {
+          "kode": "003",
+          "nama_prodi": "Telekomunikasi"
+        },
+        {
+          "kode": "004",
+          "nama_prodi": "Teknik Listrik"
+        },
+        {
+          "kode": "005",
+          "nama_prodi": "Teknologi Listrik"
+        },
+        {
+          "kode": "006",
+          "nama_prodi": "Teknik Elektronika"
+        },
+        {
+          "kode": "007",
+          "nama_prodi": "Instalasi dan Pemeliharaan Jaringan Listrik"
+        },
+        {
+          "kode": "008",
+          "nama_prodi": "Teknik Mesin"
+        },
+        {
+          "kode": "009",
+          "nama_prodi": "Teknologi Mesin"
+        },
+        {
+          "kode": "010",
+          "nama_prodi": "Teknik Otomotif"
+        },
+        {
+          "kode": "011",
+          "nama_prodi": "Teknik Pendingin Dan Tata Udara"
+        },
+        {
+          "kode": "012",
+          "nama_prodi": "Teknik Konversi Energi"
+        },
+        {
+          "kode": "013",
+          "nama_prodi": "Teknologi Pembuatan Perkakas Presisi"
+        },
+        {
+          "kode": "014",
+          "nama_prodi": "Pemeliharaan Mesin"
+        },
+        {
+          "kode": "015",
+          "nama_prodi": "Teknologi Perancangan Mekanik"
+        },
+        {
+          "kode": "016",
+          "nama_prodi": "Teknologi Pengecoran Logam"
+        },
+        {
+          "kode": "017",
+          "nama_prodi": "Teknologi Perancangan Perkakas Presisi"
+        },
+        {
+          "kode": "018",
+          "nama_prodi": "Mekatronika"
+        },
+        {
+          "kode": "019",
+          "nama_prodi": "Teknologi Manufaktur"
+        },
+        {
+          "kode": "020",
+          "nama_prodi": "Perawatan Alat Berat"
+        },
+        {
+          "kode": "021",
+          "nama_prodi": "Perawatan dan Perbaikan"
+        },
+        {
+          "kode": "022",
+          "nama_prodi": "Pemeliharaan kendaraan Ringan"
+        },
+        {
+          "kode": "023",
+          "nama_prodi": "Teknik Otomotif Elektronika"
+        },
+        {
+          "kode": "024",
+          "nama_prodi": "Operator dan Peralatan Alat Berat"
+        },
+        {
+          "kode": "025",
+          "nama_prodi": "Teknik Alat Berat"
+        },
+        {
+          "kode": "026",
+          "nama_prodi": "Teknik Perawatan dan Perbaikan Mesin"
+        },
+        {
+          "kode": "027",
+          "nama_prodi": "Teknik Sipil"
+        },
+        {
+          "kode": "028",
+          "nama_prodi": "Konstruksi Sipil"
+        },
+        {
+          "kode": "029",
+          "nama_prodi": "Konstruksi Gedung"
+        },
+        {
+          "kode": "030",
+          "nama_prodi": "Teknologi Konstruksi Bangunan Air"
+        },
+        {
+          "kode": "031",
+          "nama_prodi": "Teknologi Konstruksi Jalan dan Jembatan"
+        },
+        {
+          "kode": "032",
+          "nama_prodi": "Konstruksi Pondasi, Beton dan Pengaspalan Jalan"
+        },
+        {
+          "kode": "033",
+          "nama_prodi": "Arsitektur"
+        },
+        {
+          "kode": "034",
+          "nama_prodi": "Teknik Kimia"
+        },
+        {
+          "kode": "035",
+          "nama_prodi": "Analis Kimia"
+        },
+        {
+          "kode": "036",
+          "nama_prodi": "Petro Dan Oleo Kimia"
+        },
+        {
+          "kode": "037",
+          "nama_prodi": "Teknik Kimia Mineral Kampus"
+        },
+        {
+          "kode": "038",
+          "nama_prodi": "Pengelolaan Lingkungan"
+        },
+        {
+          "kode": "039",
+          "nama_prodi": "Teknik Geodesi"
+        },
+        {
+          "kode": "040",
+          "nama_prodi": "Teknik Instrumentasi"
+        },
+        {
+          "kode": "041",
+          "nama_prodi": "Teknologi Pertambangan"
+        },
+        {
+          "kode": "042",
+          "nama_prodi": "Teknik Pertambangan"
+        },
+        {
+          "kode": "043",
+          "nama_prodi": "Teknologi Pengolahan Minyak Dan Gas"
+        },
+        {
+          "kode": "044",
+          "nama_prodi": "Teknologi Geomatika"
+        },
+        {
+          "kode": "045",
+          "nama_prodi": "Teknik Perancangan Dan Konstruksi Kapal"
+        },
+        {
+          "kode": "046",
+          "nama_prodi": "Teknik Permesinan Kapal"
+        },
+        {
+          "kode": "047",
+          "nama_prodi": "Teknik Bangunan Kapal"
+        },
+        {
+          "kode": "048",
+          "nama_prodi": "Teknik Kelistrikan Kapal"
+        },
+        {
+          "kode": "049",
+          "nama_prodi": "Teknik Aeronautika"
+        },
+        {
+          "kode": "050",
+          "nama_prodi": "Teknologi Pemeliharaan Pesawat Udara"
+        },
+        {
+          "kode": "051",
+          "nama_prodi": "Agroindustri"
+        },
+        {
+          "kode": "052",
+          "nama_prodi": "Mekanisasi Pertanian"
+        },
+        {
+          "kode": "053",
+          "nama_prodi": "Tata Air Pertanian"
+        },
+        {
+          "kode": "054",
+          "nama_prodi": "Teknologi Pangan"
+        },
+        {
+          "kode": "055",
+          "nama_prodi": "Produksi Tanaman Pangan"
+        },
+        {
+          "kode": "056",
+          "nama_prodi": "Produksi Tanaman Perkebunan"
+        },
+        {
+          "kode": "057",
+          "nama_prodi": "Teknologi Produksi Ternak Unggas"
+        },
+        {
+          "kode": "058",
+          "nama_prodi": "Agribisnis"
+        },
+        {
+          "kode": "059",
+          "nama_prodi": "Agro Industri"
+        },
+        {
+          "kode": "060",
+          "nama_prodi": "Hortikultura"
+        },
+        {
+          "kode": "061",
+          "nama_prodi": "Teknik Sumberdaya Lahan dan Lingkungan"
+        },
+        {
+          "kode": "062",
+          "nama_prodi": "Budidaya Tanaman Pangan"
+        },
+        {
+          "kode": "063",
+          "nama_prodi": "Produksi Ternak"
+        },
+        {
+          "kode": "064",
+          "nama_prodi": "Paramedik Veteriner"
+        },
+        {
+          "kode": "065",
+          "nama_prodi": "Perikanan Tangkap"
+        },
+        {
+          "kode": "066",
+          "nama_prodi": "Teknologi Penangkapan Ikan"
+        },
+        {
+          "kode": "067",
+          "nama_prodi": "Teknologi Pengolahan Hasil Perikanan"
+        },
+        {
+          "kode": "068",
+          "nama_prodi": "Agribisnis Perikanan"
+        },
+        {
+          "kode": "069",
+          "nama_prodi": "Budidaya Perikanan"
+        },
+        {
+          "kode": "070",
+          "nama_prodi": "Teknologi Budidaya Perikanan"
+        },
+        {
+          "kode": "071",
+          "nama_prodi": "Pengolahan Hasil Hutan"
+        },
+        {
+          "kode": "072",
+          "nama_prodi": "Manajemen Sumber Daya Hutan"
+        },
+        {
+          "kode": "073",
+          "nama_prodi": "Pengelolaan Hutan"
+        },
+        {
+          "kode": "074",
+          "nama_prodi": "Kesehatan Hewan"
+        },
+        {
+          "kode": "075",
+          "nama_prodi": "Pengelolaan Hasil Perkebunan"
+        },
+        {
+          "kode": "076",
+          "nama_prodi": "Pengolahan Hasil Ternak Unggas"
+        },
+        {
+          "kode": "077",
+          "nama_prodi": "Budidaya Perikanan Air Tawar"
+        },
+        {
+          "kode": "078",
+          "nama_prodi": "Budidaya Tanaman Hortikultura"
+        },
+        {
+          "kode": "079",
+          "nama_prodi": "Teknik Informatika"
+        },
+        {
+          "kode": "080",
+          "nama_prodi": "Teknik Komputer"
+        },
+        {
+          "kode": "081",
+          "nama_prodi": "PJJ Teknik Informatika"
+        },
+        {
+          "kode": "082",
+          "nama_prodi": "Pemeliharaan Komputer dan Jaringan"
+        },
+        {
+          "kode": "083",
+          "nama_prodi": "Teknik Komputer dan Jaringan"
+        },
+        {
+          "kode": "084",
+          "nama_prodi": "Manajemen Informatika"
+        },
+        {
+          "kode": "085",
+          "nama_prodi": "Komputerisasi Akuntansi"
+        },
+        {
+          "kode": "086",
+          "nama_prodi": "Manajemen Pemasaran Untuk Warga Negara Berkebutuhan Khusus"
+        },
+        {
+          "kode": "087",
+          "nama_prodi": "Keuangan Dan Perbankan"
+        },
+        {
+          "kode": "088",
+          "nama_prodi": "Akuntansi"
+        },
+        {
+          "kode": "089",
+          "nama_prodi": "Administrasi Bisnis"
+        },
+        {
+          "kode": "090",
+          "nama_prodi": "Penerbitan"
+        },
+        {
+          "kode": "091",
+          "nama_prodi": "Periklanan"
+        },
+        {
+          "kode": "092",
+          "nama_prodi": "Penyiaran"
+        },
+        {
+          "kode": "093",
+          "nama_prodi": "Tata Laksana Studio Produksi"
+        },
+        {
+          "kode": "094",
+          "nama_prodi": "Bahasa Inggris"
+        },
+        {
+          "kode": "095",
+          "nama_prodi": "Desain Produk"
+        },
+        {
+          "kode": "096",
+          "nama_prodi": "Desain Grafis"
+        },
+        {
+          "kode": "097",
+          "nama_prodi": "Teknik Grafika"
+        },
+        {
+          "kode": "098",
+          "nama_prodi": "Teknik Kemasan"
+        },
+        {
+          "kode": "099",
+          "nama_prodi": "Teknologi Multimedia Broadcasting"
+        },
+        {
+          "kode": "100",
+          "nama_prodi": "Penyuntingan Audio dan Video"
+        },
+        {
+          "kode": "101",
+          "nama_prodi": "Fotografi"
+        },
+        {
+          "kode": "102",
+          "nama_prodi": "Ketatalaksanaan Pelayaran Niaga Dan Kepelabuhan"
+        },
+        {
+          "kode": "103",
+          "nama_prodi": "Teknika"
+        },
+        {
+          "kode": "104",
+          "nama_prodi": "Nautika"
+        },
+        {
+          "kode": "105",
+          "nama_prodi": "Usaha Perjalanan Wisata"
+        },
+        {
+          "kode": "106",
+          "nama_prodi": "Perhotelan"
+        },
+        {
+          "kode": "107",
+          "nama_prodi": "Divisi Kamar"
+        },
+        {
+          "kode": "108",
+          "nama_prodi": "Perjalanan Wisata"
+        },
+        {
+          "kode": "109",
+          "nama_prodi": "Tata Boga"
+        },
+        {
+          "kode": "110",
+          "nama_prodi": "Statistika"
+        },
+        {
+          "kode": "998",
+          "nama_prodi": "Lainnya"
+        },
+        {
+          "kode": "999",
+          "nama_prodi": "Tidak Tahu"
+        }
+      ]
+    },
+    {
+      "kode_bagian": "D.2",
+      "nama_bidang_studi": "D. PERGURUAN TINGGI (NEGERI DAN KEDINASAN): 2. DIV",
+      "tipe_tabel": "flat",
+      "items": [
+        {
+          "kode": "001",
+          "nama_prodi": "Gizi Klinik"
+        },
+        {
+          "kode": "002",
+          "nama_prodi": "Rekam Medik"
+        },
+        {
+          "kode": "003",
+          "nama_prodi": "Instrumentasi Dan Kontrol Industri"
+        },
+        {
+          "kode": "004",
+          "nama_prodi": "Teknik Telekomunikasi"
+        },
+        {
+          "kode": "005",
+          "nama_prodi": "Pembangkit Tenaga Listrik"
+        },
+        {
+          "kode": "006",
+          "nama_prodi": "Teknik Multimedia Digital"
+        },
+        {
+          "kode": "007",
+          "nama_prodi": "Teknologi Rekayasa Instalasi Listrik"
+        },
+        {
+          "kode": "008",
+          "nama_prodi": "PJJ Teknik Telekomunikasi"
+        },
+        {
+          "kode": "009",
+          "nama_prodi": "Teknik Mesin Produksi dan Perawatan"
+        },
+        {
+          "kode": "010",
+          "nama_prodi": "Teknologi Rekayasa Manufaktur"
+        },
+        {
+          "kode": "011",
+          "nama_prodi": "Teknik Otomotif Elektronik"
+        },
+        {
+          "kode": "012",
+          "nama_prodi": "Teknik Pendingin dan Tata Udara"
+        },
+        {
+          "kode": "013",
+          "nama_prodi": "Teknik Energi"
+        },
+        {
+          "kode": "014",
+          "nama_prodi": "Teknologi Rekayasa Perancangan Manufaktur"
+        },
+        {
+          "kode": "015",
+          "nama_prodi": "Teknik Konservasi Energi"
+        },
+        {
+          "kode": "016",
+          "nama_prodi": "Teknologi Rekayasa Pembangkit Energi"
+        },
+        {
+          "kode": "017",
+          "nama_prodi": "Teknik Mekatronika"
+        },
+        {
+          "kode": "018",
+          "nama_prodi": "Teknik Perancangan Jalan Dan Jembatan"
+        },
+        {
+          "kode": "019",
+          "nama_prodi": "Teknik KontrukSi Gedung"
+        },
+        {
+          "kode": "020",
+          "nama_prodi": "Teknik Perencanaan Irigasi Dan Rawa"
+        },
+        {
+          "kode": "021",
+          "nama_prodi": "Pengelolaan Pelabuhan Perikanan"
+        },
+        {
+          "kode": "022",
+          "nama_prodi": "Teknik Kimia Produksi Bersih"
+        },
+        {
+          "kode": "023",
+          "nama_prodi": "Teknologi Rekayasa Kimia Industri"
+        },
+        {
+          "kode": "024",
+          "nama_prodi": "Teknologi Rekayasa Sistem Mekanikal Minyak dan Gas"
+        },
+        {
+          "kode": "025",
+          "nama_prodi": "Teknik Elektronika"
+        },
+        {
+          "kode": "026",
+          "nama_prodi": "Teknik Produksi Migas"
+        },
+        {
+          "kode": "027",
+          "nama_prodi": "Teknik Pengolahan Limbah"
+        },
+        {
+          "kode": "028",
+          "nama_prodi": "Teknik Keselamatan Dan Kesehatan Kerja"
+        },
+        {
+          "kode": "029",
+          "nama_prodi": "Desain Kawasan Binaan"
+        },
+        {
+          "kode": "030",
+          "nama_prodi": "Teknik Perancangan dan Konstruksi Mesin"
+        },
+        {
+          "kode": "031",
+          "nama_prodi": "Teknik Perpipaan"
+        },
+        {
+          "kode": "032",
+          "nama_prodi": "Teknik Pengelasan"
+        },
+        {
+          "kode": "033",
+          "nama_prodi": "Teknologi Rekayasa Otomasi"
+        },
+        {
+          "kode": "034",
+          "nama_prodi": "Teknologi Rekayasa Arsitektur Perkapalan"
+        },
+        {
+          "kode": "035",
+          "nama_prodi": "Teknologi Rekayasa Pangan"
+        },
+        {
+          "kode": "036",
+          "nama_prodi": "Agribisnis Pangan"
+        },
+        {
+          "kode": "037",
+          "nama_prodi": "Teknologi Produksi Tanaman Hortikultura"
+        },
+        {
+          "kode": "038",
+          "nama_prodi": "Teknologi Perbenihan"
+        },
+        {
+          "kode": "039",
+          "nama_prodi": "Teknologi Pengolahan Hasil Ternak"
+        },
+        {
+          "kode": "040",
+          "nama_prodi": "Teknologi Kelautan"
+        },
+        {
+          "kode": "041",
+          "nama_prodi": "Teknologi Pembenihan Ikan"
+        },
+        {
+          "kode": "042",
+          "nama_prodi": "Pengembangan Produk Agroindustri"
+        },
+        {
+          "kode": "043",
+          "nama_prodi": "Arsitektur Bangunan Gedung"
+        },
+        {
+          "kode": "044",
+          "nama_prodi": "Penyuluhan Pertanian Lahan Kering"
+        },
+        {
+          "kode": "045",
+          "nama_prodi": "Teknologi Produksi Ternak"
+        },
+        {
+          "kode": "046",
+          "nama_prodi": "Teknologi Pakan Ternak"
+        },
+        {
+          "kode": "047",
+          "nama_prodi": "Manajemen Bisnis Unggas"
+        },
+        {
+          "kode": "048",
+          "nama_prodi": "Agribisnis Peternakan"
+        },
+        {
+          "kode": "049",
+          "nama_prodi": "Manajemen Rekayasa Perikanan Tangkap"
+        },
+        {
+          "kode": "050",
+          "nama_prodi": "Rekayasa Budidaya Laut"
+        },
+        {
+          "kode": "051",
+          "nama_prodi": "Manajemen Rekayasa Pengolahan Hasil Perikanan"
+        },
+        {
+          "kode": "052",
+          "nama_prodi": "Manajemen Sumberdaya Perairan"
+        },
+        {
+          "kode": "053",
+          "nama_prodi": "Budidaya Perairan, K. Banda Neira"
+        },
+        {
+          "kode": "054",
+          "nama_prodi": "Pengelolaan Hutan"
+        },
+        {
+          "kode": "055",
+          "nama_prodi": "Produksi dan Manajemen Industri Perkebunan"
+        },
+        {
+          "kode": "056",
+          "nama_prodi": "Budidaya Tanaman Perkebunan"
+        },
+        {
+          "kode": "057",
+          "nama_prodi": "Teknik Informatika"
+        },
+        {
+          "kode": "058",
+          "nama_prodi": "Teknologi Rekayasa Komputer"
+        },
+        {
+          "kode": "059",
+          "nama_prodi": "Manajemen Informatika"
+        },
+        {
+          "kode": "060",
+          "nama_prodi": "Komputerisasi Akuntansi"
+        },
+        {
+          "kode": "061",
+          "nama_prodi": "Teknologi Rekayasa Perangkat Lunak"
+        },
+        {
+          "kode": "062",
+          "nama_prodi": "Keuangan dan Perbankan Syariah"
+        },
+        {
+          "kode": "063",
+          "nama_prodi": "Keuangan dan Perbankan"
+        },
+        {
+          "kode": "064",
+          "nama_prodi": "Manajemen Keuangan"
+        },
+        {
+          "kode": "065",
+          "nama_prodi": "Manajemen Pemasaran"
+        },
+        {
+          "kode": "066",
+          "nama_prodi": "Manajemen Perusahaan"
+        },
+        {
+          "kode": "067",
+          "nama_prodi": "Manajemen Aset"
+        },
+        {
+          "kode": "068",
+          "nama_prodi": "Analis Keuangan"
+        },
+        {
+          "kode": "069",
+          "nama_prodi": "Akuntansi Keuangan"
+        },
+        {
+          "kode": "070",
+          "nama_prodi": "Akuntansi Perpajakan"
+        },
+        {
+          "kode": "071",
+          "nama_prodi": "Akuntansi Keuangan Publik"
+        },
+        {
+          "kode": "072",
+          "nama_prodi": "Akuntansi"
+        },
+        {
+          "kode": "073",
+          "nama_prodi": "Administrasi Negara"
+        },
+        {
+          "kode": "074",
+          "nama_prodi": "Administrasi Bisnis Terapan"
+        },
+        {
+          "kode": "075",
+          "nama_prodi": "Logistik Perdagangan Internasional"
+        },
+        {
+          "kode": "076",
+          "nama_prodi": "Bahasa Inggris untuk Komunikasi Bisnis dan Profesional"
+        },
+        {
+          "kode": "077",
+          "nama_prodi": "Rekayasa Kayu"
+        },
+        {
+          "kode": "078",
+          "nama_prodi": "Desain Mode"
+        },
+        {
+          "kode": "079",
+          "nama_prodi": "Teknologi Industri Cetak kemasan"
+        },
+        {
+          "kode": "080",
+          "nama_prodi": "Desain Grafis"
+        },
+        {
+          "kode": "081",
+          "nama_prodi": "BroadBand Multimedia"
+        },
+        {
+          "kode": "082",
+          "nama_prodi": "Teknologi Game"
+        },
+        {
+          "kode": "083",
+          "nama_prodi": "Teknik Multimedia dan Jaringan"
+        },
+        {
+          "kode": "084",
+          "nama_prodi": "Teknologi Permainan"
+        },
+        {
+          "kode": "085",
+          "nama_prodi": "Nautika"
+        },
+        {
+          "kode": "086",
+          "nama_prodi": "Perkeretaapian"
+        },
+        {
+          "kode": "087",
+          "nama_prodi": "Usaha Jasa Konvensi, Perjalanan Insentif dan Pameran"
+        },
+        {
+          "kode": "088",
+          "nama_prodi": "Perhotelan"
+        },
+        {
+          "kode": "089",
+          "nama_prodi": "Manajemen Bisnis Pariwisata"
+        },
+        {
+          "kode": "090",
+          "nama_prodi": "Usaha Perjalanan Wisata"
+        },
+        {
+          "kode": "091",
+          "nama_prodi": "Manajemen Bisnis Internasional"
+        },
+        {
+          "kode": "092",
+          "nama_prodi": "Statistika"
+        },
+        {
+          "kode": "998",
+          "nama_prodi": "Lainnya"
+        },
+        {
+          "kode": "999",
+          "nama_prodi": "Tidak Tahu"
+        }
+      ]
+    },
+    {
+      "kode_bagian": "D.3",
+      "nama_bidang_studi": "D. PERGURUAN TINGGI (NEGERI DAN KEDINASAN): 3. S2 TERAPAN",
+      "tipe_tabel": "flat",
+      "items": [
+        {
+          "kode": "001",
+          "nama_prodi": "Ketahanan Pangan"
+        },
+        {
+          "kode": "002",
+          "nama_prodi": "Teknik Elektro"
+        },
+        {
+          "kode": "003",
+          "nama_prodi": "Teknik Telekomunikasi"
+        },
+        {
+          "kode": "004",
+          "nama_prodi": "Teknik Energi Terbarukan"
+        },
+        {
+          "kode": "005",
+          "nama_prodi": "Rekayasa Teknologi Manufaktur"
+        },
+        {
+          "kode": "006",
+          "nama_prodi": "Rekayasa Infrastruktur (Terapan)"
+        },
+        {
+          "kode": "007",
+          "nama_prodi": "Teknik Keselamatan dan Risiko"
+        },
+        {
+          "kode": "008",
+          "nama_prodi": "Agribisnis"
+        },
+        {
+          "kode": "009",
+          "nama_prodi": "Pengelolaan Perkebunan Kopi"
+        },
+        {
+          "kode": "010",
+          "nama_prodi": "Teknik Informatika dan Komputer"
+        },
+        {
+          "kode": "011",
+          "nama_prodi": "Sistem Informasi Akuntansi"
+        },
+        {
+          "kode": "012",
+          "nama_prodi": "Keuangan dan Perbankan Syariah Terapan"
+        },
+        {
+          "kode": "013",
+          "nama_prodi": "Perencanaan Pariwisata"
+        },
+        {
+          "kode": "998",
+          "nama_prodi": "Lainnya"
+        },
+        {
+          "kode": "999",
+          "nama_prodi": "Tidak Tahu"
+        }
+      ]
+    },
+    {
+      "kode_bagian": "E",
+      "nama_bidang_studi": "E. PERGURUAN TINGGI (UMUM): S1/S2/S3",
+      "tipe_tabel": "hierarki",
+      "rumpun": [
+        {
+          "nama_rumpun": "Ilmu Humaniora",
+          "jurusan": [
+            {
+              "kode": "101",
+              "nama_jurusan": "Filsafat",
+              "nama_prodi": [
+                "Filsafat",
+                "Filsafat Agama",
+                "Filsafat Buddhis",
+                "Filsafat Hindu",
+                "Filsafat Islam",
+                "Filsafat Keilahian",
+                "Filsafat Kong Hu Cu",
+                "Studi Perbandingan Agama"
+              ]
+            },
+            {
+              "kode": "102",
+              "nama_jurusan": "Linguistik",
+              "nama_prodi": [
+                "Linguistik",
+                "Linguistik Indonesia",
+                "Linguistik Terapan",
+                "Linguistik Terapan Bahasa Inggris",
+                "Bahasa Bali",
+                "Bahasa Belanda",
+                "Bahasa Indonesia",
+                "Bahasa Inggris",
+                "Bahasa Jepang",
+                "Bahasa Korea",
+                "Bahasa Mandarin",
+                "Bahasa Prancis",
+                "Bahasa Aceh",
+                "Bahasa Arab",
+                "Bahasa Bali",
+                "Bahasa Belanda",
+                "Bahasa dan Kebudayaan Aceh",
+                "Bahasa dan Kebudayaan Arab",
+                "Bahasa dan Kebudayaan Bali",
+                "Bahasa dan Kebudayaan Belanda",
+                "Bahasa dan Kebudayaan Indonesia",
+                "Bahasa dan Kebudayaan Inggris",
+                "Bahasa dan Kebudayaan Jawa",
+                "Bahasa dan Kebudayaan Jepang",
+                "Bahasa dan Kebudayaan Jerman",
+                "Bahasa dan Kebudayaan Korea",
+                "Bahasa dan Kebudayaan Perancis",
+                "Bahasa Inggris",
+                "Bahasa Inggris untuk Olah Raga Golf",
+                "Bahasa Inggris untuk Kepariwisataan",
+                "Bahasa Inggris untuk Komunikasi Bisnis dan Profesional",
+                "Bahasa Inggris untuk Pemula",
+                "Bahasa Jawa",
+                "Bahasa Jepang",
+                "Bahasa Jepang untuk Komunikasi Bisnis dan Profesional",
+                "Bahasa Jerman",
+                "Bahasa Korea",
+                "Bahasa Korea untuk Komunikasi Bisnis dan Profesional",
+                "Bahasa Mandarin",
+                "Bahasa Mandarin dan Kebudayaan Tiongkok",
+                "Bahasa Mandarin untuk Komunikasi Bisnis dan Profesional",
+                "Bahasa Perancis",
+                "Bahasa Perancis untuk Komunikasi Bisnis dan Profesional",
+                "Kajian Bahasa Inggris"
+              ]
+            }
+          ]
+        },
+        {
+          "nama_rumpun": "Rumpun/ Bidang Keahlian",
+          "jurusan": [
+            {
+              "kode": "103",
+              "nama_jurusan": "Susastra atau Sastra",
+              "nama_prodi": [
+                "Susastra atau Sastra",
+                "Kajian Sastra dan Budaya",
+                "Sastra Aceh",
+                "Sastra Arab",
+                "Sastra Batak",
+                "Sastra Belanda",
+                "Sastra Bugis",
+                "Sastra Indonesia",
+                "Sastra Inggris",
+                "Sastra Jawa",
+                "Sastra Jepang",
+                "Sastra Jerman",
+                "Sastra Korea",
+                "Sastra Melayu",
+                "Sastra Minangkabau",
+                "Sastra Perancis",
+                "Sastra Rusia",
+                "Sastra Sunda",
+                "Sastra Tiongkok",
+                "Studi Perbandingan Literatur"
+              ]
+            },
+            {
+              "kode": "104",
+              "nama_jurusan": "Sejarah",
+              "nama_prodi": [
+                "Sejarah",
+                "Kajian Sejarah",
+                "Studi Pasca Kolonial"
+              ]
+            },
+            {
+              "kode": "105",
+              "nama_jurusan": "Seni",
+              "nama_prodi": [
+                "Seni",
+                "Seni Karawitan",
+                "Seni Lukis",
+                "Seni Murni",
+                "Seni Pedalangan",
+                "Seni Pedalangan Bali",
+                "Seni Pedalangan Jawa",
+                "Seni Pedalangan Sunda",
+                "Seni Pertunjukan",
+                "Seni Rupa",
+                "Angklung dan Musik Bambu",
+                "Antropologi Tari",
+                "Estetika Film",
+                "Etnomusikologi",
+                "Film dan Televisi",
+                "Fotografi",
+                "Kajian Seni",
+                "Karawitan Aceh",
+                "Karawitan Bali",
+                "Karawitan Jawa",
+                "Karawitan Melayu",
+                "Karawitan Minang",
+                "Karawitan Sunda",
+                "Konservasi Seni",
+                "Kriya",
+                "Kriya Batik",
+                "Kriya Kain",
+                "Kriya Kayu",
+                "Kriya Keramik",
+                "Kriya Logam",
+                "Kriya Tenun",
+                "Musik",
+                "Musik Nusantara",
+                "Penciptaan Seni",
+                "Produksi Film dan Televisi",
+                "Senjata Tradisional Keris",
+                "Senjata Tradisional Mandau",
+                "Senjata Tradisional Rencong",
+                "Tari",
+                "Tari Aceh",
+                "Tari Bali",
+                "Tari Jawa",
+                "Tari Melayu",
+                "Tari Minang",
+                "Tari Sunda",
+                "Tata Kelola Seni",
+                "Teater",
+                "Teater Musikal",
+                "Teater Rakyat"
+              ]
+            }
+          ]
+        },
+        {
+          "nama_rumpun": "Ilmu Alam",
+          "jurusan": [
+            {
+              "kode": "106",
+              "nama_jurusan": "Astronomi",
+              "nama_prodi": [
+                "Astronomi",
+                "Ilmu atau Sains Atmosfer dan Keplanetan"
+              ]
+            },
+            {
+              "kode": "107",
+              "nama_jurusan": "Biologi",
+              "nama_prodi": [
+                "Biologi",
+                "Biologi Perkembangan Hewan",
+                "Biologi Reproduksi",
+                "Biologi Terapan",
+                "Biologi Tumbuhan",
+                "Entomologi",
+                "Entomologi Permukiman",
+                "Mikrobiologi",
+                "Mikrobiologi Medis",
+                "Primatologi"
+              ]
+            }
+          ]
+        },
+        {
+          "nama_rumpun": "Rumpun/ Bidang Keahlian",
+          "jurusan": [
+            {
+              "kode": "108",
+              "nama_jurusan": "Fisika",
+              "nama_prodi": [
+                "Fisika",
+                "Fisika Medis",
+                "Biofisika"
+              ]
+            },
+            {
+              "kode": "109",
+              "nama_jurusan": "Kimia",
+              "nama_prodi": [
+                "Kimia",
+                "Kimia Industri",
+                "Kimia Tekstil",
+                "Kimia Terapan",
+                "Analisis Kimia",
+                "Biokimia",
+                "Ilmu atau Sains Bahan",
+                "Ilmu atau Sains Material",
+                "Pengolahan Limbah Industri Kimia",
+                "Penjaminan Mutu Industri Pangan"
+              ]
+            },
+            {
+              "kode": "110",
+              "nama_jurusan": "Ilmu atau Sains Kebumian dan Kelautan",
+              "nama_prodi": [
+                "Geofisika",
+                "Geologi",
+                "Hidrogeologi",
+                "Hidrologi",
+                "Ilmu atau Sains Kebumian",
+                "Klimatologi",
+                "Meteorologi",
+                "Oseanografi",
+                "Ilmu atau Sains Kelautan"
+              ]
+            }
+          ]
+        },
+        {
+          "nama_rumpun": "Ilmu Arsitektur, Desain, dan Perencanaan",
+          "jurusan": [
+            {
+              "kode": "111",
+              "nama_jurusan": "Arsitektur",
+              "nama_prodi": [
+                "Arsitektur",
+                "Arsitektur Bangunan Gedung",
+                "Arsitektur Lanskap",
+                "Gambar Arsitektur",
+                "Pertamanan"
+              ]
+            },
+            {
+              "kode": "112",
+              "nama_jurusan": "Desain",
+              "nama_prodi": [
+                "Desain",
+                "Desain Busana",
+                "Desain Digital",
+                "Desain Grafis",
+                "Desain Interior",
+                "Desain Komunikasi Visual",
+                "Desain Mode",
+                "Desain Mode Batik",
+                "Desain Mode Tenun",
+                "Desain Panggung",
+                "Desain Produk",
+                "Desain Produk industri",
+                "Desain Tekstil",
+                "Ergonomi",
+                "Multimedia",
+                "Pembuatan Papan Tanda",
+                "Pembuatan Pola Garmen",
+                "Percetakan",
+                "Teknologi Cetak"
+              ]
+            }
+          ]
+        },
+        {
+          "nama_rumpun": "Rumpun/ Bidang Keahlian",
+          "jurusan": [
+            {
+              "kode": "113",
+              "nama_jurusan": "Perencanaan Wilayah",
+              "nama_prodi": [
+                "Perencanaan Wilayah",
+                "Perencanaan Wilayah dan Kota",
+                "Perencanaan Wilayah dan Perdesaan",
+                "Perencanaan Kepariwisataan",
+                "Perencanaan Kota",
+                "Rancang Kota"
+              ]
+            },
+            {
+              "kode": "114",
+              "nama_jurusan": "Pendidikan Profesi Arsitek",
+              "nama_prodi": [
+                "Pendidikan Profesi Arsitek"
+              ]
+            }
+          ]
+        },
+        {
+          "nama_rumpun": "Ilmu Bisnis",
+          "jurusan": [
+            {
+              "kode": "115",
+              "nama_jurusan": "Administrasi Bisnis",
+              "nama_prodi": [
+                "Administrasi Bisnis",
+                "Administrasi Bisnis Otomotif",
+                "Administrasi Keuangan Publik",
+                "Administrasi Perkantoran",
+                "Administrasi Perkantoran Keimigrasian"
+              ]
+            },
+            {
+              "kode": "116",
+              "nama_jurusan": "Akuntansi",
+              "nama_prodi": [
+                "Akuntansi",
+                "Ilmu atau Sains Akuntansi",
+                "Akuntansi Lembaga Keuangan Syariah",
+                "Akuntansi Perpajakan",
+                "Akuntansi Sektor Publik",
+                "Pendidikan Profesi Akuntan"
+              ]
+            },
+            {
+              "kode": "117",
+              "nama_jurusan": "Manajemen",
+              "nama_prodi": [
+                "Ilmu atau Sains Manajemen",
+                "Manajemen",
+                "Manajemen Inovasi",
+                "Manajemen Organisasi",
+                "Manajemen Pajak atau Administrasi Pajak",
+                "Manajemen Pendidikan Tinggi",
+                "Manajemen Sumber Daya Manusia",
+                "Manajemen Teknologi",
+                "Sistem Informasi Manajemen",
+                "Kebijakan dan Manajemen Pajak",
+                "Manajemen Aset",
+                "Manajemen Industri",
+                "Manajemen Keuangan",
+                "Manajemen Keuangan Sektor Publik",
+                "Manajemen Pajak atau Administrasi Pajak",
+                "Manajemen Pemasaran",
+                "Manajemen Pemasaran Industri Elektronika",
+                "Manajemen Pemasaran Internasional",
+                "Manajemen Sumber Daya Manusia",
+                "Manajemen Sumber Daya Manusia Sektor Publik"
+              ]
+            }
+          ]
+        },
+        {
+          "nama_rumpun": "Rumpun/ Bidang Keahlian",
+          "jurusan": [
+            {
+              "kode": "118",
+              "nama_jurusan": "Kewirausahaan",
+              "nama_prodi": [
+                "Kewirausahaan",
+                "Koperasi",
+                "Manajemen dan Kewirausahaan",
+                "Manajemen Properti dan Penilaian",
+                "Bisnis dan Manajemen Ritel",
+                "Bisnis Internasional",
+                "Bisnis Jasa",
+                "Bisnis Jasa Makanan",
+                "Bisnis Musik",
+                "Ilmu atau Sains Keluarga dan Konsumen",
+                "Pembuatan Garmen",
+                "Penataan Kecantikan Artis",
+                "Penataan Rambut",
+                "Pencucian Pakaian",
+                "Pengelolaan Properti",
+                "Perbankan dan Keuangan",
+                "Perdagangan Internasional",
+                "Perdagangan Internasional Wilayah ASEAN dan RRT",
+                "Perdagangan Mode",
+                "Perdagangan Tekstil",
+                "Produksi Garmen",
+                "Produksi Tekstil",
+                "Tata Rias",
+                "Teknologi Pengolahan Produk Kulit",
+                "Usaha Koperasi"
+              ]
+            },
+            {
+              "kode": "119",
+              "nama_jurusan": "Logistik",
+              "nama_prodi": [
+                "Logistik",
+                "Distribusi Barang",
+                "Logistik Pembekalan",
+                "Manajemen Logistik",
+                "Manajemen Logistik Industri Agro",
+                "Manajemen Logistik Industri Elektronika",
+                "Manajemen Logistik Transportasi Udara"
+              ]
+            }
+          ]
+        },
+        {
+          "nama_rumpun": "Ilmu Formal",
+          "jurusan": [
+            {
+              "kode": "120",
+              "nama_jurusan": "Komputer",
+              "nama_prodi": [
+                "Ilmu Komputer atau Informatika",
+                "Keamanan Sistem Informasi",
+                "Keamanan Sistem Informasi Keimigrasian",
+                "Kecerdasan Buatan",
+                "Kecerdasan Buatan dan Robotik",
+                "Perancangan Permainan",
+                "Rekayasa Keamanan Siber",
+                "Rekayasa Perangkat Lunak",
+                "Rekayasa Perangkat Lunak Aplikasi",
+                "Rekayasa Sistem Komputer",
+                "Sistem dan Teknologi Informasi",
+                "Sistem Informasi",
+                "Sistem Informasi Industri Otomotif",
+                "Teknologi Informasi",
+                "Teknologi Komputer Grafis",
+                "Teknologi Permainan",
+                "Teknologi Rekayasa Komputer Grafis",
+                "Teknologi Rekayasa Multimedia",
+                "Teknologi Rekayasa Multimedia Grafis",
+                "Teknologi Rekayasa Perangkat Lunak"
+              ]
+            }
+          ]
+        },
+        {
+          "nama_rumpun": "Rumpun/ Bidang Keahlian",
+          "jurusan": [
+            {
+              "kode": "121",
+              "nama_jurusan": "Logika",
+              "nama_prodi": [
+                "Logika"
+              ]
+            },
+            {
+              "kode": "122",
+              "nama_jurusan": "Matematika",
+              "nama_prodi": [
+                "Asuransi Jiwa",
+                "Asuransi Kerugian",
+                "Asuransi Kesehatan",
+                "Ilmu atau Sains Aktuaria",
+                "Matematika",
+                "Matematika Terapan",
+                "Statistika",
+                "Statistika Bisnis",
+                "Statistika Terapan"
+              ]
+            }
+          ]
+        },
+        {
+          "nama_rumpun": "Ilmu Hukum",
+          "jurusan": [
+            {
+              "kode": "123",
+              "nama_jurusan": "Hukum",
+              "nama_prodi": [
+                "Hukum",
+                "Hukum Agraria dan Pertanahan",
+                "Hukum Bisnis",
+                "Hukum dan Pembangunan",
+                "Hukum Hak Kekayaan Intelektual",
+                "Hukum Internasional",
+                "Hukum Kesehatan",
+                "Hukum Litigasi",
+                "Hukum Publik",
+                "Hukum Syariah",
+                "Kenotariatan",
+                "Paralegal",
+                "Peradilan Pidana"
+              ]
+            }
+          ]
+        },
+        {
+          "nama_rumpun": "Ilmu Keolahragaan",
+          "jurusan": [
+            {
+              "kode": "124",
+              "nama_jurusan": "Ilmu atau Sains Keolahragaan",
+              "nama_prodi": [
+                "Fisiologi Keolahragaan",
+                "Ilmu atau Sains Keolahragaan",
+                "Pelatih Kebugaran",
+                "Pencak Silat"
+              ]
+            },
+            {
+              "kode": "125",
+              "nama_jurusan": "Sosial",
+              "nama_prodi": [
+                "Pembangunan Sosial",
+                "Sosiologi Pedesaan",
+                "Studi Kependudukan dan Pencatatan Sipil",
+                "Studi Kepolisian",
+                "Pekerja Sosial Pelayanan Anak",
+                "Pekerja Sosial Pelayanan Disabilitas",
+                "Pekerja Sosial Pelayanan Kebencanaan",
+                "Pekerja Sosial Pelayanan Kemiskinan",
+                "Pekerja Sosial Pelayanan Medis",
+                "Pekerja Sosial Penanganan Narkoba",
+                "Pendidikan Profesi Pekerja Sosial",
+                "Agama dan Budaya",
+                "Antropologi",
+                "Antropologi Budaya",
+                "Antropologi Sosial",
+                "Arkeologi",
+                "Hubungan Internasional",
+                "Ilmu atau Sains Kepolisian",
+                "Ilmu atau Sains Politik",
+                "Kajian Aceh",
+                "Kajian Amerika",
+                "Kajian Arab",
+                "Kajian ASEAN",
+                "Kajian Asia",
+                "Kajian Batak",
+                "Kajian Belanda",
+                "Kajian Budaya",
+                "Kajian Budaya dan Media",
+                "Kajian Bugis",
+                "Kajian Gender",
+                "Kajian Indonesia",
+                "Kajian Inggris",
+                "Kajian Jawa",
+                "Kajian Jepang",
+                "Kajian Jerman",
+                "Kajian Korea",
+                "Kajian Minangkabau",
+                "Kajian Perempuan",
+                "Kajian Perkotaan",
+                "Kajian Prancis",
+                "Kajian Slavia",
+                "Kajian Sunda",
+                "Kajian Timur Tengah",
+                "Kajian Timur Tengah dan Islam",
+                "Kajian Tiongkok atau Sinologi",
+                "Kajian Wilayah Eropa",
+                "Kependudukan",
+                "Kriminologi",
+                "Pembangunan Wilayah",
+                "Pembangunan Sosial",
+                "Sosiologi",
+                "Sosiologi Agama",
+                "Sosiologi Perdesaan",
+                "Studi (Ilmu) Pemerintahan",
+                "Studi Kebijakan",
+                "Studi Pembangunan",
+                "Studi Pertahanan",
+                "Administrasi Publik",
+                "Kebijakan Pendidikan",
+                "Kebijakan Publik",
+                "Kesejahteraan Sosial",
+                "Manajemen Kontrak Pemerintah",
+                "Pekerjaan Sosial",
+                "Pelayanan Publik",
+                "Pelayanan Publik Keimigrasian",
+                "Perlindungan dan Pemberdayaan Sosial",
+                "Rehabilitasi Sosial"
+              ]
+            }
+          ]
+        },
+        {
+          "nama_rumpun": "Rumpun/ Bidang Keahlian",
+          "jurusan": [
+            {
+              "kode": "126",
+              "nama_jurusan": "Ekonomi",
+              "nama_prodi": [
+                "Analis Keuangan",
+                "Ekonomi",
+                "Ekonomi Kependudukan dan Ketenagakerjaan",
+                "Ekonomi Koperasi",
+                "Ekonomi Pembangunan",
+                "Ekonomi Sumber Daya",
+                "Ekonomi Sumber Kelautan",
+                "Ekonomi Syariah",
+                "Ekonomi Terapan",
+                "Keuangan Islam",
+                "Keuangan Mikro",
+                "Keuangan Publik",
+                "Keuangan Publik",
+                "Pembangunan Ekonomi Kewilayahan"
+              ]
+            },
+            {
+              "kode": "127",
+              "nama_jurusan": "Pertahanan",
+              "nama_prodi": [
+                "Damai dan Resolusi Konflik",
+                "Diplomasi Pertahanan",
+                "Ekonomi Pertahanan",
+                "Keamanan Energi",
+                "Ketahanan Maritim",
+                "\"Manajemen Bencana untuk Keamanan Nasional\"",
+                "Manajemen Pertahanan",
+                "Manajemen Pertahanan Matra Darat",
+                "Manajemen Pertahanan Matra Laut",
+                "Manajemen Pertahanan Matra Udara",
+                "Peperangan Asimetrik",
+                "Strategi dan Kampanye Militer",
+                "Strategi Perang Semesta",
+                "Strategi Pertahanan Darat",
+                "Strategi Pertahanan Laut",
+                "Strategi Pertahanan Udara",
+                "Studi Keamanan dan Terorisme"
+              ]
+            },
+            {
+              "kode": "128",
+              "nama_jurusan": "Psikologi",
+              "nama_prodi": [
+                "Psikologi",
+                "Psikologi Klinis",
+                "Psikologi Terapan"
+              ]
+            }
+          ]
+        },
+        {
+          "nama_rumpun": "Komunikasi",
+          "jurusan": [
+            {
+              "kode": "129",
+              "nama_jurusan": "Ilmu atau Sains Komunikasi",
+              "nama_prodi": [
+                "Hubungan Masyarakat",
+                "Ilmu atau Sains Komunikasi",
+                "Jurnalistik",
+                "Jurnalistik Mode",
+                "Kajian Film, Televisi, dan Media",
+                "Komunikasi Massa",
+                "Komunikasi Pembangunan",
+                "Manajemen Komunikasi",
+                "Media dan Komunikasi",
+                "Penerbitan",
+                "Penyiaran",
+                "Periklanan",
+                "Produksi Media"
+              ]
+            }
+          ]
+        },
+        {
+          "nama_rumpun": "Ilmu Lingkungan",
+          "jurusan": [
+            {
+              "kode": "130",
+              "nama_jurusan": "Ilmu atau Sains Lingkungan",
+              "nama_prodi": [
+                "Ilmu atau Sains Keberlanjutan",
+                "Ilmu atau Sains Lingkungan",
+                "Manajemen atau Pengelolaan Daerah Aliran Sungai",
+                "Manajemen atau Pengelolaan Lingkungan",
+                "Manajemen atau Pengelolaan Sumber Daya Alam",
+                "Manajemen atau Pengelolaan Sumber Daya Hayati",
+                "Manajemen atau Pengelolaan Sumber Daya Lahan",
+                "Manajemen atau Pengelolaan Sumber Daya Lahan kering",
+                "Studi Lingkungan",
+                "Studi Lingkungan dan Perkotaan",
+                "Pengelolaan Lingkungan",
+                "Pengelolaan Sumber Daya Lahan"
+              ]
+            },
+            {
+              "kode": "131",
+              "nama_jurusan": "Kehutanan",
+              "nama_prodi": [
+                "Budi Daya Tanaman Hutan",
+                "Kehutanan",
+                "Manajemen atau Pengelolaan Hutan",
+                "Pengelolaan Hasil Hutan",
+                "Pengelolaan Hutan",
+                "Pengelolaan Hutan Alam Produksi",
+                "Pengolahan Bahan Kayu",
+                "Pengolahan Hasil Hutan",
+                "Pertukangan Kayu",
+                "Rekayasa Kayu",
+                "Rekayasa Kehutanan",
+                "Silvikultur",
+                "Silvikultur Tropika",
+                "Teknologi Hasil Hutan",
+                "Teknologi Produk Kayu"
+              ]
+            }
+          ]
+        },
+        {
+          "nama_rumpun": "Ilmu Militer",
+          "jurusan": [
+            {
+              "kode": "132",
+              "nama_jurusan": "Ilmu atau Sains Militer",
+              "nama_prodi": [
+                "Teknologi Rekayasa Militer Angkatan Laut",
+                "Teknologi Rekayasa Militer Angkatan Udara"
+              ]
+            }
+          ]
+        },
+        {
+          "nama_rumpun": "Ilmu Pariwisata",
+          "jurusan": [
+            {
+              "kode": "133",
+              "nama_jurusan": "Pariwisata",
+              "nama_prodi": [
+                "Destinasi Pariwisata",
+                "Divisi Kamar",
+                "Ekowisata",
+                "Ekowisata Laut",
+                "Pariwisata",
+                "Pelayanan Katering",
+                "Pelayanan Makanan dan Minuman",
+                "Pemandu Pariwisata",
+                "Penerimaan Tamu Hotel",
+                "Pengelolaan Konvensi dan Acara",
+                "Pengelolaan Perhotelan",
+                "Pengelolaan Usaha Rekreasi",
+                "Perhotelan",
+                "Perjalanan Wisata",
+                "Seni Kuliner",
+                "Seni Pengolahan Patiseri",
+                "Tata Hidang",
+                "Usaha Perjalanan Wisata",
+                "Pengelolaan Perhotelan",
+                "Perencanaan dan"
+              ]
+            }
+          ]
+        },
+        {
+          "nama_rumpun": "Ilmu Pendidikan",
+          "jurusan": [
+            {
+              "kode": "134",
+              "nama_jurusan": "Pendidikan",
+              "nama_prodi": [
+                "Administrasi Pendidikan",
+                "Bimbingan dan Konseling",
+                "Pedagogi",
+                "Pendidikan",
+                "Pendidikan Biologi",
+                "Pendidikan Administrasi Perkantoran",
+                "Pendidikan Agama Islam",
+                "Pendidikan Akuntansi",
+                "Pendidikan Anak Usia Dini",
+                "Pendidikan Antropologi",
+                "Pendidikan Bahasa Arab",
+                "Pendidikan Bahasa Bali",
+                "Pendidikan Bahasa dan Kebudayaan Lampung",
+                "Pendidikan Bahasa dan Kebudayaan Sunda",
+                "Pendidikan Bahasa Indonesia",
+                "Pendidikan Bahasa Inggris",
+                "Pendidikan Bahasa Jawa",
+                "Pendidikan Bahasa Jepang",
+                "Pendidikan Bahasa Jerman",
+                "Pendidikan Bahasa Korea",
+                "Pendidikan Bahasa Lampung",
+                "Pendidikan Bahasa Mandarin",
+                "Pendidikan Bahasa Perancis",
+                "Pendidikan Bahasa Sunda",
+                "Pendidikan Bisnis",
+                "Pendidikan Budaya Sunda",
+                "Pendidikan Dasar",
+                "Pendidikan Ekonomi",
+                "Pendidikan Fisika",
+                "Pendidikan Geografi",
+                "Pendidikan Guru Pendidikan Anak Usia Dini",
+                "Pendidikan Guru Sekolah Dasar",
+                "Pendidikan Guru Vokasi (Kejuruan)",
+                "Pendidikan Ilmu Pengetahuan Alam",
+                "Pendidikan Ilmu Pengetahuan Sosial",
+                "Pendidikan Jasmani",
+                "Pendidikan Jasmani Sekolah Dasar",
+                "Pendidikan Keagamaan Buddha",
+                "Pendidikan Keagamaan Hindu",
+                "Pendidikan Keagamaan Katolik",
+                "Pendidikan Keagamaan Kristen",
+                "Pendidikan Kepelatihan Olahraga",
+                "Pendidikan Khusus",
+                "Pendidikan Kimia",
+                "Pendidikan Komputer atau Informatika",
+                "Pendidikan Koperasi",
+                "Pendidikan Kriya",
+                "Pendidikan Lingkungan",
+                "Pendidikan Matematika",
+                "Pendidikan Musik",
+                "Pendidikan Nonformal atau Pendidikan Masyarakat",
+                "Pendidikan Pancasila dan Kewarganegaraan",
+                "Pendidikan Sastra Indonesia",
+                "Pendidikan Sastra Jawa",
+                "Pendidikan Sejarah",
+                "Pendidikan Seni",
+                "Pendidikan Seni Pertunjukan",
+                "Pendidikan Seni Rupa",
+                "Pendidikan Sosiologi",
+                "Pendidikan Tari",
+                "Pendidikan Teknologi Informasi",
+                "Pendidikan Umum dan Karakter",
+                "Pendidikan Vokasi Keteknikan",
+                "Pendidikan Vokasional Agribisnis",
+                "Pendidikan Vokasional Desain Fashion",
+                "Pendidikan Vokasional Gambar Arsitektur",
+                "Pendidikan Vokasional Kesejahteraan Keluarga",
+                "Pendidikan Vokasional Konstruksi Bangunan",
+                "Pendidikan Vokasional Mekatronika",
+                "Pendidikan Vokasional Seni Kuliner",
+                "Pendidikan Vokasional Tata Rias",
+                "Pendidikan Vokasional Teknik atau Rekayasa Elektro",
+                "Pendidikan Vokasional Teknik atau Rekayasa Elektronika",
+                "Pendidikan Vokasional Teknik atau Rekayasa Mesin",
+                "Pendidikan Vokasional Teknik atau Rekayasa Pertanian",
+                "Pendidikan Vokasional Teknologi Otomotif",
+                "Penelitian dan Evaluasi Pendidikan",
+                "Pengajaran Fisika",
+                "Pengajaran Kimia",
+                "Pengajaran Matematika",
+                "Pengembangan Kurikulum",
+                "Penjaminan Mutu Pendidikan",
+                "Teknologi Pendidikan"
+              ]
+            }
+          ]
+        },
+        {
+          "nama_rumpun": "Rumpun/ Bidang Keahlian",
+          "jurusan": [
+            {
+              "kode": "135",
+              "nama_jurusan": "Pendidikan Profesi Guru Vokasi (PPGV)",
+              "nama_prodi": [
+                "PPGV Administrasi Perkantoran",
+                "PPGV Agribisnis",
+                "PPGV Agribisnis Pengolahan Hasil Pertanian",
+                "PPGV Agribisnis Tanaman",
+                "PPGV Agribisnis Ternak",
+                "PPGV Akuntansi dan Keuangan",
+                "PPGV Bisnis dan Pemasaran",
+                "PPGV Desain dan Produk Kreatif Kriya",
+                "PPGV Desain Fashion",
+                "PPGV Gambar Arsitektur",
+                "PPGV Geologi Pertambangan",
+                "PPGV Kehutanan",
+                "PPGV Kesehatan Hewan",
+                "PPGV Kesejahteraan Keluarga",
+                "PPGV Konstruksi Bangunan",
+                "PPGV Pelayaran Kapal Niaga",
+                "PPGV Pelayaran Kapal Penangkap Ikan",
+                "PPGV Pengolahan Hasil Perikanan",
+                "PPGV Penyiaran dan Film",
+                "PPGV Perhotelan dan Jasa Pariwisata",
+                "PPGV Perikanan",
+                "PPGV Seni Karawitan",
+                "PPGV Seni Kuliner",
+                "PPGV Seni Musik",
+                "PPGV Seni Pedalangan",
+                "PPGV Seni Rupa",
+                "PPGV Seni Tari",
+                "PPGV Seni Teater",
+                "PPGV Tata Busana",
+                "PPGV Tata Kecantikan",
+                "PPGV Tata Rias",
+                "PPGV Teknik Pertanian",
+                "PPGV Teknik Elektronika",
+                "PPGV Teknik Energi Terbarukan",
+                "PPGV Teknik Geomatika dan Geospasial",
+                "PPGV Teknik Grafika",
+                "PPGV Teknik Industri",
+                "PPGV Teknik Instrumentasi Industri",
+                "PPGV Teknik Ketenagalistrikan",
+                "PPGV Teknik Kimia",
+                "PPGV Teknik Komputer dan Informatika",
+                "PPGV Teknik Otomotif",
+                "PPGV Teknik Perkapalan",
+                "PPGV Teknik Perminyakan",
+                "PPGV Teknik Telekomunikasi",
+                "PPGV Teknologi Konstruksi dan Properti",
+                "PPGV Teknologi Pesawat Udara",
+                "PPGV Teknologi Tekstil"
+              ]
+            },
+            {
+              "kode": "136",
+              "nama_jurusan": "Pendidikan Profesi Guru (PPG)",
+              "nama_prodi": [
+                "PPG",
+                "PPG",
+                "PPG",
+                "PPG",
+                "PPG",
+                "PPG",
+                "PPG",
+                "PPG",
+                "PPG",
+                "PPG",
+                "PPG",
+                "PPG",
+                "PPG",
+                "PPG",
+                "PPG",
+                "PPG",
+                "PPG",
+                "PPG",
+                "PPG",
+                "PPG",
+                "PPG Kew",
+                "PPG",
+                "PPG",
+                "PPG",
+                "PPG",
+                "PPG",
+                "PPG",
+                "PPG",
+                "PPG Kom Bahasa Arab Bahasa Bali Bahasa Indonesia Bahasa Inggris Bahasa Jawa Bahasa Jepang Bahasa Jerman Bahasa Madura Bahasa Mandarin Bahasa Perancis Bahasa Sunda Biologi Ekonomi Fisika Geografi Ilmu Pengetahuan Alam Ilmu Pengetahuan Sosial Kimia Matematika Olahraga Pancasila dan arganegaraan PAUD Pendidikan Khusus Sejarah Sekolah Dasar Seni Budaya Seni Tari Sosiologi Teknologi Informasi dan unikasi"
+              ]
+            },
+            {
+              "kode": "137",
+              "nama_jurusan": "Pendidikan Profesi Konselor",
+              "nama_prodi": [
+                "Pend idikan Profesi Konselor"
+              ]
+            }
+          ]
+        },
+        {
+          "nama_rumpun": "Ilmu Sains Informasi",
+          "jurusan": [
+            {
+              "kode": "138",
+              "nama_jurusan": "Ilmu atau Sains Informasi",
+              "nama_prodi": [
+                "Ilmu",
+                "Kear",
+                "Peng Infor",
+                "Perp",
+                "Perp Infor atau Sains Informasi sipan elolaan Arsip dan Rekaman masi ustakaan ustakaan dan Sains masi"
+              ]
+            }
+          ]
+        },
+        {
+          "nama_rumpun": "Ilmu Transportasi",
+          "jurusan": [
+            {
+              "kode": "139",
+              "nama_jurusan": "Transportasi",
+              "nama_prodi": [
+                "Kebe",
+                "Man",
+                "Man Perik",
+                "Man",
+                "Man",
+                "Man Pera",
+                "Man Perk",
+                "Man rsihan Pesawat ajemen Pelabuhan ajemen Pelabuhan anan ajemen Transportasi Jalan ajemen Transportasi Laut ajemen Transportasi iran Darat ajemen Transportasi eretaapian ajemen Transportasi Udara",
+                "Pelayanan Penumpang Pesawat",
+                "Pendidikan Awak Kabin Pesawat",
+                "Pertolongan Pertama Kecelakaan Pesawat",
+                "Registrasi Penumpang Pesawat",
+                "Rekayasa Sistem Transportasi Jalan",
+                "Rekayasa Sistem Transportasi Perkeretaapian",
+                "Studi Nautika",
+                "Tata Operasi Darat",
+                "Tata Operasi Pelataran Pesawat",
+                "Transportasi",
+                "Transportasi Darat",
+                "Transportasi Laut",
+                "Transportasi Udara"
+              ]
+            }
+          ]
+        },
+        {
+          "nama_rumpun": "Ilmu Pertanian",
+          "jurusan": [
+            {
+              "kode": "140",
+              "nama_jurusan": "Perikanan",
+              "nama_prodi": [
+                "Budidaya Perikanan Lele dan Bawal"
+              ]
+            },
+            {
+              "kode": "141",
+              "nama_jurusan": "Pertanian",
+              "nama_prodi": [
+                "Pemasokan Bahan Kimia Pertanian",
+                "Pengendalian Hama Tanaman"
+              ]
+            },
+            {
+              "kode": "142",
+              "nama_jurusan": "Peternakan",
+              "nama_prodi": [
+                "Peternakan",
+                "Agribisnis Unggas",
+                "Biosains Hewan atau Sains Hewan",
+                "Budi Daya Ternak",
+                "Fisiologi Hewan",
+                "Inseminasi Buatan",
+                "Kesejahteraan Hewan",
+                "Nutrisi dan Teknologi Pakan Ternak",
+                "Nutrisi Ternak",
+                "Nutrisi Ternak dan Sains Pakan",
+                "Pelatihan Kuda",
+                "Pelatihan Kuda Balap",
+                "Pemeliharaan Hewan",
+                "Pemerahan Susu Hewan",
+                "Pengembangbiakan Kuda",
+                "Pengolahan Daging",
+                "Pengolahan Daging secara Halal",
+                "Pengolahan Susu",
+                "Pengujian Kualitas Susu",
+                "Penyuluhan Peternakan dan",
+                "Peternakan Lebah",
+                "Sosial Ekonomi Peternakan",
+                "Teknologi Hasil Peternakan",
+                "Teknologi Pakan Ternak",
+                "Teknologi Pengolahan Hasil Ternak",
+                "Teknologi Produksi Ternak",
+                "Uji TBC pada Hewan Ternak",
+                "Usaha Budi Daya Ternak",
+                "Usaha Budi Daya Unggas"
+              ]
+            }
+          ]
+        },
+        {
+          "nama_rumpun": "Rumpun/ Bidang Keahlian",
+          "jurusan": [
+            {
+              "kode": "143",
+              "nama_jurusan": "Ilmu atau Sains Perikanan",
+              "nama_prodi": [
+                "Agribisnis Perikanan",
+                "Akuakultur",
+                "Bioteknologi Perikanan",
+                "Budi Daya Ikan",
+                "Ilmu atau Sains Perikanan",
+                "Manajemen atau Pengelolaan Sumber Daya Perairan",
+                "Pembenihan Ikan",
+                "Pengolahan dan Penyimpanan Hasil Perikanan",
+                "Pengolahan Hasil Laut/Perikanan",
+                "Perikanan Tangkap",
+                "Sosial Ekonomi Perikanan",
+                "Sumber Daya Akuatik",
+                "Teknologi Hasil Perairan",
+                "Teknologi Hasil Perikanan",
+                "Teknologi Pembenihan Ikan",
+                "Teknologi Penangkapan Ikan",
+                "Usaha Budi Daya Ikan"
+              ]
+            },
+            {
+              "kode": "144",
+              "nama_jurusan": "Ilmu atau Sains Pertanian",
+              "nama_prodi": [
+                "Agribisnis",
+                "Agribisnis Hortikultura",
+                "Agribisnis Pangan",
+                "Agroekoteknologi atau Agroteknologi",
+                "Agroforestri Tropis",
+                "Agronomi",
+                "Budi Daya Kelapa Sawit",
+                "Budi Daya Pertanian Lahan Kering",
+                "Budi Daya Tanaman Hortikultura",
+                "Budi Daya Tanaman Pangan",
+                "Budi Daya Tanaman Perkebunan",
+                "Ekonomi Pertanian",
+                "Entomologi Pertanian",
+                "Hortikultura",
+                "Ilmu atau Sains Benih",
+                "Ilmu atau Sains Pangan",
+                "Ilmu atau Sains Pertanian",
+                "Ilmu atau Sains Tanah",
+                "Ilmu atau Sains Tanaman",
+                "Mikrobiologi Pertanian",
+                "Patologi Tumbuhan atau Fitopatologi",
+                "Pemuliaan Tanaman",
+                "Pengelolaan Agribisnis",
+                "Pengelolaan Agribisnis Perkebunan",
+                "Pengelolaan Hasil Perkebunan",
+                "Pengelolaan Perkebunan",
+                "Pengelolaan Perkebunan Kelapa Sawit",
+                "Pengelolaan Pertanian Lahan Kering",
+                "Pengendalian Hama Terpadu",
+                "Penyuluhan Kehutanan",
+                "Penyuluhan Perkebunan",
+                "Penyuluhan Perkebunan Presisi",
+                "Penyuluhan Pertanian",
+                "Penyuluhan Pertanian Presisi",
+                "Penyuluhan Pertanian Berkelanjutan",
+                "Penyuluhan Pertanian Lahan Kering",
+                "Pertanian Lahan Kering",
+                "Pertanian Tropika Basah",
+                "Proteksi Tanaman",
+                "Sosial Ekonomi Pertanian",
+                "Tata Air Pertanian",
+                "Teknologi Benih",
+                "Teknologi Hasil Perkebunan",
+                "Teknologi Hasil Pertanian",
+                "Teknologi Pasca Panen",
+                "Teknologi Produksi Tanaman Pangan",
+                "Teknologi Produksi Tanaman Hortikultura",
+                "Teknologi Produksi Tanaman Perkebunan",
+                "Bioenergi Pertanian",
+                "Ketahanan Pangan"
+              ]
+            },
+            {
+              "kode": "145",
+              "nama_jurusan": "Pendidikan Profesi Pemulia Tanaman",
+              "nama_prodi": [
+                "Pendidikan Profesi Pemulia Tanaman"
+              ]
+            },
+            {
+              "kode": "146",
+              "nama_jurusan": "Pendidikan Profesi Pengkultur Jaringan Tanaman",
+              "nama_prodi": [
+                "Pendidikan Profesi Pengkultur Jaringan Tanaman"
+              ]
+            },
+            {
+              "kode": "147",
+              "nama_jurusan": "Pendidikan Profesi Penyuluh Pertanian",
+              "nama_prodi": [
+                "Pendidikan Profesi Penyuluh Pertanian"
+              ]
+            }
+          ]
+        },
+        {
+          "nama_rumpun": "Ilmu Teknik atau Rekayasa",
+          "jurusan": [
+            {
+              "kode": "148",
+              "nama_jurusan": "Pendidikan Profesi Insinyur",
+              "nama_prodi": [
+                "Pendidikan Profesi Insinyur"
+              ]
+            },
+            {
+              "kode": "149",
+              "nama_jurusan": "Rekayasa Hayati",
+              "nama_prodi": [
+                "Rekayasa Hayati"
+              ]
+            },
+            {
+              "kode": "150",
+              "nama_jurusan": "Teknik atau Rekayasa Biomedis",
+              "nama_prodi": [
+                "Teknologi Elektro-medis",
+                "Teknik atau Rekayasa Biomedis",
+                "Teknologi Rekayasa Elektro- medis"
+              ]
+            }
+          ]
+        },
+        {
+          "nama_rumpun": "Rumpun/ Bidang Keahlian",
+          "jurusan": [
+            {
+              "kode": "151",
+              "nama_jurusan": "Teknik atau Rekayasa Biosistem",
+              "nama_prodi": [
+                "Teknik atau Rekayasa Pertanian dan Biosistem",
+                "Teknik atau Rekayasa Pertanian",
+                "Teknologi Mekanisasi Pertanian",
+                "Teknologi Rekayasa Mesin Pertanian"
+              ]
+            },
+            {
+              "kode": "152",
+              "nama_jurusan": "Teknik atau Rekayasa Dirgantara",
+              "nama_prodi": [
+                "Teknik atau Rekayasa Aeronautika",
+                "Aeronautika",
+                "Motor Pesawat",
+                "Sistem Elektronika Pesawat",
+                "Teknologi Pemeliharaan Pesawat Udara",
+                "Teknologi Rekayasa Aeronautika"
+              ]
+            },
+            {
+              "kode": "153",
+              "nama_jurusan": "Teknik atau Rekayasa Elektro",
+              "nama_prodi": [
+                "Teknik atau Rekayasa Tenaga Listrik",
+                "Instalasi dan Pemeliharaan Kabel Bertegangan Rendah",
+                "Instalasi dan Pemeliharaan Kabel Bertegangan Tinggi",
+                "Perawatan Saluran Transmisi Listrik",
+                "Teknologi Elektro Perkeretaapian",
+                "Teknologi Elektronika",
+                "Teknologi Listrik",
+                "Teknologi Listrik Industri Logam",
+                "Teknologi Otomasi",
+                "Teknologi Rekayasa Elektronika",
+                "Teknologi Rekayasa Instalasi Listrik",
+                "Teknologi Rekayasa Otomasi",
+                "Teknologi Rekayasa Pembangkit Energi",
+                "Teknologi Rekayasa Sistem Elektronika"
+              ]
+            },
+            {
+              "kode": "154",
+              "nama_jurusan": "Teknik atau Rekayasa Energi Terbarukan",
+              "nama_prodi": [
+                "Teknik atau Rekayasa Energi Terbarukan",
+                "Teknologi Rekayasa Energi Berkelanjutan"
+              ]
+            },
+            {
+              "kode": "155",
+              "nama_jurusan": "Teknik atau Rekayasa Fisika",
+              "nama_prodi": [
+                "Teknik atau Rekayasa Fisika",
+                "Pemanasan, Ventilasi dan Penyejuk Udara",
+                "Intrumentasi dan Metrologi",
+                "Rekayasa Teknologi Instrumentasi",
+                "Teknologi Instrumentasi",
+                "Teknologi Rekayasa Instrumentasi dan Kontrol",
+                "Teknologi Rekayasa Robotika"
+              ]
+            },
+            {
+              "kode": "156",
+              "nama_jurusan": "Teknik atau Rekayasa Geofisika",
+              "nama_prodi": [
+                "Teknik atau Rekayasa Geofisika"
+              ]
+            },
+            {
+              "kode": "157",
+              "nama_jurusan": "Teknik atau Rekayasa Energi Panas Bumi (Geotermal)",
+              "nama_prodi": [
+                "Teknik atau Rekayasa Sistem Energi"
+              ]
+            },
+            {
+              "kode": "158",
+              "nama_jurusan": "Teknik atau Rekayasa Geodesi",
+              "nama_prodi": [
+                "Teknik atau Rekayasa Geodesi"
+              ]
+            },
+            {
+              "kode": "159",
+              "nama_jurusan": "Teknik atau Rekayasa Geologi",
+              "nama_prodi": [
+                "Teknik atau Rekayasa Geologi",
+                "Teknologi Geologi"
+              ]
+            },
+            {
+              "kode": "160",
+              "nama_jurusan": "Teknik atau Rekayasa Geomatika",
+              "nama_prodi": [
+                "Survei dan Pemetaan",
+                "Teknologi Geomatika",
+                "Teknik atau Rekayasa Penginderaan Jauh",
+                "Teknologi Penginderaan Jauh"
+              ]
+            },
+            {
+              "kode": "161",
+              "nama_jurusan": "Teknik atau Rekayasa Industri",
+              "nama_prodi": [
+                "Manajemen Rekayasa",
+                "Teknik atau Rekayasa Industri dan Manajemen",
+                "Teknik atau Rekayasa Logistik",
+                "Pengemasan Material Khusus",
+                "Tata Operasi Produksi Ban",
+                "Teknologi Industri",
+                "Teknologi Rekayasa Industri Otomotif",
+                "Teknologi Rekayasa Logistik"
+              ]
+            },
+            {
+              "kode": "162",
+              "nama_jurusan": "Teknik atau Rekayasa Kelautan",
+              "nama_prodi": [
+                "Teknik atau Rekayasa Perkapalan",
+                "Teknik atau Rekayasa Sistem Perkapalan",
+                "Teknik atau Rekayasa Transportasi Laut",
+                "Teknologi Kelautan kl k l",
+                "Tenoogi Reayasa Keautan"
+              ]
+            },
+            {
+              "kode": "163",
+              "nama_jurusan": "Teknik atau Rekayasa Keselamatan",
+              "nama_prodi": [
+                "Rekayasa Keselamatan Kebakaran",
+                "Pemadaman Kebakaran dan Layanan Penyelamatan",
+                "Pemadaman Kebakaran Hutan",
+                "Pemadaman Kebakaran Lahan",
+                "Teknologi Rekayasa Keselamatan Kebakaran"
+              ]
+            },
+            {
+              "kode": "164",
+              "nama_jurusan": "Teknik atau Rekayasa Kimia",
+              "nama_prodi": [
+                "Teknik atau Rekayasa Bioproses",
+                "Pelapisan Pelindung",
+                "Pembuatan Alat Mekanik Tangan",
+                "Pembuatan Produk Kaca",
+                "Teknologi Kimia",
+                "Teknologi Kimia Bahan Nabati",
+                "Teknologi Manufaktur Industri Agro",
+                "Teknologi Mineral",
+                "Teknologi Pengolahan Gula",
+                "Teknologi Pengolahan Kelapa Sawit",
+                "Teknologi Pengolahan Minyak dan Gas",
+                "Teknologi Pengolahan Minyak Kelapa Sawit",
+                "Teknologi Rekayasa Bersih",
+                "Teknologi Rekayasa Kimia Industri",
+                "Teknologi Rekayasa Kimia Polimer"
+              ]
+            },
+            {
+              "kode": "165",
+              "nama_jurusan": "Teknik atau Rekayasa Komputer",
+              "nama_prodi": [
+                "Teknik atau Rekayasa Komputer",
+                "Rekayasa atau Teknik Komputer",
+                "Administrasi Jaringan Komputer",
+                "Pengujian Piranti Lunak",
+                "Teknologi Komputer",
+                "Teknologi Rekayasa Komputer",
+                "Teknologi Rekayasa Komputer Jaringan"
+              ]
+            },
+            {
+              "kode": "166",
+              "nama_jurusan": "Teknik atau Rekayasa Lingkungan",
+              "nama_prodi": [
+                "Teknik atau Rekayasa Lingkungan",
+                "Teknologi Lingkungan",
+                "Teknologi Rekayasa Pengendalian Pencemaran Lingkungan"
+              ]
+            },
+            {
+              "kode": "167",
+              "nama_jurusan": "Teknik atau Rekayasa Material",
+              "nama_prodi": [
+                "Teknik atau Rekayasa Material dan Metalurgi",
+                "Teknik atau Rekayasa Metalurgi",
+                "Teknologi Metalurgi",
+                "Teknologi Metalurgi Industri Logam",
+                "Teknologi Pengecoran Logam",
+                "Teknologi Pengelasan Logam",
+                "Teknologi Pengolahan Karet dan Plastik",
+                "Teknologi Pengolahan Kulit"
+              ]
+            },
+            {
+              "kode": "168",
+              "nama_jurusan": "Teknik atau Rekayasa Mesin",
+              "nama_prodi": [
+                "Teknik atau Rekayasa Manufaktur",
+                "Instalasi dan Perawatan Pendingin Udara",
+                "Pembuatan Kunci",
+                "Pembuatan Pagar",
+                "Pengoperasian dan Perawatan Alat Kebugaran",
+                "Pengoperasian dan Perawatan Derek",
+                "Pengujian Kendaraan Bermotor",
+                "Tata Operasi dan perawatan Mesin Pemotongan Kayu",
+                "Tata Operasi dan Perawatan Peralatan Alat Berat",
+                "Mekatronika",
+                "Otomasi Sistem Permesinan",
+                "Pemeliharaan Mesin Industri Logam",
+                "Pemeliharaan Mesin Otomotif",
+                "Pemeliharaan Alat Berat",
+                "Pemeliharaan Mesin",
+                "Rekayasa Perancangan Mekanik",
+                "Teknologi Alat Berat",
+                "Teknologi Konversi Energi",
+                "Teknologi Manufaktur",
+                "Teknologi Manufaktur Elektronik",
+                "Teknologi Mekanika Otomotif",
+                "Teknologi Mekanika Perkeretaapian",
+                "Teknologi Mesin",
+                "Teknologi Pembuatan Mesin Perkakas",
+                "Teknologi Pembuatan Perkakas Presisi",
+                "Teknologi Pendingin dan Tata Udara",
+                "Teknologi Perancangan Mekanik",
+                "Teknologi Perancangan Mesin Perkakas",
+                "Teknologi Perancangan Perkakas Presisi",
+                "Teknologi Rekayasa Manufaktur",
+                "Teknologi Rekayasa Mekatronika",
+                "Teknologi Rekayasa Pemeliharaan Alat Berat",
+                "Teknologi Rekayasa Perancangan Manufaktur",
+                "Teknologi Rekayasa Tekstil"
+              ]
+            },
+            {
+              "kode": "169",
+              "nama_jurusan": "Teknik atau Rekayasa Perminyakan",
+              "nama_prodi": [
+                "Teknik atau Rekayasa Perminyakan",
+                "Teknologi Perminyakan"
+              ]
+            },
+            {
+              "kode": "170",
+              "nama_jurusan": "Teknik atau Rekayasa Pertambangan",
+              "nama_prodi": [
+                "Teknik atau Rekayasa Pertambangan",
+                "Teknologi Eksplorasi Minyak dan Gas",
+                "Teknologi Pertambangan",
+                "Teknologi Pertambangan Batubara",
+                "Teknologi Pertambangan Mineral"
+              ]
+            },
+            {
+              "kode": "171",
+              "nama_jurusan": "Teknik atau Rekayasa Sipil",
+              "nama_prodi": [
+                "Rekayasa Infrastruktur dan Lingkungan",
+                "Teknik atau Rekayasa Sumber Daya Air (Pengairan)",
+                "Teknik atau Rekayasa Transportasi",
+                "Rekayasa Perawatan dan Restorasi Bangunan Gedung",
+                "Rekayasa Perawatan dan Restorasi Jembatan",
+                "Fondasi, Beton, dan Pengaspalan Jalan",
+                "Pembuatan Fondasi Bangunan Sipil",
+                "Pengeboran",
+                "Perancahan",
+                "Perawatan Utilitas Air",
+                "Prosedur Pengadaan Konstruksi Bangunan Sipil",
+                "Saluran Air dan Perpipaan",
+                "Manajemen Konstruksi",
+                "Teknologi Bangunan dan Jalur Perkeretaapian",
+                "Teknologi Konstruksi Bangunan Air",
+                "Teknologi Konstruksi Bangunan Gedung",
+                "Teknologi Konstruksi Jalan dan Jembatan",
+                "Teknologi Rekayasa Konstruksi Jalan dan Jembatan",
+                "Teknologi Rekayasa Konstruksi Bangunan Air",
+                "Teknologi Rekayasa Konstruksi Bangunan Gedung",
+                "Teknologi Rekayasa Konstruksi Bangunan Rawa",
+                "Teknologi Rekayasa Pengelolaan dan Pemeliharaan Bangunan Sipil",
+                "Teknologi Rekayasa Perpipaan",
+                "Teknologi Rekayasa Sumber Daya Tanah dan Air",
+                "Teknologi Rekayasa Transportasi",
+                "Teknologi Sipil"
+              ]
+            },
+            {
+              "kode": "172",
+              "nama_jurusan": "Teknik atau Rekayasa Sistem Perkapalan",
+              "nama_prodi": [
+                "Permesinan Kapal",
+                "Sistem Kelistrikan Kapal",
+                "Teknologi Konstruksi Bangunan Kapal",
+                "Teknologi Perancangan dan Konstruksi Kapal",
+                "Teknologi Rekayasa Arsitektur Perkapalan",
+                "Teknologi Rekayasa Konstruksi Perkapalan"
+              ]
+            },
+            {
+              "kode": "173",
+              "nama_jurusan": "Teknik atau Rekayasa Telekomunikasi",
+              "nama_prodi": [
+                "Teknik atau Rekayasa Telekomunikasi",
+                "Tata Operasi Selular",
+                "Teknologi Rekayasa Internet",
+                "Teknologi Rekayasa Jaringan Telekomunikasi",
+                "Teknologi Rekayasa Telekomunikasi",
+                "Teknologi Telekomunikasi"
+              ]
+            },
+            {
+              "kode": "174",
+              "nama_jurusan": "Teknologi Industri Pertanian",
+              "nama_prodi": [
+                "Teknologi Industri Pertanian",
+                "Agroindustri",
+                "Pengembangan Produk Agroindustri"
+              ]
+            },
+            {
+              "kode": "175",
+              "nama_jurusan": "Teknik atau Rekayasa Industri Pertanian",
+              "nama_prodi": [
+                "Teknik atau Rekayasa Industri Pertanian"
+              ]
+            },
+            {
+              "kode": "176",
+              "nama_jurusan": "Teknik atau Rekayasa Instrumentasi dan Kontrol",
+              "nama_prodi": [
+                "Teknik atau Rekayasa Instrumentasi dan Kontrol"
+              ]
+            },
+            {
+              "kode": "177",
+              "nama_jurusan": "Teknik atau Rekayasa Nuklir",
+              "nama_prodi": [
+                "Teknik atau Rekayasa Nuklir"
+              ]
+            },
+            {
+              "kode": "178",
+              "nama_jurusan": "Teknik atau Rekayasa Perumahsakitan",
+              "nama_prodi": [
+                "Teknik atau Rekayasa Perumahsakitan"
+              ]
+            },
+            {
+              "kode": "179",
+              "nama_jurusan": "Teknik Bioenergi dan Kemurgi",
+              "nama_prodi": [
+                "Teknik Bioenergi dan Kemurgi"
+              ]
+            }
+          ]
+        },
+        {
+          "nama_rumpun": "Ilmu Kesehatan",
+          "jurusan": [
+            {
+              "kode": "180",
+              "nama_jurusan": "Ilmu atau Sains Kedokteran",
+              "nama_prodi": [
+                "Ilmu atau Sains Biomedis",
+                "Ilmu atau Sains Kedokteran",
+                "Imunologi",
+                "Kedokteran",
+                "Kedokteran Forensik dan Medikolegal",
+                "Kedokteran Keluarga",
+                "Kedokteran Kerja",
+                "Kedokteran Klinis",
+                "Kedokteran Olahraga",
+                "Kedokteran Tropis",
+                "Vaksinologi dan"
+              ]
+            },
+            {
+              "kode": "181",
+              "nama_jurusan": "Ilmu atau Sains Kedokteran Gigi",
+              "nama_prodi": [
+                "Ilmu atau Sains Kedokteran Gigi",
+                "Kedokteran Gigi",
+                "Kedokteran Gigi Klinis",
+                "Kedokteran Gigi Komunitas"
+              ]
+            },
+            {
+              "kode": "182",
+              "nama_jurusan": "Ilmu atau Sains Veteriner",
+              "nama_prodi": [
+                "Entomologi Kesehatan atau Entomologi Veteriner",
+                "Ilmu atau Sains Biomedis Veteriner",
+                "Ilmu atau Sains Veteriner",
+                "Kedokteran Hewan",
+                "Kesehatan Hewan",
+                "Kesehatan Masyarakat Veteriner"
+              ]
+            },
+            {
+              "kode": "183",
+              "nama_jurusan": "Ilmu Farmasi",
+              "nama_prodi": [
+                "Farmasi",
+                "Farmasi Industri",
+                "Farmasi Klinik dan Komunitas",
+                "Farmasi Klinis",
+                "Tanaman Obat"
+              ]
+            }
+          ]
+        },
+        {
+          "nama_rumpun": "Rumpun/ Bidang Keahlian",
+          "jurusan": [
+            {
+              "kode": "184",
+              "nama_jurusan": "Ilmu atau Sains Gizi",
+              "nama_prodi": [
+                "Gizi",
+                "Gizi dan Dietetika",
+                "Gizi Klinis",
+                "Gizi Masyarakat",
+                "Ilmu atau Sains Gizi"
+              ]
+            },
+            {
+              "kode": "185",
+              "nama_jurusan": "Kesehatan Masyarakat",
+              "nama_prodi": [
+                "Epidemiologi",
+                "Kesehatan Masyarakat",
+                "Pengawasan Epidemiologi"
+              ]
+            },
+            {
+              "kode": "186",
+              "nama_jurusan": "Kebidanan",
+              "nama_prodi": [
+                "Kebidanan"
+              ]
+            },
+            {
+              "kode": "187",
+              "nama_jurusan": "Keperawatan",
+              "nama_prodi": [
+                "Keperawatan",
+                "Keperawatan Anak",
+                "Keperawatan Jiwa",
+                "Keperawatan Komunitas",
+                "Keperawatan Maternitas",
+                "Keperawatan Medikal Bedah"
+              ]
+            },
+            {
+              "kode": "188",
+              "nama_jurusan": "Kesehatan",
+              "nama_prodi": [
+                "Administrasi Kesehatan",
+                "Administrasi Layanan Kesehatan",
+                "Administrasi Rumah Sakit",
+                "Akupunktur",
+                "Akupunktur dan Pengobatan Herbal",
+                "Analisis Farmasi dan Makanan",
+                "Audiologi",
+                "Fisioterapi",
+                "Ilmu atau Sains Laboratorium Klinis",
+                "Jamu",
+                "Keperawatan Anestesiologi",
+                "Kesehatan Gigi",
+                "Kesehatan Kulit dan Rambut",
+                "Kesehatan Lingkungan",
+                "Kesehatan Reproduksi",
+                "Keselamatan dan Kesehatan Kerja",
+                "Manajemen Informasi Kesehatan",
+                "Optometri",
+                "Ortotik dan Prostetik",
+                "Pengendalian Hama",
+                "Pengobatan Tradisional",
+                "Pengobatan Tradisional Indonesia",
+                "Pengobatan Tradisional Tiongkok",
+                "Penuaan Kulit dan Estetika",
+                "Promosi Kesehatan",
+                "Radiologi",
+                "Rekam Medis dan Informasi Kesehatan",
+                "Sanitasi",
+                "Sanitasi Lingkungan",
+                "Teknik Gigi",
+                "Teknik Kardiovaskular",
+                "Teknologi Bank Darah",
+                "Teknologi Laboratorium Medis",
+                "Teknologi Radiologi Pencitraan",
+                "Teknologi Transfusi Darah",
+                "Terapi Gigi",
+                "Terapi Okupasi",
+                "Terapi Wicara",
+                "Terapi Wicara dan Bahasa",
+                "Kesehatan Anak",
+                "Ilmu atau Sains Laboratorium Medis",
+                "Kesehatan Telinga Hidung Tenggorok, Bedah Kepala Leher"
+              ]
+            }
+          ]
+        },
+        {
+          "nama_rumpun": "Bidang Keahlian",
+          "jurusan": [
+            {
+              "kode": "189",
+              "nama_jurusan": "Akupuntur Medis",
+              "nama_prodi": [
+                "Akupunktur Medis"
+              ]
+            },
+            {
+              "kode": "190",
+              "nama_jurusan": "Andrologi",
+              "nama_prodi": [
+                "Andrologi"
+              ]
+            },
+            {
+              "kode": "191",
+              "nama_jurusan": "Anestesiologi dan Terapi Intensif",
+              "nama_prodi": [
+                "Anestesiologi dan Terapi Intensif"
+              ]
+            },
+            {
+              "kode": "192",
+              "nama_jurusan": "Bedah",
+              "nama_prodi": [
+                "Bedah",
+                "Bedah Anak",
+                "Bedah Mulut dan Maksilofasial",
+                "Bedah Plastik Rekonstruksi dan Estetis",
+                "Bedah Saraf",
+                "Bedah Toraks Kardiovaskular"
+              ]
+            },
+            {
+              "kode": "193",
+              "nama_jurusan": "Dermatologi dan Venereologi",
+              "nama_prodi": [
+                "Dermatologi dan Venereologi"
+              ]
+            },
+            {
+              "kode": "194",
+              "nama_jurusan": "Farmakologi Klinis",
+              "nama_prodi": [
+                "Farmakologi Klinis"
+              ]
+            },
+            {
+              "kode": "195",
+              "nama_jurusan": "Jantungdan Pembuluh Darah",
+              "nama_prodi": [
+                "Jantungdan Pembuluh Darah"
+              ]
+            },
+            {
+              "kode": "196",
+              "nama_jurusan": "Kedokteran Fisik dan Rehabilitasi",
+              "nama_prodi": [
+                "Kedokteran Fisik dan Rehabilitasi"
+              ]
+            },
+            {
+              "kode": "197",
+              "nama_jurusan": "Kedokteran Forensik dan Studi Medikolegal",
+              "nama_prodi": [
+                "Kedokteran Forensik dan Studi Medikolegal"
+              ]
+            },
+            {
+              "kode": "198",
+              "nama_jurusan": "Kedokteran Gigi Anak",
+              "nama_prodi": [
+                "Kedokteran Gigi Anak"
+              ]
+            },
+            {
+              "kode": "199",
+              "nama_jurusan": "Kedokteran Layanan Primer",
+              "nama_prodi": [
+                "Kedokteran Layanan Primer"
+              ]
+            },
+            {
+              "kode": "200",
+              "nama_jurusan": "Kedokteran Nuklir",
+              "nama_prodi": [
+                "Kedokteran Nuklir"
+              ]
+            },
+            {
+              "kode": "201",
+              "nama_jurusan": "Kedokteran Okupasi",
+              "nama_prodi": [
+                "Kedokteran Okupasi"
+              ]
+            },
+            {
+              "kode": "202",
+              "nama_jurusan": "Kedokteran Olahraga",
+              "nama_prodi": [
+                "Kedokteran Olahraga"
+              ]
+            },
+            {
+              "kode": "203",
+              "nama_jurusan": "Kedokteran Penerbangan",
+              "nama_prodi": [
+                "Kedokteran Penerbangan"
+              ]
+            },
+            {
+              "kode": "204",
+              "nama_jurusan": "Konservasi Gigi",
+              "nama_prodi": [
+                "Konservasi Gigi"
+              ]
+            },
+            {
+              "kode": "205",
+              "nama_jurusan": "Mikrobiologi Klinis",
+              "nama_prodi": [
+                "Mikrobiologi Klinis"
+              ]
+            },
+            {
+              "kode": "206",
+              "nama_jurusan": "Neurologi",
+              "nama_prodi": [
+                "Neurologi"
+              ]
+            },
+            {
+              "kode": "207",
+              "nama_jurusan": "Obstetrik dan Ginekologi",
+              "nama_prodi": [
+                "Obstetrik dan Ginekologi"
+              ]
+            },
+            {
+              "kode": "208",
+              "nama_jurusan": "Onkologi Radiasi",
+              "nama_prodi": [
+                "Onkologi Radiasi"
+              ]
+            },
+            {
+              "kode": "209",
+              "nama_jurusan": "Ophthalmology",
+              "nama_prodi": [
+                "Ophthalmology"
+              ]
+            },
+            {
+              "kode": "210",
+              "nama_jurusan": "Ortodontik",
+              "nama_prodi": [
+                "Ortodontik"
+              ]
+            },
+            {
+              "kode": "211",
+              "nama_jurusan": "Ortopedi dan Traumatologi",
+              "nama_prodi": [
+                "Ortopedi dan Traumatologi"
+              ]
+            },
+            {
+              "kode": "212",
+              "nama_jurusan": "Parasitologi Klinis",
+              "nama_prodi": [
+                "Parasitologi Klinis"
+              ]
+            },
+            {
+              "kode": "213",
+              "nama_jurusan": "Patologi Anatomi",
+              "nama_prodi": [
+                "Patologi Anatomi"
+              ]
+            },
+            {
+              "kode": "214",
+              "nama_jurusan": "Patologi Klinis",
+              "nama_prodi": [
+                "Patologi Klinis"
+              ]
+            },
+            {
+              "kode": "215",
+              "nama_jurusan": "Penyakit Dalam",
+              "nama_prodi": [
+                "Penyakit Dalam"
+              ]
+            },
+            {
+              "kode": "216",
+              "nama_jurusan": "Penyakit Mulut",
+              "nama_prodi": [
+                "Penyakit Mulut"
+              ]
+            },
+            {
+              "kode": "217",
+              "nama_jurusan": "Periodontik",
+              "nama_prodi": [
+                "Periodontik"
+              ]
+            },
+            {
+              "kode": "218",
+              "nama_jurusan": "Prostodontik",
+              "nama_prodi": [
+                "Prostodontik"
+              ]
+            },
+            {
+              "kode": "219",
+              "nama_jurusan": "Psikiatri",
+              "nama_prodi": [
+                "Psikiatri"
+              ]
+            },
+            {
+              "kode": "220",
+              "nama_jurusan": "Pulmonologi dan Ilmu Kedokteran Respirasi",
+              "nama_prodi": [
+                "Pulmonologi dan Ilmu Kedokteran Respirasi"
+              ]
+            },
+            {
+              "kode": "221",
+              "nama_jurusan": "Radiologi",
+              "nama_prodi": [
+                "Radiologi"
+              ]
+            },
+            {
+              "kode": "222",
+              "nama_jurusan": "Radiologi Kedokteran Gigi",
+              "nama_prodi": [
+                "Radiologi Kedokteran Gigi"
+              ]
+            },
+            {
+              "kode": "223",
+              "nama_jurusan": "Urologi",
+              "nama_prodi": [
+                "Urologi"
+              ]
+            },
+            {
+              "kode": "224",
+              "nama_jurusan": "Pendidikan Profesi Dokter Gigi",
+              "nama_prodi": [
+                "Pendidikan Profesi Dokter Gigi"
+              ]
+            },
+            {
+              "kode": "225",
+              "nama_jurusan": "Pendidikan Profesi Apoteker",
+              "nama_prodi": [
+                "Pendidikan Profesi Apoteker"
+              ]
+            },
+            {
+              "kode": "226",
+              "nama_jurusan": "Pendidikan Profesi Bidan",
+              "nama_prodi": [
+                "Pendidikan Profesi Bidan"
+              ]
+            },
+            {
+              "kode": "227",
+              "nama_jurusan": "Pendidikan Profesi Dietisien",
+              "nama_prodi": [
+                "Pendidikan Profesi Dietisien"
+              ]
+            },
+            {
+              "kode": "228",
+              "nama_jurusan": "Pendidikan Profesi Dokter",
+              "nama_prodi": [
+                "Pendidikan Profesi Dokter"
+              ]
+            },
+            {
+              "kode": "229",
+              "nama_jurusan": "Pendidikan Profesi Dokter Hewan atau Veterinarian",
+              "nama_prodi": [
+                "Pendidikan Profesi Dokter Hewan atau Veterinarian"
+              ]
+            },
+            {
+              "kode": "230",
+              "nama_jurusan": "Pendidikan Profesi Fisioterapis",
+              "nama_prodi": [
+                "Pendidikan Profesi Fisioterapis"
+              ]
+            },
+            {
+              "kode": "231",
+              "nama_jurusan": "Pendidikan Profesi Ners",
+              "nama_prodi": [
+                "Pendidikan Profesi Ners"
+              ]
+            },
+            {
+              "kode": "232",
+              "nama_jurusan": "Pendidikan Profesi Pengobat Tradisional Tiongkok",
+              "nama_prodi": [
+                "Pendidikan Profesi Pengobat Tradisional Tiongkok"
+              ]
+            }
+          ]
+        },
+        {
+          "nama_rumpun": "Rumpun/ Bidang Keahlian",
+          "jurusan": [
+            {
+              "kode": "251",
+              "nama_jurusan": "Jurusan/Program Keahlian/ Program Studi",
+              "nama_prodi": [
+                "**Nama Prodi**",
+                "Konservasi Biologi"
+              ]
+            }
+          ]
+        }
+      ],
+      "khusus": [
+        {
+          "kode": "235",
+          "nama": "Lainnya"
+        },
+        {
+          "kode": "998",
+          "nama": "Lainnya"
+        },
+        {
+          "kode": "999",
+          "nama": "Tidak Tahu"
+        }
+      ]
+    },
+    {
+      "kode_bagian": "F",
+      "nama_bidang_studi": "F. PERGURUAN TINGGI (AGAMA)",
+      "tipe_tabel": "hierarki",
+      "rumpun": [
+        {
+          "nama_rumpun": "Agama",
+          "jurusan": [
+            {
+              "kode": "279",
+              "nama_jurusan": "Usluhuddin",
+              "kompetensi_keahlian": [
+                "Ilmu Al-Qur'an dan Tafsir",
+                "Ilmu Hadis",
+                "Aqidah dan Filsafat Islam",
+                "Ilmu Tasawuf",
+                "Studi Agama Agama",
+                "Pemikiran Politik Islam",
+                "Tasawuf dan Psikoterapi"
+              ]
+            },
+            {
+              "kode": "280",
+              "nama_jurusan": "Syari'ah",
+              "kompetensi_keahlian": [
+                "Hukum Keluarga Islam (Ahwal Syakhshiyya)",
+                "Hukum Pidana Islam (Jinayah)",
+                "Hukum Tatanegara (Siyasah Syar'iyyah)",
+                "Perbandingan Mazhab",
+                "Hukum Ekonomi Syariah (Mua'malah)",
+                "Ilmu Falak",
+                "Ilmu Syariah"
+              ]
+            },
+            {
+              "kode": "281",
+              "nama_jurusan": "Adab",
+              "kompetensi_keahlian": [
+                "Sejarah Peradaban Islam",
+                "Bahasa dan Sastra Arab",
+                "Tarjamah",
+                "Antropologi Agama",
+                "Sosiologi Agama"
+              ]
+            },
+            {
+              "kode": "282",
+              "nama_jurusan": "Dakwah",
+              "kompetensi_keahlian": [
+                "Manajemen Dakwah",
+                "Pengembangan Masyarakat Islam",
+                "Bimbingan Konseling Islam",
+                "Bimbingan Penyuluhan Islam",
+                "Komunikasi dan Penyiaran Islam",
+                "Jurnalistik Islam"
+              ]
+            },
+            {
+              "kode": "283",
+              "nama_jurusan": "Tarbiyah",
+              "kompetensi_keahlian": [
+                "Pendidikan Agama Islam",
+                "Pendidikan Bahasa Arab",
+                "Manajemen Pendidikan Islam",
+                "Pendidikan Guru Madrasah Ibtidaiyah",
+                "Pendidikan Islam Anak Usia Dini",
+                "Bimbingan dan Konseling Pendidikan Islam",
+                "Studi Islam"
+              ]
+            },
+            {
+              "kode": "284",
+              "nama_jurusan": "Agama Buddha",
+              "kompetensi_keahlian": [
+                "Agama Buddha"
+              ]
+            },
+            {
+              "kode": "285",
+              "nama_jurusan": "Dharma Usada",
+              "kompetensi_keahlian": [
+                "Dharma Usada"
+              ]
+            },
+            {
+              "kode": "286",
+              "nama_jurusan": "Kepanditaan Buddha",
+              "kompetensi_keahlian": [
+                "Kepanditaan Buddha"
+              ]
+            },
+            {
+              "kode": "287",
+              "nama_jurusan": "Kepenyuluhan Buddha",
+              "kompetensi_keahlian": [
+                "Kepenyuluhan Buddha"
+              ]
+            }
+          ]
+        },
+        {
+          "nama_rumpun": "Ilmu-ilmu sosial",
+          "jurusan": [
+            {
+              "kode": "288",
+              "nama_jurusan": "Pendidikan",
+              "kompetensi_keahlian": [
+                "Tadris Bahasa Indonesia",
+                "Tadris Bahasa Inggris",
+                "Tadris IPA",
+                "Tadris IPS",
+                "Tadris Matematika",
+                "Tadris Biologi",
+                "Tadris Fisika",
+                "Tadris Kimia",
+                "Pendidikan Keagamaan Buddha"
+              ]
+            }
+          ]
+        },
+        {
+          "nama_rumpun": "Rumpun/ Bidang Keahlian",
+          "jurusan": [
+            {
+              "kode": "289",
+              "nama_jurusan": "Ekonomi",
+              "kompetensi_keahlian": [
+                "Ekonomi Syariah",
+                "Perbankan Syariah",
+                "Asuransi Syariah",
+                "Akuntansi Syariah",
+                "Akuntansi Lembaga Keuangan Syari'ah",
+                "Manajemen Bisnis Syariah",
+                "Manajemen Keuangan Syariah",
+                "Manajemen Keuangan Mikro Syariah",
+                "Manajemen Haji dan Umrah",
+                "Manajemen Zakat dan Wakaf",
+                "Pariwisata Syariah"
+              ]
+            },
+            {
+              "kode": "290",
+              "nama_jurusan": "Psikologi",
+              "kompetensi_keahlian": [
+                "Psikologi Islam"
+              ]
+            },
+            {
+              "kode": "291",
+              "nama_jurusan": "Perpustakaan",
+              "kompetensi_keahlian": [
+                "Ilmu Perpustakaan dan Informasi Islam"
+              ]
+            }
+          ]
+        },
+        {
+          "nama_rumpun": "Ilmu Humaniora",
+          "jurusan": [
+            {
+              "kode": "292",
+              "nama_jurusan": "Seni",
+              "kompetensi_keahlian": [
+                "Ilmu Seni dan Arsitektur Islam"
+              ]
+            },
+            {
+              "kode": "293",
+              "nama_jurusan": "Filsafat",
+              "kompetensi_keahlian": [
+                "Filsafat Buddhis"
+              ]
+            }
+          ]
+        },
+        {
+          "nama_rumpun": "Ma'had 'Aly",
+          "jurusan": [
+            {
+              "kode": "294",
+              "nama_jurusan": "Ma'had 'Aly",
+              "kompetensi_keahlian": [
+                "Ma'had 'Aly"
+              ]
+            }
+          ]
+        }
+      ],
+      "khusus": [
+        {
+          "kode": "998",
+          "nama": "Lainnya"
+        },
+        {
+          "kode": "999",
+          "nama": "Tidak Tahu"
+        }
+      ]
+    }
+  ]
+}
