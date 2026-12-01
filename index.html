@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id" data-ui-lang="id" data-family="swiss" data-medium="slide" data-theme="ikb">
+<html lang="id" data-ui-lang="id" data-family="swiss" data-medium="slide" data-theme="brand">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -1665,6 +1665,11 @@
     .grid-2-7-5,.grid-2-6-6,.grid-2-8-4,.grid-2-4-8{grid-template-columns:1fr}
     .grid-12{grid-template-columns:repeat(6,1fr)}
   }
+
+  /* Tema Persik Garda Data (gz-theme.mjs brand "#7c3aed" --family swiss) */
+  [data-theme="brand"]{--paper:#fafaf8;--paper-2:#f0f0ee;--ink:#0a0a0a;--muted:#737373;--grey-1:#f0f0ee;--grey-2:#d4d4d2;--grey-3:#737373;--accent:#7c3aed;--accent-on:#ffffff;--accent-ink:#7c3aed;--accent-bright:#aa8fff;--accent-deep:#5200ab;--accent-display:#7c3aed;--accent-ink-inverse:#b8a4ff;--accent-soft:#e6e2fa;--text-primary:#0a0a0a;--text-body:#252524;--text-secondary:#525252;--text-helper:#737373;--text-placeholder:#a3a3a3;--text-on-color:#ffffff;--line-strong:#a3a3a3;--line:#d4d4d2;--line-subtle:#e0e0e0;--ink-rgb:10,10,10;--paper-rgb:250,250,248;--accent-rgb:124,58,237;--accent-on-rgb:255,255,255;--accent-on-text:#ffffff;--accent-on-text-rgb:255,255,255;color-scheme:light}
+  .gd-logo-chip{display:inline-flex;align-items:center;gap:.8em;background:var(--paper);color:var(--ink);padding:4px 10px}
+  .gd-logo-chip img{height:1.8em;width:auto;display:block}
 </style>
 </head>
 <body class="canvas-mode">
@@ -1737,12 +1742,17 @@
   <div class="canvas-card">
     <canvas class="ascii-bg" aria-hidden="true"></canvas>
     <div class="chrome-min">
-      <div class="l">GARDA DATA · BPS KABUPATEN MEMPAWAH</div>
+      <div class="l"><span class="gd-logo-chip"><img src="images/garda-logo.png" data-image-slot="brand-logo" alt="Logo Garda Data"><span>GARDA DATA · BPS KABUPATEN MEMPAWAH</span></span></div>
       <div class="r">IPDS 6104 · 01 / 14</div>
     </div>
     <div style="flex:1;padding:0;display:grid;grid-template-rows:auto 1fr auto;gap:2.6vh">
       <div data-anim="kicker" class="t-meta" style="color:rgba(var(--accent-on-rgb),.8);letter-spacing:.22em">EKOSISTEM DIGITAL PENDATAAN, VALIDASI &amp; MONITORING STATISTIK</div>
-      <h1 data-anim="title" style="align-self:center;font-family:var(--sans),var(--sans-zh);font-weight:200;font-size:min(9.6vw,16.5vh);line-height:.94;letter-spacing:-.03em;color:var(--accent-on)">Garda Data<br/><span style="font-style:italic;font-weight:300">One Platform.</span></h1>
+      <div data-anim="title" style="align-self:center;display:flex;align-items:center;gap:2.8vw">
+        <div style="background:var(--paper);padding:1.6vh 1.2vw;flex:0 0 auto">
+          <img src="images/garda-logo.png" data-image-slot="brand-logo" alt="Logo Garda Data" style="height:min(14vw,15vh);width:auto;display:block">
+        </div>
+        <h1 style="font-family:var(--sans),var(--sans-zh);font-weight:200;font-size:min(8.8vw,15.5vh);line-height:.94;letter-spacing:-.03em;color:var(--accent-on)">Garda Data<br/><span style="font-style:italic;font-weight:300">One Platform.</span></h1>
+      </div>
       <div data-anim="bottom" style="display:grid;grid-template-rows:auto auto;gap:1.6vh;border-top:1px solid rgba(var(--accent-on-rgb),.24);padding-top:2vh">
         <div data-anim="lead" class="lead" style="max-width:62ch;color:rgba(var(--accent-on-rgb),.88)">Dari dukungan PODES, LMS pelatihan petugas, pencarian KBLI/KBJI/Pendidikan terlatih data survei, imputasi Susenas-Seruti, hingga monitoring KPI dan pelaporan digital.</div>
         <div style="display:flex;justify-content:space-between;align-items:end">
@@ -1760,7 +1770,7 @@
     <div class="split-half">
       <div class="half b-ink" style="padding:5.6vh 3.8vw 4.4vh;justify-content:space-between">
         <div class="chrome-min" style="margin-bottom:0">
-          <div class="l">02 / 14</div>
+          <div class="l"><span class="gd-logo-chip"><img src="images/garda-logo.png" data-image-slot="brand-logo" alt="Logo Garda Data"><span>02 / 14</span></span></div>
           <div class="r">KONTEKS LAPANGAN</div>
         </div>
         <div data-anim="left" style="display:flex;flex-direction:column;gap:2.4vh">
@@ -1798,7 +1808,7 @@
 <section class="slide dark" data-layout="S04" data-animate="grid-reveal" data-slide-id="core-pillars">
   <div class="canvas-card">
     <div class="chrome-min tight">
-      <div class="l">03 / 14 · PETA FITUR</div>
+      <div class="l"><span class="gd-logo-chip"><img src="images/garda-logo.png" data-image-slot="brand-logo" alt="Logo Garda Data"><span>03 / 14 · PETA FITUR</span></span></div>
       <div class="r">6 PILAR KAPABILITAS UTAMA</div>
     </div>
     <div style="flex:1;padding:0;display:grid;grid-template-rows:auto 1fr;gap:2.2vh">
@@ -1852,7 +1862,7 @@
 <section class="slide light" data-layout="S18" data-animate="why-now" data-slide-id="smart-search-training">
   <div class="canvas-card">
     <div class="chrome-min tight">
-      <div class="l">04 / 14 · MESIN PENCARI KLASIFIKASI CERDAS</div>
+      <div class="l"><span class="gd-logo-chip"><img src="images/garda-logo.png" data-image-slot="brand-logo" alt="Logo Garda Data"><span>04 / 14 · MESIN PENCARI KLASIFIKASI CERDAS</span></span></div>
       <div class="r">KBLI 2025 · KBJI 2026 · KODE PENDIDIKAN</div>
     </div>
     <div style="flex:1;padding:0;display:grid;grid-template-rows:auto 1fr;gap:3.2vh">
@@ -1894,7 +1904,7 @@
 <section class="slide grey" data-layout="S14" data-animate="loop-form" data-slide-id="search-learning-loop">
   <div class="canvas-card">
     <div class="chrome-min tight">
-      <div class="l">05 / 14 · MEKANISME PEMBELAJARAN</div>
+      <div class="l"><span class="gd-logo-chip"><img src="images/garda-logo.png" data-image-slot="brand-logo" alt="Logo Garda Data"><span>05 / 14 · MEKANISME PEMBELAJARAN</span></span></div>
       <div class="r">REKAM RIWAYAT &amp; KONFIRMASI PETUGAS</div>
     </div>
     <div style="flex:1;padding:0;display:grid;grid-template-rows:auto 1fr;gap:3vh">
@@ -1951,7 +1961,7 @@
 <section class="slide light" data-layout="S05" data-animate="stack-build" data-slide-id="podes-imputasi-lms">
   <div class="canvas-card">
     <div class="chrome-min tight">
-      <div class="l">06 / 14 · PENINGKATAN KAPASITAS &amp; KUALITAS DATA</div>
+      <div class="l"><span class="gd-logo-chip"><img src="images/garda-logo.png" data-image-slot="brand-logo" alt="Logo Garda Data"><span>06 / 14 · PENINGKATAN KAPASITAS &amp; KUALITAS DATA</span></span></div>
       <div class="r">PODES · LMS · SUSENAS-SERUTI</div>
     </div>
     <div style="flex:1;padding:0;display:grid;grid-template-rows:auto 1fr;gap:2.4vh">
@@ -1990,7 +2000,7 @@
 <section class="slide dark" data-layout="S19" data-animate="four-cards" data-slide-id="monitoring-dashboard">
   <div class="canvas-card">
     <div class="chrome-min tight">
-      <div class="l">07 / 14 · PENGAWASAN REAL-TIME</div>
+      <div class="l"><span class="gd-logo-chip"><img src="images/garda-logo.png" data-image-slot="brand-logo" alt="Logo Garda Data"><span>07 / 14 · PENGAWASAN REAL-TIME</span></span></div>
       <div class="r">DASHBOARD MONITORING LAPANGAN</div>
     </div>
     <div style="flex:1;padding:0;display:grid;grid-template-rows:auto 1fr;gap:3.2vh">
@@ -2031,7 +2041,7 @@
 <section class="slide light" data-layout="S13" data-animate="three-forces" data-slide-id="laporan-digital">
   <div class="canvas-card">
     <div class="chrome-min tight">
-      <div class="l">08 / 14 · PELAPORAN PETUGAS</div>
+      <div class="l"><span class="gd-logo-chip"><img src="images/garda-logo.png" data-image-slot="brand-logo" alt="Logo Garda Data"><span>08 / 14 · PELAPORAN PETUGAS</span></span></div>
       <div class="r">DIGITALISASI &amp; AKUNTABILITAS</div>
     </div>
     <div style="flex:1;padding:0;display:grid;grid-template-rows:auto 1fr;gap:2.4vh">
@@ -2068,7 +2078,7 @@
 <section class="slide grey" data-layout="S06" data-animate="measure-up" data-slide-id="ecosystem-scale">
   <div class="canvas-card">
     <div class="chrome-min tight">
-      <div class="l">09 / 14 · CAKUPAN &amp; DATA TERLATIH</div>
+      <div class="l"><span class="gd-logo-chip"><img src="images/garda-logo.png" data-image-slot="brand-logo" alt="Logo Garda Data"><span>09 / 14 · CAKUPAN &amp; DATA TERLATIH</span></span></div>
       <div class="r">FAKTA SISTEM MEMPAWAH</div>
     </div>
     <div style="flex:1;padding:0;display:grid;grid-template-rows:auto 1fr;gap:2.6vh">
@@ -2120,7 +2130,7 @@
     <div data-anim="img" style="position:relative;flex:0 0 60%;overflow:hidden;background:var(--grey-1)">
       <img src="images/07-wa-adopsi-lapangan.png" data-image-slot="s22-hero-21x9" alt="Tangkapan layar grup WhatsApp SE6104, Seruti, dan LMS Sakernas menggunakan Garda Data" loading="eager" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center center">
       <div class="chrome-min" style="position:absolute;top:0;left:0;right:0;color:var(--accent-on);padding:4.2vh 5vw 0">
-        <div class="l">10 / 14 · BUKTI IMPLEMENTASI</div>
+        <div class="l"><span class="gd-logo-chip"><img src="images/garda-logo.png" data-image-slot="brand-logo" alt="Logo Garda Data"><span>10 / 14 · BUKTI IMPLEMENTASI</span></span></div>
         <div class="r">ADOPSI GRUP KERJA 6104</div>
       </div>
       <div data-anim="title-block" style="position:absolute;left:5vw;top:11vh;background:var(--paper);padding:2.8vh 2.4vw;max-width:24vw">
@@ -2146,7 +2156,7 @@
 <section class="slide dark" data-layout="S16" data-animate="field-notes" data-slide-id="evidence-closeup">
   <div class="canvas-card">
     <div class="chrome-min tight">
-      <div class="l">11 / 14 · SOROTAN DETAIL</div>
+      <div class="l"><span class="gd-logo-chip"><img src="images/garda-logo.png" data-image-slot="brand-logo" alt="Logo Garda Data"><span>11 / 14 · SOROTAN DETAIL</span></span></div>
       <div class="r">DIGITALISASI LAPORAN &amp; REKAP</div>
     </div>
     <div style="flex:1;padding:0;display:grid;grid-template-rows:auto 1fr;gap:2.8vh">
@@ -2193,7 +2203,7 @@
     <div data-anim="img" style="position:relative;flex:0 0 60%;overflow:hidden;background:var(--grey-1)">
       <img src="images/08-wa-monitoring-mitra.png" data-image-slot="s22-hero-21x9" alt="Tangkapan layar grup Tim Kerja Mempawah terkait penilaian mitra dan progres PPL" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center center">
       <div class="chrome-min" style="position:absolute;top:0;left:0;right:0;color:var(--accent-on);padding:4.2vh 5vw 0">
-        <div class="l">12 / 14 · PENGAWASAN &amp; AKUNTABILITAS</div>
+        <div class="l"><span class="gd-logo-chip"><img src="images/garda-logo.png" data-image-slot="brand-logo" alt="Logo Garda Data"><span>12 / 14 · PENGAWASAN &amp; AKUNTABILITAS</span></span></div>
         <div class="r">TIM KERJA MEMPAWAH</div>
       </div>
       <div data-anim="title-block" style="position:absolute;left:5vw;top:11vh;background:var(--paper);padding:2.8vh 2.4vw;max-width:24vw">
@@ -2219,7 +2229,7 @@
 <section class="slide grey" data-layout="S08" data-animate="duo-mirror" data-slide-id="before-after">
   <div class="canvas-card">
     <div class="chrome-min tight">
-      <div class="l">13 / 14 · DAMPAK TRANSFORMASI</div>
+      <div class="l"><span class="gd-logo-chip"><img src="images/garda-logo.png" data-image-slot="brand-logo" alt="Logo Garda Data"><span>13 / 14 · DAMPAK TRANSFORMASI</span></span></div>
       <div class="r">SEBELUM VS SESUDAH</div>
     </div>
     <div style="flex:1;padding:0;display:grid;grid-template-rows:auto 1fr;gap:2vh">
@@ -2261,7 +2271,7 @@
       <div class="half b-accent" style="padding:5.6vh 3.6vw 4.4vh;justify-content:space-between;position:relative;overflow:hidden">
         <canvas class="ascii-bg" aria-hidden="true"></canvas>
         <div class="chrome-min" style="margin-bottom:0;position:relative;z-index:1">
-          <div class="l">14 / 14</div>
+          <div class="l"><span class="gd-logo-chip"><img src="images/garda-logo.png" data-image-slot="brand-logo" alt="Logo Garda Data"><span>GARDA DATA · 14 / 14</span></span></div>
           <div class="r">PENUTUP</div>
         </div>
         <div data-anim="manifesto" style="display:flex;flex-direction:column;gap:2vh;position:relative;z-index:1">
