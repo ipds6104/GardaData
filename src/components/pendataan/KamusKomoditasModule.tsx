@@ -16,6 +16,7 @@ import {
   ShoppingBag,
   ShoppingCart,
   ArrowLeft,
+  ArrowRight,
   Info,
   Loader2,
   Filter,
@@ -248,6 +249,17 @@ export const KamusKomoditasModule: React.FC<KamusKomoditasModuleProps> = ({ onBa
     [expandedUid, activeTab, pushFeatureHistory]
   );
 
+  const closeDetailPopup = useCallback(() => {
+    try {
+      const st = window.history.state;
+      if (st && st.gardaPage === 'kamus-komoditas' && st.kamusInternal && st.expandedUid) {
+        window.history.back();
+        return;
+      }
+    } catch {}
+    setExpandedUid(null);
+  }, []);
+
   useEffect(() => {
     let active = true;
     const loadData = async () => {
@@ -418,6 +430,15 @@ export const KamusKomoditasModule: React.FC<KamusKomoditasModuleProps> = ({ onBa
   const visibleSearchResults = useMemo(() => {
     return searchResults.slice(0, visibleCount);
   }, [searchResults, visibleCount]);
+
+  const selectedDetailItem = useMemo(() => {
+    if (!expandedUid || !dataset) return null;
+    return (
+      searchResults.find(it => it.uid === expandedUid) ||
+      dataset.komoditas_items.find(it => it.uid === expandedUid) ||
+      null
+    );
+  }, [expandedUid, searchResults, dataset]);
 
   const susenasByKomoditas = useMemo(() => {
     const byKey = new Map<string, SusenasFreqItem[]>();
@@ -1156,11 +1177,11 @@ export const KamusKomoditasModule: React.FC<KamusKomoditasModuleProps> = ({ onBa
                           : 'border-[#EFE7F6] dark:border-slate-800 hover:border-[#D5C3F3]'
                       }`}
                     >
-                      {/* Initial Collapsed Row: Nama Baku, Nomor Halaman, Kode Kualitas */}
+                      {/* Initial Collapsed Row: Nama Baku, Jenis Kuesioner, Nomor Halaman, Kode Kualitas */}
                       <button
                         type="button"
                         onClick={() => toggleExpandRow(item.uid)}
-                        className="w-full px-4 py-3.5 flex items-center justify-between gap-3 text-left"
+                        className="w-full px-4 py-3.5 flex items-center justify-between gap-3 text-left cursor-pointer"
                       >
                         <div className="flex items-center gap-3 min-w-0">
                           <div
@@ -1196,170 +1217,8 @@ export const KamusKomoditasModule: React.FC<KamusKomoditasModuleProps> = ({ onBa
                           </div>
                         </div>
 
-                        <ChevronDown
-                          className={`w-5 h-5 text-[#8A7CA3] shrink-0 transition-transform duration-200 ${
-                            isExpanded ? 'rotate-180 text-[#7A4EE0]' : ''
-                          }`}
-                        />
+                        <ChevronRight className="w-5 h-5 text-[#9B72CF] shrink-0" />
                       </button>
-
-                      {/* Expanded Detailed Panel */}
-                      <AnimatePresence initial={false}>
-                        {isExpanded && (
-                          <motion.div
-                            initial={{ height: 0, opacity: 0 }}
-                            animate={{ height: 'auto', opacity: 1 }}
-                            exit={{ height: 0, opacity: 0 }}
-                            transition={{ duration: 0.2 }}
-                            className="border-t border-[#F3ECFA] dark:border-slate-800 bg-[#FCF9FF] dark:bg-[#241F35] px-4 py-4 space-y-3"
-                          >
-                            {/* Header Badges in Detail */}
-                            <div className="flex flex-wrap items-center gap-2">
-                              <span
-                                className={`px-2.5 py-1 rounded-full text-[11px] font-extrabold ${
-                                  isMakanan
-                                    ? 'bg-[#FFEAF1] text-[#BE185D]'
-                                    : 'bg-[#E6F2FF] text-[#1D4ED8]'
-                                }`}
-                              >
-                                {item.nama_kuesioner}
-                              </span>
-                              {!isMakanan && item.jenis_blok_pengeluaran && (
-                                <span
-                                  className={`px-2.5 py-1 rounded-full text-[11px] font-extrabold ${
-                                    item.blok === 'VI'
-                                      ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-200'
-                                      : 'bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-200'
-                                  }`}
-                                >
-                                  {item.jenis_blok_pengeluaran} (Blok {item.blok})
-                                </span>
-                              )}
-                            </div>
-
-                            {/* Specific Fields based on Makanan vs Non-Makanan */}
-                            {isMakanan ? (
-                              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs">
-                                <DetailField label="Nama Kuesioner" value={item.nama_kuesioner} />
-                                <DetailField label="Nomor Halaman Komoditas" value={`Halaman ${item.nomor_halaman}`} />
-                                <DetailField label="Kode Komoditas" value={item.kode_komoditas || item.kode_kualitas} mono />
-                                <DetailField label="Jenis Barang" value={item.nama_baku} />
-                                <DetailField
-                                  label="Kelompok Komoditas"
-                                  value={`${item.kelompok_komoditas}${item.kelompok_utama ? ` (${item.kelompok_utama})` : ''}`}
-                                />
-                                <DetailField label="Satuan Standar" value={item.satuan_standar || '-'} />
-                              </div>
-                            ) : (
-                              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs">
-                                <DetailField label="Nama Kuesioner" value={item.nama_kuesioner} />
-                                <DetailField label="Nomor Halaman Komoditas" value={`Halaman ${item.nomor_halaman}`} />
-                                <DetailField label="Nomor Urut Komoditas" value={String(item.nomor_urut_komoditas ?? '-')} />
-                                <DetailField label="Kode Kualitas" value={item.kode_kualitas} mono />
-                                <DetailField label="Jenis Barang dan Jasa" value={item.nama_baku} />
-                                <DetailField label="Kelompok Komoditas" value={item.kelompok_komoditas} />
-                                <DetailField
-                                  label="Kelompok Blok Jenis Pengeluaran"
-                                  value={item.kelompok_blok_jenis_pengeluaran || '-'}
-                                  span2
-                                />
-                                <DetailField
-                                  label="Klasifikasi Blok Pengeluaran"
-                                  value={item.jenis_blok_pengeluaran || '-'}
-                                />
-                              </div>
-                            )}
-
-                            {/* Enrichment from VPKRT-BL: Contoh Merk & Kondisi Karakteristik Ruta */}
-                            <div className="rounded-2xl bg-white dark:bg-[#1E1A2B] border border-[#EFE7F6] dark:border-slate-700 p-3.5 space-y-2 text-xs">
-                              <div className="flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-[#7A4EE0] dark:text-purple-300">
-                                <Tag className="w-3.5 h-3.5" />
-                                Referensi Tambahan VPKRT-BL
-                              </div>
-                              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                <div>
-                                  <span className="block text-[11px] font-bold text-[#8A7CA3]">Contoh Merek</span>
-                                  {item.contoh_merek.length > 0 ? (
-                                    <div className="flex flex-wrap gap-1.5 mt-1">
-                                      {item.contoh_merek.map((m, idx) => (
-                                        <span
-                                          key={idx}
-                                          className="px-2.5 py-0.5 rounded-full bg-[#FFF4DA] text-[#8A5300] dark:bg-amber-900/30 dark:text-amber-200 font-semibold"
-                                        >
-                                          {m}
-                                        </span>
-                                      ))}
-                                    </div>
-                                  ) : (
-                                    <p className="text-[#9C8EB4] italic mt-0.5">Tidak tercatat pada daftar konsistensi VPKRT-BL</p>
-                                  )}
-                                </div>
-                                <div>
-                                  <span className="block text-[11px] font-bold text-[#8A7CA3]">
-                                    Kondisi Karakteristik Rumah Tangga
-                                  </span>
-                                  {item.karakteristik_ruta.length > 0 ? (
-                                    <div className="flex flex-wrap gap-1.5 mt-1">
-                                      {item.karakteristik_ruta.map((k, idx) => (
-                                        <span
-                                          key={idx}
-                                          className="px-2.5 py-0.5 rounded-full bg-[#EFEAFF] text-[#5E35B1] dark:bg-purple-900/40 dark:text-purple-200 font-semibold"
-                                        >
-                                          {k}
-                                        </span>
-                                      ))}
-                                    </div>
-                                  ) : (
-                                    <p className="text-[#9C8EB4] italic mt-0.5">Tidak ada syarat karakteristik khusus di VPKRT-BL</p>
-                                  )}
-                                </div>
-                              </div>
-                            </div>
-
-                            {/* Frekuensi Muncul di Susenas Maret 2025 & Maret 2026 */}
-                            {(() => {
-                              const susenasMatches = getSusenasFreqForKomoditas(item);
-                              return (
-                                <div className="rounded-2xl bg-white dark:bg-[#1E1A2B] border border-[#EFE7F6] dark:border-slate-700 p-3.5 space-y-2 text-xs">
-                                  <div className="flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-[#D97706] dark:text-amber-300">
-                                    <BarChart3 className="w-3.5 h-3.5" />
-                                    Frekuensi Muncul di Susenas (Maret 2025 & Maret 2026)
-                                  </div>
-                                  {susenasMatches.length > 0 ? (
-                                    <div className="space-y-1.5">
-                                      {susenasMatches.map(sm => (
-                                        <div
-                                          key={`susenas-${sm.kategori}-${sm.kode}`}
-                                          className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-xs"
-                                        >
-                                          <span className="font-semibold text-[#2D1F45] dark:text-slate-200">
-                                            {sm.nama_komoditas}{' '}
-                                            <span className="text-[11px] font-normal text-[#8A7CA3]">
-                                              (Kode Susenas: {sm.kode})
-                                            </span>
-                                          </span>
-                                          <div className="flex flex-wrap items-center gap-x-3 text-[11px] text-[#6F5899] dark:text-purple-200">
-                                            <span>
-                                              Mar 2025: <strong>{sm.frekuensi_2025} ruta</strong> ({sm.persen_2025}%)
-                                            </span>
-                                            <span>
-                                              Mar 2026: <strong>{sm.frekuensi_2026} ruta</strong> ({sm.persen_2026}%)
-                                            </span>
-                                          </div>
-                                        </div>
-                                      ))}
-                                    </div>
-                                  ) : (
-                                    <p className="text-[#9C8EB4] italic">
-                                      Belum tercatat frekuensi langsung pada data agregat Susenas Maret 2025 & 2026
-                                    </p>
-                                  )}
-                                </div>
-                              );
-                            })()}
-                          </motion.div>
-                        )}
-                      </AnimatePresence>
                     </div>
                   );
                 })}
@@ -1612,6 +1471,218 @@ export const KamusKomoditasModule: React.FC<KamusKomoditasModuleProps> = ({ onBa
           </motion.div>
         )}
       </div>
+
+      {/* Pop-up Detail Komoditas (rapi, lucu, bisa ditutup via Back HP atau panah pojok kanan atas) */}
+      <AnimatePresence>
+        {selectedDetailItem && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={closeDetailPopup}
+            className="fixed inset-0 z-50 bg-[#2D1F45]/40 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4"
+          >
+            <motion.div
+              initial={{ opacity: 0, y: 40, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 30, scale: 0.96 }}
+              transition={{ type: 'spring', damping: 24, stiffness: 300 }}
+              onClick={e => e.stopPropagation()}
+              className="w-full sm:max-w-2xl bg-[#FDF9FF] dark:bg-[#1D182B] rounded-t-[30px] sm:rounded-[30px] border border-[#E9DDFB] dark:border-purple-900/40 shadow-2xl overflow-hidden max-h-[88vh] flex flex-col"
+            >
+              {/* Cute Pastel Popup Header */}
+              <div className="relative bg-gradient-to-r from-[#E8DCFF] via-[#FFEAF2] to-[#FFF4DC] dark:from-[#332652] dark:via-[#3C2233] dark:to-[#3A301C] px-5 pt-4 pb-4 border-b border-[#EFE7F6] dark:border-slate-800 shrink-0">
+                <div className="w-10 h-1 rounded-full bg-white/80 mx-auto mb-3 sm:hidden" />
+                <div className="flex items-start justify-between gap-3">
+                  <div className="flex items-start gap-3 min-w-0">
+                    <div
+                      className={`w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 shadow-sm bg-white/90 dark:bg-white/10 ${
+                        selectedDetailItem.tipe === 'makanan' ? 'text-[#DB2777]' : 'text-[#7A4EE0]'
+                      }`}
+                    >
+                      {selectedDetailItem.tipe === 'makanan' ? (
+                        <Utensils className="w-5 h-5" />
+                      ) : (
+                        <ShoppingBag className="w-5 h-5" />
+                      )}
+                    </div>
+                    <div className="min-w-0">
+                      <div className="flex flex-wrap items-center gap-1.5 mb-1">
+                        <span
+                          className={`px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${
+                            selectedDetailItem.tipe === 'makanan'
+                              ? 'bg-[#FFEAF1] text-[#BE185D]'
+                              : 'bg-[#E6F2FF] text-[#1D4ED8]'
+                          }`}
+                        >
+                          {selectedDetailItem.nama_kuesioner}
+                        </span>
+                        {selectedDetailItem.tipe === 'non_makanan' && selectedDetailItem.jenis_blok_pengeluaran && (
+                          <span
+                            className={`px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${
+                              selectedDetailItem.blok === 'VI'
+                                ? 'bg-emerald-100 text-emerald-800'
+                                : 'bg-amber-100 text-amber-800'
+                            }`}
+                          >
+                            {selectedDetailItem.jenis_blok_pengeluaran} (Blok {selectedDetailItem.blok})
+                          </span>
+                        )}
+                      </div>
+                      <h3 className="text-base sm:text-lg font-black text-[#2D1F45] dark:text-white leading-snug">
+                        {selectedDetailItem.nama_baku}
+                      </h3>
+                    </div>
+                  </div>
+
+                  {/* Top-Right Arrow Button to Close Popup */}
+                  <button
+                    type="button"
+                    onClick={closeDetailPopup}
+                    className="w-9 h-9 rounded-full bg-white/90 hover:bg-white dark:bg-white/15 dark:hover:bg-white/25 text-[#6B46C1] dark:text-purple-200 flex items-center justify-center shadow-sm transition-transform active:scale-95 shrink-0 cursor-pointer"
+                    title="Tutup Detail Komoditas"
+                  >
+                    <ArrowRight className="w-4 h-4" />
+                  </button>
+                </div>
+              </div>
+
+              {/* Scrollable Popup Body */}
+              <div className="p-4 sm:p-5 space-y-3.5 overflow-y-auto">
+                {selectedDetailItem.tipe === 'makanan' ? (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+                    <DetailField label="Nama Kuesioner" value={selectedDetailItem.nama_kuesioner} />
+                    <DetailField label="Nomor Halaman Komoditas" value={`Halaman ${selectedDetailItem.nomor_halaman}`} />
+                    <DetailField
+                      label="Kode Komoditas"
+                      value={selectedDetailItem.kode_komoditas || selectedDetailItem.kode_kualitas}
+                      mono
+                    />
+                    <DetailField label="Jenis Barang" value={selectedDetailItem.nama_baku} />
+                    <DetailField
+                      label="Kelompok Komoditas"
+                      value={`${selectedDetailItem.kelompok_komoditas}${
+                        selectedDetailItem.kelompok_utama ? ` (${selectedDetailItem.kelompok_utama})` : ''
+                      }`}
+                    />
+                    <DetailField label="Satuan Standar" value={selectedDetailItem.satuan_standar || '-'} />
+                  </div>
+                ) : (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+                    <DetailField label="Nama Kuesioner" value={selectedDetailItem.nama_kuesioner} />
+                    <DetailField label="Nomor Halaman Komoditas" value={`Halaman ${selectedDetailItem.nomor_halaman}`} />
+                    <DetailField
+                      label="Nomor Urut Komoditas"
+                      value={String(selectedDetailItem.nomor_urut_komoditas ?? '-')}
+                    />
+                    <DetailField label="Kode Kualitas" value={selectedDetailItem.kode_kualitas} mono />
+                    <DetailField label="Jenis Barang dan Jasa" value={selectedDetailItem.nama_baku} />
+                    <DetailField label="Kelompok Komoditas" value={selectedDetailItem.kelompok_komoditas} />
+                    <DetailField
+                      label="Kelompok Blok Jenis Pengeluaran"
+                      value={selectedDetailItem.kelompok_blok_jenis_pengeluaran || '-'}
+                      span2
+                    />
+                    <DetailField
+                      label="Klasifikasi Blok Pengeluaran"
+                      value={selectedDetailItem.jenis_blok_pengeluaran || '-'}
+                      span2
+                    />
+                  </div>
+                )}
+
+                {/* Enrichment from VPKRT-BL */}
+                <div className="rounded-2xl bg-white dark:bg-[#241E36] border border-[#EFE7F6] dark:border-slate-700 p-3.5 space-y-2 text-xs">
+                  <div className="flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-[#7A4EE0] dark:text-purple-300">
+                    <Tag className="w-3.5 h-3.5" />
+                    Referensi Tambahan VPKRT-BL
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                      <span className="block text-[11px] font-bold text-[#8A7CA3]">Contoh Merek</span>
+                      {selectedDetailItem.contoh_merek.length > 0 ? (
+                        <div className="flex flex-wrap gap-1.5 mt-1">
+                          {selectedDetailItem.contoh_merek.map((m, idx) => (
+                            <span
+                              key={idx}
+                              className="px-2.5 py-0.5 rounded-full bg-[#FFF4DA] text-[#8A5300] dark:bg-amber-900/30 dark:text-amber-200 font-semibold"
+                            >
+                              {m}
+                            </span>
+                          ))}
+                        </div>
+                      ) : (
+                        <p className="text-[#9C8EB4] italic mt-0.5">Tidak tercatat pada daftar konsistensi VPKRT-BL</p>
+                      )}
+                    </div>
+                    <div>
+                      <span className="block text-[11px] font-bold text-[#8A7CA3]">
+                        Kondisi Karakteristik Rumah Tangga
+                      </span>
+                      {selectedDetailItem.karakteristik_ruta.length > 0 ? (
+                        <div className="flex flex-wrap gap-1.5 mt-1">
+                          {selectedDetailItem.karakteristik_ruta.map((k, idx) => (
+                            <span
+                              key={idx}
+                              className="px-2.5 py-0.5 rounded-full bg-[#EFEAFF] text-[#5E35B1] dark:bg-purple-900/40 dark:text-purple-200 font-semibold"
+                            >
+                              {k}
+                            </span>
+                          ))}
+                        </div>
+                      ) : (
+                        <p className="text-[#9C8EB4] italic mt-0.5">Tidak ada syarat karakteristik khusus di VPKRT-BL</p>
+                      )}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Frekuensi Muncul di Susenas Maret 2025 & Maret 2026 */}
+                {(() => {
+                  const susenasMatches = getSusenasFreqForKomoditas(selectedDetailItem);
+                  return (
+                    <div className="rounded-2xl bg-white dark:bg-[#241E36] border border-[#EFE7F6] dark:border-slate-700 p-3.5 space-y-2 text-xs">
+                      <div className="flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-[#D97706] dark:text-amber-300">
+                        <BarChart3 className="w-3.5 h-3.5" />
+                        Frekuensi Muncul di Susenas (Maret 2025 & Maret 2026)
+                      </div>
+                      {susenasMatches.length > 0 ? (
+                        <div className="space-y-1.5">
+                          {susenasMatches.map(sm => (
+                            <div
+                              key={`susenas-popup-${sm.kategori}-${sm.kode}`}
+                              className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-xs"
+                            >
+                              <span className="font-semibold text-[#2D1F45] dark:text-slate-200">
+                                {sm.nama_komoditas}{' '}
+                                <span className="text-[11px] font-normal text-[#8A7CA3]">
+                                  (Kode Susenas: {sm.kode})
+                                </span>
+                              </span>
+                              <div className="flex flex-wrap items-center gap-x-3 text-[11px] text-[#6F5899] dark:text-purple-200">
+                                <span>
+                                  Mar 2025: <strong>{sm.frekuensi_2025} ruta</strong> ({sm.persen_2025}%)
+                                </span>
+                                <span>
+                                  Mar 2026: <strong>{sm.frekuensi_2026} ruta</strong> ({sm.persen_2026}%)
+                                </span>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      ) : (
+                        <p className="text-[#9C8EB4] italic">
+                          Belum tercatat frekuensi langsung pada data agregat Susenas Maret 2025 & 2026
+                        </p>
+                      )}
+                    </div>
+                  );
+                })()}
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* Mobile Bottom Navigation Bar: uniform style, active tab floats in a purple circle */}
       <div className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-[#1B1726]/95 backdrop-blur-md border-t border-[#EFE7F6] dark:border-slate-800 rounded-t-[26px] px-4 py-2 shadow-[0_-8px_25px_-10px_rgba(45,31,69,0.15)]">
