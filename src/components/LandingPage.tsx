@@ -3,7 +3,7 @@ import {
   BookOpen, BookOpenCheck, Briefcase, Ruler, Map, FileEdit, Users, 
   TrendingUp, MonitorPlay, ArrowRight, Activity, MapPin, ScanLine, 
   Award, Calculator, BarChart3, ShieldCheck, LayoutGrid, List, 
-  SlidersHorizontal, Check, Eye, EyeOff, X, Sparkles, ShoppingCart
+  SlidersHorizontal, Check, Eye, EyeOff, X, Sparkles, ShoppingCart, GraduationCap
 } from 'lucide-react';
 import { useAuth, isAhmadAuliaUser } from '../lib/auth';
 
@@ -143,6 +143,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate }) => {
     { id: 'kbli-2025', name: 'KBLI 2025', desc: 'Klasifikasi Baku Lapangan Usaha' },
     { id: 'kbji-2014', name: 'KBJI 2026', desc: 'Klasifikasi Baku Jabatan Indonesia' },
     { id: 'kamus-komoditas', name: 'Kamus Komoditas', desc: 'Validasi VPKRT-BL & Pencarian Fuzzy VPKRT27' },
+    { id: 'kode-pendidikan', name: 'Kode Pendidikan', desc: 'Klasifikasi Kode Pendidikan Menurut Bidang Studi' },
     { id: 'imputation', name: 'Imputasi Susenas-Seruti', desc: 'Panduan batas nilai lapangan' },
     { id: 'infrastructure', name: 'Infrastruktur Desa', desc: 'Monitoring infrastruktur desa' },
     { id: 'monitoring', name: 'Dashboad Monitoing', desc: 'Pantau akumulasi progres lapangan' },
@@ -426,6 +427,27 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate }) => {
                       iconColor="text-purple-600 dark:text-purple-400"
                       bgColor="bg-purple-50"
                       onClick={() => onNavigate('kamus-komoditas')}
+                    />
+                  )
+                )}
+                {isAppVisible('kode-pendidikan') && (
+                  viewMode === 'card' ? (
+                    <FeatureCard
+                      title="Kode Pendidikan"
+                      description="Pencarian cepat kode pendidikan, jurusan, program studi, dan rumpun ilmu standar Sakernas."
+                      icon={GraduationCap}
+                      iconColor="text-teal-600 dark:text-teal-400"
+                      bgColor="bg-teal-50"
+                      onClick={() => onNavigate('kode-pendidikan')}
+                    />
+                  ) : (
+                    <FeatureListItem
+                      title="Kode Pendidikan"
+                      description="Pencarian cepat kode pendidikan, jurusan, program studi, dan rumpun ilmu standar Sakernas."
+                      icon={GraduationCap}
+                      iconColor="text-teal-600 dark:text-teal-400"
+                      bgColor="bg-teal-50"
+                      onClick={() => onNavigate('kode-pendidikan')}
                     />
                   )
                 )}

@@ -718,14 +718,22 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
             code_verifier: codeVerifier
           });
 
-          const tokenRes = await fetch('https://auth.dvlpid.my.id/t/bps/token', {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/x-www-form-urlencoded',
-              'Accept': 'application/json'
-            },
-            body: tokenBody.toString()
-          });
+          const tokenController = new AbortController();
+          const tokenTimer = setTimeout(() => tokenController.abort(), 12000);
+          let tokenRes: Response;
+          try {
+            tokenRes = await fetch('https://auth.dvlpid.my.id/t/bps/token', {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/x-www-form-urlencoded',
+                'Accept': 'application/json'
+              },
+              body: tokenBody.toString(),
+              signal: tokenController.signal
+            });
+          } finally {
+            clearTimeout(tokenTimer);
+          }
 
           if (tokenRes.ok) {
             tokenData = await tokenRes.json();
@@ -738,15 +746,25 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
               }
             }
 
-            // 1b. Ambil atau lengkapi profil via endpoint UserInfo jika ada access_token
+            // 1b. Hanya panggil /userinfo jika id_token belum memuat nip/username, name, dan email secara lengkap
+            const hasCompleteIdClaims = Boolean(
+              userInfo &&
+              (userInfo.nip || userInfo.preferred_username || userInfo.username || userInfo.sub) &&
+              userInfo.name &&
+              userInfo.email
+            );
+
             const accessToken = tokenData?.access_token || tokenData?.accessToken;
-            if (accessToken) {
+            if (accessToken && !hasCompleteIdClaims) {
+              const uiController = new AbortController();
+              const uiTimer = setTimeout(() => uiController.abort(), 4000);
               try {
                 const userinfoRes = await fetch('https://auth.dvlpid.my.id/t/bps/userinfo', {
                   headers: {
                     'Authorization': `Bearer ${accessToken}`,
                     'Accept': 'application/json'
-                  }
+                  },
+                  signal: uiController.signal
                 });
                 if (userinfoRes.ok) {
                   const uiData = await userinfoRes.json();
@@ -754,6 +772,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
                 }
               } catch (uiErr) {
                 console.warn('UserInfo fetch error:', uiErr);
+              } finally {
+                clearTimeout(uiTimer);
               }
             }
 

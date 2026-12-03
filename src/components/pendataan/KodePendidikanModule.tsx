@@ -1,4 +1,5 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useMemo } from 'react';
+import Fuse from 'fuse.js';
 import {
   GraduationCap,
   Search,
@@ -12,6 +13,7 @@ import {
   Loader2,
   ArrowUpRight,
   ChevronRight,
+  ChevronDown,
   Sparkles,
   FileText
 } from 'lucide-react';
@@ -60,6 +62,7 @@ const BADGE_COLORS = [
 ];
 
 export const KodePendidikanModule: React.FC<KodePendidikanModuleProps> = () => {
+  const [allItems, setAllItems] = useState<PendidikanItem[]>([]);
   const [sections, setSections] = useState<SectionSummary[]>([]);
   const [selectedSection, setSelectedSection] = useState<string>('ALL');
   const [searchQuery, setSearchQuery] = useState('');
@@ -81,6 +84,7 @@ export const KodePendidikanModule: React.FC<KodePendidikanModuleProps> = () => {
   const [loading, setLoading] = useState(false);
   const [selectedItem, setSelectedItem] = useState<PendidikanItem | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [isSectionDropdownOpen, setIsSectionDropdownOpen] = useState(false);
 
   const [stats, setStats] = useState<{
     total_items: number;
@@ -95,6 +99,7 @@ export const KodePendidikanModule: React.FC<KodePendidikanModuleProps> = () => {
   } | null>(null);
 
   const searchContainerRef = useRef<HTMLDivElement>(null);
+  const sectionDropdownRef = useRef<HTMLDivElement>(null);
   const selectionStartTimeRef = useRef<number>(Date.now());
 
   const fetchStats = async () => {
@@ -108,19 +113,103 @@ export const KodePendidikanModule: React.FC<KodePendidikanModuleProps> = () => {
   };
 
   useEffect(() => {
+    let active = true;
     fetchStats();
-    fetch('/api/pendidikan/sections')
-      .then(r => (r.ok ? r.json() : []))
-      .then(data => {
-        if (Array.isArray(data)) setSections(data);
+    import('../../data/kode_pendidikan.json')
+      .then(mod => {
+        if (!active) return;
+        const raw = (mod.default || mod) as { sections?: any[] };
+        const rawSections = Array.isArray(raw.sections) ? raw.sections : [];
+        const flat: PendidikanItem[] = [];
+        const secSummaries: SectionSummary[] = [];
+
+        for (const sec of rawSections) {
+          const kodeBagian = String(sec.kode_bagian || '');
+          const namaBidangStudi = String(sec.nama_bidang_studi || '');
+          const tipeTabel = String(sec.tipe_tabel || '');
+          let secCount = 0;
+
+          if (tipeTabel === 'datar' && Array.isArray(sec.items)) {
+            for (const item of sec.items) {
+              flat.push({
+                id: `${kodeBagian}:${item.kode}:${item.nama_prodi}`,
+                kode: String(item.kode),
+                kode_bagian: kodeBagian,
+                nama_bidang_studi: namaBidangStudi,
+                tipe_tabel: tipeTabel,
+                nama_rumpun: null,
+                nama_jurusan: item.nama_prodi,
+                kompetensi_keahlian: []
+              });
+              secCount++;
+            }
+          } else if (tipeTabel === 'hierarki' && Array.isArray(sec.rumpun)) {
+            for (const r of sec.rumpun) {
+              const namaRumpun = r.nama_rumpun || null;
+              for (const j of r.jurusan || []) {
+                const prodiList = Array.isArray(j.kompetensi_keahlian)
+                  ? j.kompetensi_keahlian
+                  : Array.isArray(j.nama_prodi)
+                  ? j.nama_prodi
+                  : [];
+                flat.push({
+                  id: `${kodeBagian}:${j.kode}:${j.nama_jurusan}`,
+                  kode: String(j.kode),
+                  kode_bagian: kodeBagian,
+                  nama_bidang_studi: namaBidangStudi,
+                  tipe_tabel: tipeTabel,
+                  nama_rumpun: namaRumpun,
+                  nama_jurusan: j.nama_jurusan,
+                  kompetensi_keahlian: prodiList
+                });
+                secCount++;
+              }
+            }
+            for (const k of sec.khusus || []) {
+              flat.push({
+                id: `${kodeBagian}:${k.kode}:${k.nama}`,
+                kode: String(k.kode),
+                kode_bagian: kodeBagian,
+                nama_bidang_studi: namaBidangStudi,
+                tipe_tabel: tipeTabel,
+                nama_rumpun: 'Khusus',
+                nama_jurusan: k.nama,
+                kompetensi_keahlian: []
+              });
+              secCount++;
+            }
+          }
+
+          secSummaries.push({
+            kode_bagian: kodeBagian,
+            nama_bidang_studi: namaBidangStudi,
+            tipe_tabel: tipeTabel,
+            total_items: secCount,
+            total_rumpun: Array.isArray(sec.rumpun) ? sec.rumpun.length : 0
+          });
+        }
+
+        setAllItems(flat);
+        setSections(secSummaries);
       })
-      .catch(() => {});
+      .catch(() => {
+        fetch('/api/pendidikan/sections')
+          .then(r => (r.ok ? r.json() : []))
+          .then(data => {
+            if (active && Array.isArray(data)) setSections(data);
+          })
+          .catch(() => {});
+      });
+
+    return () => {
+      active = false;
+    };
   }, []);
 
   useEffect(() => {
     const timer = setTimeout(() => {
       setDebouncedQuery(searchQuery.trim());
-    }, 220);
+    }, 50);
     return () => clearTimeout(timer);
   }, [searchQuery]);
 
@@ -129,52 +218,109 @@ export const KodePendidikanModule: React.FC<KodePendidikanModuleProps> = () => {
       if (searchContainerRef.current && !searchContainerRef.current.contains(e.target as Node)) {
         setIsSearchFocused(false);
       }
+      if (sectionDropdownRef.current && !sectionDropdownRef.current.contains(e.target as Node)) {
+        setIsSectionDropdownOpen(false);
+      }
     };
     document.addEventListener('mousedown', handleClickOutside);
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
-  useEffect(() => {
-    let active = true;
-    const runSearch = async () => {
-      setLoading(true);
-      try {
-        const params = new URLSearchParams({
-          q: debouncedQuery,
-          section: selectedSection,
-          limit: '40'
-        });
-        const res = await fetch(`/api/pendidikan/search?${params.toString()}`);
-        if (!res.ok) throw new Error('Search failed');
-        const data = await res.json();
-        if (!active) return;
-        setResults(Array.isArray(data.items) ? data.items : []);
-        setSuggestedSections(Array.isArray(data.suggested_sections) ? data.suggested_sections : []);
-        setTotalResults(data.total || 0);
-        setExecTimeMs(data.execution_time_ms ?? null);
-        selectionStartTimeRef.current = Date.now();
+  const fuseIndex = useMemo(() => {
+    if (allItems.length === 0) return null;
+    return new Fuse(allItems, {
+      keys: [
+        { name: 'kode', weight: 0.35 },
+        { name: 'nama_jurusan', weight: 0.4 },
+        { name: 'kompetensi_keahlian', weight: 0.15 },
+        { name: 'nama_rumpun', weight: 0.05 },
+        { name: 'nama_bidang_studi', weight: 0.05 }
+      ],
+      threshold: 0.32,
+      ignoreLocation: true,
+      minMatchCharLength: 1
+    });
+  }, [allItems]);
 
-        if (debouncedQuery.length >= 2) {
-          setRecentSearches(prev => {
-            const next = [debouncedQuery, ...prev.filter(x => x !== debouncedQuery)].slice(0, 8);
-            try {
-              localStorage.setItem('pendidikan_recent_searches', JSON.stringify(next));
-            } catch {}
-            return next;
-          });
-          fetchStats();
+  useEffect(() => {
+    if (allItems.length === 0) return;
+    const t0 = performance.now();
+    const q = debouncedQuery.trim();
+    const qLower = q.toLowerCase();
+
+    let matched: PendidikanItem[] = [];
+    if (!q) {
+      matched = selectedSection === 'ALL'
+        ? allItems
+        : allItems.filter(it => it.kode_bagian === selectedSection);
+    } else {
+      // Fast exact/substring pass first + Fuse fuzzy fallback
+      const directMatches: Array<{ item: PendidikanItem; rank: number }> = [];
+      const seen = new Set<string>();
+      for (const it of allItems) {
+        const kLower = it.kode.toLowerCase();
+        const jLower = it.nama_jurusan.toLowerCase();
+        const pJoined = it.kompetensi_keahlian.join(' ').toLowerCase();
+        let rank = -1;
+        if (kLower === qLower || jLower === qLower) rank = 0;
+        else if (kLower.startsWith(qLower) || jLower.startsWith(qLower)) rank = 1;
+        else if (jLower.includes(qLower) || kLower.includes(qLower)) rank = 2;
+        else if (pJoined.includes(qLower)) rank = 3;
+        if (rank !== -1) {
+          directMatches.push({ item: it, rank });
+          seen.add(it.id);
         }
-      } catch {
-        if (active) setResults([]);
-      } finally {
-        if (active) setLoading(false);
       }
-    };
-    runSearch();
-    return () => {
-      active = false;
-    };
-  }, [debouncedQuery, selectedSection]);
+      directMatches.sort((a, b) => a.rank - b.rank || a.item.kode.localeCompare(b.item.kode));
+      matched = directMatches.map(d => d.item);
+
+      if (fuseIndex && matched.length < 40) {
+        for (const r of fuseIndex.search(q)) {
+          if (!seen.has(r.item.id)) {
+            matched.push(r.item);
+            seen.add(r.item.id);
+          }
+          if (matched.length >= 120) break;
+        }
+      }
+    }
+
+    // Compute suggested_sections across all matched items before section filter
+    const secCountMap = new Map<string, { kode_bagian: string; nama_bidang_studi: string; count: number }>();
+    for (const it of matched) {
+      const existing = secCountMap.get(it.kode_bagian);
+      if (existing) {
+        existing.count++;
+      } else {
+        secCountMap.set(it.kode_bagian, {
+          kode_bagian: it.kode_bagian,
+          nama_bidang_studi: it.nama_bidang_studi,
+          count: 1
+        });
+      }
+    }
+    setSuggestedSections(Array.from(secCountMap.values()).sort((a, b) => b.count - a.count));
+
+    const finalFiltered = selectedSection === 'ALL'
+      ? matched
+      : matched.filter(it => it.kode_bagian === selectedSection);
+
+    setResults(finalFiltered.slice(0, 60));
+    setTotalResults(finalFiltered.length);
+    setExecTimeMs(Math.max(1, Math.round(performance.now() - t0)));
+    setLoading(false);
+    selectionStartTimeRef.current = Date.now();
+
+    if (q.length >= 2) {
+      setRecentSearches(prev => {
+        const next = [q, ...prev.filter(x => x !== q)].slice(0, 8);
+        try {
+          localStorage.setItem('pendidikan_recent_searches', JSON.stringify(next));
+        } catch {}
+        return next;
+      });
+    }
+  }, [allItems, fuseIndex, debouncedQuery, selectedSection]);
 
   const removeRecentSearch = (e: React.MouseEvent, term: string) => {
     e.stopPropagation();
@@ -319,19 +465,93 @@ export const KodePendidikanModule: React.FC<KodePendidikanModuleProps> = () => {
               )}
             </div>
 
-            <div className="flex items-center gap-2 px-2 pb-1 sm:pb-0">
-              <select
-                value={selectedSection}
-                onChange={e => setSelectedSection(e.target.value)}
-                className="px-3.5 py-2 rounded-2xl bg-slate-100 dark:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-200 border border-transparent focus:border-[#4DB69A] focus:outline-none cursor-pointer"
+            <div className="relative px-2 pb-1 sm:pb-0" ref={sectionDropdownRef}>
+              <button
+                type="button"
+                onClick={() => {
+                  setIsSectionDropdownOpen(prev => !prev);
+                  setIsSearchFocused(false);
+                }}
+                className={`w-full sm:w-auto min-w-[200px] max-w-[280px] flex items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-2xl text-xs font-bold transition-all cursor-pointer border ${
+                  isSectionDropdownOpen
+                    ? 'bg-emerald-50 dark:bg-emerald-950/40 border-[#4DB69A] text-[#1E1B4B] dark:text-white ring-2 ring-[#4DB69A]/20'
+                    : 'bg-slate-100/90 dark:bg-slate-800 hover:bg-slate-200/70 dark:hover:bg-slate-700/80 border-transparent text-slate-700 dark:text-slate-200'
+                }`}
               >
-                <option value="ALL">Semua Bidang Studi</option>
-                {sections.map(s => (
-                  <option key={s.kode_bagian} value={s.kode_bagian}>
-                    {s.kode_bagian} — {s.nama_bidang_studi.replace(/^[A-F]\.\s*/, '').slice(0, 32)}
-                  </option>
-                ))}
-              </select>
+                <span className="truncate">
+                  {selectedSection === 'ALL'
+                    ? 'Semua Bidang Studi'
+                    : (() => {
+                        const found = sections.find(s => s.kode_bagian === selectedSection);
+                        return found ? `${found.kode_bagian} — ${found.nama_bidang_studi.replace(/^[A-F]\.\s*/, '')}` : selectedSection;
+                      })()}
+                </span>
+                <ChevronDown
+                  className={`w-4 h-4 text-[#4DB69A] shrink-0 transition-transform duration-200 ${
+                    isSectionDropdownOpen ? 'rotate-180' : ''
+                  }`}
+                />
+              </button>
+
+              <AnimatePresence>
+                {isSectionDropdownOpen && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 6, scale: 0.98 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: 4, scale: 0.98 }}
+                    transition={{ duration: 0.15 }}
+                    className="absolute right-0 left-0 sm:left-auto sm:w-96 mt-2 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl p-1.5 z-50 max-h-80 overflow-y-auto space-y-1"
+                  >
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSelectedSection('ALL');
+                        setIsSectionDropdownOpen(false);
+                      }}
+                      className={`w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-left text-xs transition-colors cursor-pointer ${
+                        selectedSection === 'ALL'
+                          ? 'bg-emerald-50 dark:bg-emerald-950/50 text-[#0F766E] dark:text-emerald-300 font-extrabold'
+                          : 'hover:bg-slate-50 dark:hover:bg-slate-800/70 text-slate-700 dark:text-slate-200 font-bold'
+                      }`}
+                    >
+                      <span>Semua Bidang Studi</span>
+                      <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                        {sections.length} Bagian
+                      </span>
+                    </button>
+
+                    {sections.map((s, idx) => {
+                      const active = selectedSection === s.kode_bagian;
+                      const badgeCls = BADGE_COLORS[idx % BADGE_COLORS.length];
+                      return (
+                        <button
+                          key={s.kode_bagian}
+                          type="button"
+                          onClick={() => {
+                            setSelectedSection(s.kode_bagian);
+                            setIsSectionDropdownOpen(false);
+                          }}
+                          className={`w-full flex items-center justify-between gap-2.5 px-3 py-2.5 rounded-xl text-left text-xs transition-colors cursor-pointer ${
+                            active
+                              ? 'bg-emerald-50 dark:bg-emerald-950/50 text-[#0F766E] dark:text-emerald-300 font-bold'
+                              : 'hover:bg-slate-50 dark:hover:bg-slate-800/70 text-slate-700 dark:text-slate-200 font-medium'
+                          }`}
+                        >
+                          <div className="flex items-center gap-2.5 min-w-0">
+                            <span className={`w-7 h-7 rounded-lg flex items-center justify-center font-black text-[11px] shrink-0 ${badgeCls}`}>
+                              {s.kode_bagian}
+                            </span>
+                            <span className="leading-snug">{s.nama_bidang_studi.replace(/^[A-F]\.\s*/, '')}</span>
+                          </div>
+                          <span className="shrink-0 px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">
+                            {s.total_items}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </div>
           </div>
 
@@ -408,242 +628,274 @@ export const KodePendidikanModule: React.FC<KodePendidikanModuleProps> = () => {
             )}
           </AnimatePresence>
 
-          {/* Saran Kategori Bidang Studi yang Sesuai saat User Mengetik Keyword */}
-          {debouncedQuery && suggestedSections.length > 0 && (
-            <div className="mt-2.5 flex flex-wrap items-center gap-2 px-1">
-              <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400">
-                Saran Kategori Sesuai:
-              </span>
-              <button
-                type="button"
-                onClick={() => setSelectedSection('ALL')}
-                className={`px-2.5 py-1 rounded-full text-[11px] font-bold transition-colors cursor-pointer ${
-                  selectedSection === 'ALL'
-                    ? 'bg-[#4DB69A] text-white'
-                    : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-[#4DB69A]'
-                }`}
-              >
-                Semua ({totalResults})
-              </button>
-              {suggestedSections.map(s => (
-                <button
-                  key={s.kode_bagian}
-                  type="button"
-                  onClick={() => setSelectedSection(selectedSection === s.kode_bagian ? 'ALL' : s.kode_bagian)}
-                  className={`px-2.5 py-1 rounded-full text-[11px] font-bold transition-colors cursor-pointer ${
-                    selectedSection === s.kode_bagian
-                      ? 'bg-[#FF6B4A] text-white'
-                      : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-[#FF6B4A]'
-                  }`}
-                >
-                  {s.kode_bagian} • {s.nama_bidang_studi.replace(/^[A-F]\.\s*/, '').slice(0, 26)} ({s.count})
-                </button>
-              ))}
-            </div>
-          )}
         </div>
 
-        {/* 3-COLUMN DASHBOARD LAYOUT (Persis Gambar Referensi) */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-          {/* KOLOM 1 (KIRI): Bidang Studi (Popular Courses style) */}
-          <div className="lg:col-span-4 space-y-3">
-            <div className="flex items-center justify-between px-1">
-              <h3 className="text-base font-black text-[#1E1B4B] dark:text-white">Bidang Studi</h3>
-              <button
-                type="button"
-                onClick={() => setSelectedSection('ALL')}
-                className="text-xs font-bold px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:border-[#4DB69A] cursor-pointer"
-              >
-                Semua ({sections.length})
-              </button>
-            </div>
-
-            <div className="space-y-2.5">
-              {sections.map((sec, idx) => {
-                const isActive = selectedSection === sec.kode_bagian;
-                const badgeCls = BADGE_COLORS[idx % BADGE_COLORS.length];
-                return (
-                  <div
-                    key={sec.kode_bagian}
-                    onClick={() => setSelectedSection(isActive ? 'ALL' : sec.kode_bagian)}
-                    className={`flex items-center justify-between p-3 rounded-2xl bg-white dark:bg-slate-900 border transition-all cursor-pointer ${
-                      isActive
-                        ? 'border-[#FF6B4A] shadow-md scale-[1.01]'
-                        : 'border-slate-200/80 dark:border-slate-800 hover:shadow-xs'
-                    }`}
-                  >
-                    <div className="flex items-center gap-3 min-w-0">
-                      <div className={`w-10 h-10 rounded-xl flex items-center justify-center font-black text-xs shrink-0 ${badgeCls}`}>
-                        {sec.kode_bagian}
-                      </div>
-                      <div className="min-w-0">
-                        <div className="text-xs font-extrabold text-slate-800 dark:text-slate-100 truncate">
-                          {sec.nama_bidang_studi}
-                        </div>
-                        <div className="text-[11px] text-slate-500 dark:text-slate-400">
-                          {sec.total_items} Jurusan/Prodi
-                        </div>
-                      </div>
+        {/* DASHBOARD LAYOUT */}
+        {(() => {
+          const isSearching = debouncedQuery.trim().length > 0;
+          const isInitialView = !isSearching && selectedSection === 'ALL';
+          return (
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+              {/* Saat user melakukan pencarian: tampilkan Rekomendasi Bidang Studi + Daftar Jurusan terbungkus dalam 1 kotak */}
+              {isSearching ? (
+                <div className="lg:col-span-12 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/90 dark:border-slate-800 shadow-sm p-4 sm:p-5 space-y-5">
+                  {/* Bagian 1 (Atas): Rekomendasi Jurusan / Prodi & Kode Jurusan */}
+                  <div className="space-y-2.5">
+                    <div className="flex items-center justify-between">
+                      <h3 className="text-sm font-black text-[#1E1B4B] dark:text-white flex items-center gap-2">
+                        <BookOpen className="w-4 h-4 text-[#FF6B4A]" />
+                        <span>Rekomendasi Jurusan / Prodi</span>
+                      </h3>
+                      <span className="text-xs font-bold text-slate-400">
+                        {totalResults} ditemukan
+                      </span>
                     </div>
 
-                    <button
-                      type="button"
-                      className={`px-3 py-1.5 rounded-xl text-[11px] font-bold shrink-0 ml-2 transition-colors ${
-                        isActive
-                          ? 'bg-[#FF6B4A] text-white'
-                          : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
-                      }`}
-                    >
-                      {isActive ? 'Aktif' : 'Lihat'}
-                    </button>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* KOLOM 2 (TENGAH): Current Activity & Metric Cards */}
-          <div className="lg:col-span-4 space-y-4">
-            <div className="flex items-center justify-between px-1">
-              <h3 className="text-base font-black text-[#1E1B4B] dark:text-white">Aktivitas Pencarian</h3>
-              {execTimeMs !== null && (
-                <span className="text-[11px] font-bold text-slate-400">{execTimeMs} ms</span>
-              )}
-            </div>
-
-            {/* Teal Progress Card */}
-            <div className="p-5 rounded-[24px] bg-gradient-to-br from-[#45B093] to-[#4DB69A] text-white shadow-xs space-y-4">
-              <div className="flex items-start justify-between">
-                <div>
-                  <h4 className="font-extrabold text-sm">Rekam Riwayat Pencarian</h4>
-                  <p className="text-[11px] text-white/80">Skema Telemetri KBJI 2026</p>
-                </div>
-                <div className="w-8 h-8 rounded-xl bg-white/20 flex items-center justify-center">
-                  <History className="w-4 h-4 text-white" />
-                </div>
-              </div>
-
-              {/* Smooth Curve SVG ala gambar referensi */}
-              <div className="h-20 w-full flex items-end">
-                <svg className="w-full h-full overflow-visible" viewBox="0 0 220 60" fill="none">
-                  <path
-                    d="M0 50 Q 35 45, 65 32 T 130 28 T 185 12 T 220 8"
-                    stroke="rgba(255,255,255,0.9)"
-                    strokeWidth="2.5"
-                    strokeLinecap="round"
-                    fill="none"
-                  />
-                  <circle cx="185" cy="12" r="4" fill="#FACC15" stroke="#fff" strokeWidth="1.5" />
-                </svg>
-              </div>
-
-              <div className="flex items-center justify-between text-xs font-bold pt-1 border-t border-white/15">
-                <span>{recordedSearches.toLocaleString('id-ID')} pencarian terekam</span>
-                <span>{recordedSelections.toLocaleString('id-ID')} pilihan</span>
-              </div>
-            </div>
-
-            {/* 2 Bottom Cards: Yellow & Coral */}
-            <div className="grid grid-cols-2 gap-3.5">
-              <div className="p-4 rounded-[22px] bg-[#FACC15] text-[#422006] shadow-xs flex flex-col justify-between min-h-[124px]">
-                <div>
-                  <div className="text-2xl font-black leading-none">
-                    {totalResults.toLocaleString('id-ID')}
-                  </div>
-                  <div className="text-xs font-bold mt-1 opacity-85">Hasil Ditemukan</div>
-                </div>
-                <div className="flex items-center justify-between pt-3">
-                  <div className="h-1.5 w-16 rounded-full bg-[#422006]/20 overflow-hidden">
-                    <div className="h-full w-2/3 bg-[#422006] rounded-full" />
-                  </div>
-                  <div className="w-7 h-7 rounded-full bg-white flex items-center justify-center">
-                    <ArrowUpRight className="w-3.5 h-3.5 text-[#422006]" />
-                  </div>
-                </div>
-              </div>
-
-              <div className="p-4 rounded-[22px] bg-[#FF6B4A] text-white shadow-xs flex flex-col justify-between min-h-[124px]">
-                <div>
-                  <div className="text-2xl font-black leading-none">
-                    {stats ? stats.total_rumpun : 47}
-                  </div>
-                  <div className="text-xs font-bold mt-1 opacity-90">Rumpun Ilmu</div>
-                </div>
-                <div className="flex items-center justify-between pt-3">
-                  <span className="text-[10px] font-bold opacity-85">Hierarki Resmi</span>
-                  <div className="w-7 h-7 rounded-full bg-white flex items-center justify-center">
-                    <Layers className="w-3.5 h-3.5 text-[#FF6B4A]" />
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* KOLOM 3 (KANAN): Daftar Jurusan / Prodi (Best Instructors style) */}
-          <div className="lg:col-span-4 space-y-3">
-            <div className="flex items-center justify-between px-1">
-              <h3 className="text-base font-black text-[#1E1B4B] dark:text-white">
-                {debouncedQuery ? 'Hasil Pencarian' : 'Daftar Jurusan / Prodi'}
-              </h3>
-              <span className="text-xs font-bold text-slate-400">
-                {totalResults} data
-              </span>
-            </div>
-
-            <div className="space-y-2.5 max-h-[560px] overflow-y-auto pr-1">
-              {loading ? (
-                <div className="p-8 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col items-center justify-center">
-                  <Loader2 className="w-6 h-6 text-[#4DB69A] animate-spin mb-2" />
-                  <span className="text-xs font-bold text-slate-500">Mencari kode pendidikan...</span>
-                </div>
-              ) : results.length === 0 ? (
-                <div className="p-8 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center">
-                  <p className="text-xs font-bold text-slate-500">Tidak ada jurusan/prodi yang cocok.</p>
-                </div>
-              ) : (
-                results.map(item => {
-                  const isCopied = copiedId === item.id;
-                  return (
-                    <div
-                      key={item.id}
-                      onClick={() => handleSelectItem(item)}
-                      className="flex items-center justify-between p-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 hover:border-[#4DB69A] hover:shadow-xs transition-all cursor-pointer"
-                    >
-                      <div className="flex items-center gap-3 min-w-0">
-                        <div className="w-10 h-10 rounded-full bg-emerald-50 dark:bg-emerald-950/50 text-[#45B093] flex items-center justify-center font-mono font-black text-xs shrink-0 border border-emerald-200/70">
-                          {item.kode}
-                        </div>
-                        <div className="min-w-0">
-                          <div className="text-xs font-extrabold text-slate-800 dark:text-slate-100 truncate">
-                            {item.nama_jurusan}
-                          </div>
-                          <div className="text-[10px] text-slate-500 dark:text-slate-400 truncate">
-                            {item.kode_bagian} {item.nama_rumpun ? `• ${item.nama_rumpun}` : ''}
-                            {item.kompetensi_keahlian.length > 0 ? ` • ${item.kompetensi_keahlian.length} prodi` : ''}
-                          </div>
-                        </div>
+                    {loading ? (
+                      <div className="p-8 flex flex-col items-center justify-center">
+                        <Loader2 className="w-6 h-6 text-[#4DB69A] animate-spin mb-2" />
+                        <span className="text-xs font-bold text-slate-500">Mencari kode pendidikan...</span>
                       </div>
+                    ) : results.length === 0 ? (
+                      <div className="p-6 text-center">
+                        <p className="text-xs font-bold text-slate-500">Tidak ada jurusan/prodi yang cocok.</p>
+                      </div>
+                    ) : (
+                      <div className="divide-y divide-slate-100 dark:divide-slate-800 rounded-2xl border border-slate-200/70 dark:border-slate-800 overflow-hidden max-h-[540px] overflow-y-auto">
+                        {results.map(item => {
+                          const isCopied = copiedId === item.id;
+                          return (
+                            <div
+                              key={item.id}
+                              onClick={() => handleSelectItem(item)}
+                              className="flex items-center justify-between gap-3 px-3.5 py-3 hover:bg-emerald-50/40 dark:hover:bg-slate-800/50 transition-colors cursor-pointer"
+                            >
+                              <div className="flex items-center gap-3 min-w-0">
+                                <span className="px-2.5 py-1 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 text-[#0F766E] dark:text-emerald-300 font-bold text-xs shrink-0 border border-emerald-200/70 dark:border-emerald-800/60">
+                                  Kode: {item.kode}
+                                </span>
+                                <div className="min-w-0">
+                                  <div className="text-xs sm:text-sm font-extrabold text-slate-800 dark:text-slate-100">
+                                    {item.nama_jurusan}
+                                  </div>
+                                  <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
+                                    {item.kode_bagian} • {item.nama_bidang_studi.replace(/^[A-F]\.\s*/, '')}
+                                    {item.nama_rumpun ? ` • ${item.nama_rumpun}` : ''}
+                                  </div>
+                                </div>
+                              </div>
 
+                              <button
+                                type="button"
+                                onClick={e => handleCopyKode(e, item)}
+                                className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-[11px] font-bold shrink-0 transition-colors cursor-pointer ${
+                                  isCopied
+                                    ? 'bg-[#4DB69A] text-white'
+                                    : 'bg-slate-100 dark:bg-slate-800 hover:bg-[#FF6B4A] hover:text-white text-slate-700 dark:text-slate-200'
+                                }`}
+                                title="Salin kode jurusan"
+                              >
+                                {isCopied ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
+                                <span>{isCopied ? 'Tersalin' : 'Salin'}</span>
+                              </button>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Bagian 2 (Bawah): Rekomendasi Bidang Studi */}
+                  <div className="pt-4 border-t border-slate-100 dark:border-slate-800 space-y-2.5">
+                    <div className="flex items-center justify-between">
+                      <h3 className="text-sm font-black text-[#1E1B4B] dark:text-white flex items-center gap-2">
+                        <Layers className="w-4 h-4 text-[#4DB69A]" />
+                        <span>Rekomendasi Bidang Studi</span>
+                      </h3>
                       <button
                         type="button"
-                        onClick={e => handleCopyKode(e, item)}
-                        className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-[11px] font-bold shrink-0 ml-2 transition-colors cursor-pointer ${
-                          isCopied
+                        onClick={() => setSelectedSection('ALL')}
+                        className={`text-[11px] font-bold px-3 py-1 rounded-full transition-colors cursor-pointer ${
+                          selectedSection === 'ALL'
                             ? 'bg-[#4DB69A] text-white'
-                            : 'bg-slate-100 dark:bg-slate-800 hover:bg-[#FF6B4A] hover:text-white text-slate-700 dark:text-slate-200'
+                            : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-emerald-50'
                         }`}
-                        title="Salin kode pendidikan"
                       >
-                        {isCopied ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
-                        <span>{isCopied ? 'Tersalin' : item.kode}</span>
+                        Semua ({totalResults})
                       </button>
                     </div>
-                  );
-                })
+
+                    {suggestedSections.length > 0 ? (
+                      <div className="divide-y divide-slate-100 dark:divide-slate-800 rounded-2xl border border-slate-200/70 dark:border-slate-800 overflow-hidden">
+                        {suggestedSections.map(s => {
+                          const isActive = selectedSection === s.kode_bagian;
+                          return (
+                            <button
+                              key={s.kode_bagian}
+                              type="button"
+                              onClick={() => setSelectedSection(isActive ? 'ALL' : s.kode_bagian)}
+                              className={`w-full flex items-center justify-between gap-3 px-3.5 py-2.5 text-left text-xs transition-colors cursor-pointer ${
+                                isActive
+                                  ? 'bg-emerald-50/90 dark:bg-emerald-950/40 text-[#0F766E] dark:text-emerald-300 font-bold'
+                                  : 'hover:bg-slate-50 dark:hover:bg-slate-800/60 text-slate-700 dark:text-slate-200 font-medium'
+                              }`}
+                            >
+                              <div className="flex items-center gap-2.5 min-w-0">
+                                <span
+                                  className={`px-2 py-0.5 rounded-lg text-[11px] font-black shrink-0 ${
+                                    isActive
+                                      ? 'bg-[#4DB69A] text-white'
+                                      : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200'
+                                  }`}
+                                >
+                                  {s.kode_bagian}
+                                </span>
+                                <span className="truncate sm:whitespace-normal">{s.nama_bidang_studi}</span>
+                              </div>
+                              <span className="shrink-0 text-[11px] font-bold text-slate-500 dark:text-slate-400">
+                                {s.count} jurusan
+                              </span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    ) : (
+                      <p className="text-xs text-slate-400 italic">
+                        Menampilkan hasil dari seluruh bidang studi.
+                      </p>
+                    )}
+                  </div>
+                </div>
+              ) : (
+                <>
+                  {/* KOLOM 1 (KIRI / FULL DI AWAL): Bidang Studi */}
+                  <div className={isInitialView ? 'lg:col-span-12 space-y-3' : 'lg:col-span-4 space-y-3'}>
+                    <div className="flex items-center justify-between px-1">
+                      <h3 className="text-base font-black text-[#1E1B4B] dark:text-white">Bidang Studi</h3>
+                      <button
+                        type="button"
+                        onClick={() => setSelectedSection('ALL')}
+                        className="text-xs font-bold px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:border-[#4DB69A] cursor-pointer"
+                      >
+                        Semua ({sections.length})
+                      </button>
+                    </div>
+
+                    <div className={isInitialView ? 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3' : 'space-y-2.5'}>
+                      {sections.map((sec, idx) => {
+                        const isActive = selectedSection === sec.kode_bagian;
+                        const badgeCls = BADGE_COLORS[idx % BADGE_COLORS.length];
+                        return (
+                          <div
+                            key={sec.kode_bagian}
+                            onClick={() => setSelectedSection(isActive ? 'ALL' : sec.kode_bagian)}
+                            className={`flex items-center justify-between p-3 rounded-2xl bg-white dark:bg-slate-900 border transition-all cursor-pointer ${
+                              isActive
+                                ? 'border-[#FF6B4A] shadow-md scale-[1.01]'
+                                : 'border-slate-200/80 dark:border-slate-800 hover:shadow-xs'
+                            }`}
+                          >
+                            <div className="flex items-center gap-3 min-w-0">
+                              <div className={`w-10 h-10 rounded-xl flex items-center justify-center font-black text-xs shrink-0 ${badgeCls}`}>
+                                {sec.kode_bagian}
+                              </div>
+                              <div className="min-w-0">
+                                <div className="text-xs font-extrabold text-slate-800 dark:text-slate-100 truncate">
+                                  {sec.nama_bidang_studi}
+                                </div>
+                                <div className="text-[11px] text-slate-500 dark:text-slate-400">
+                                  {sec.total_items} Jurusan/Prodi
+                                </div>
+                              </div>
+                            </div>
+
+                            <button
+                              type="button"
+                              className={`px-3 py-1.5 rounded-xl text-[11px] font-bold shrink-0 ml-2 transition-colors ${
+                                isActive
+                                  ? 'bg-[#FF6B4A] text-white'
+                                  : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
+                              }`}
+                            >
+                              {isActive ? 'Aktif' : 'Lihat'}
+                            </button>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  {/* Saat user memilih Bidang Studi (tanpa mengetik kata kunci): tampilkan Daftar Jurusan */}
+                  {!isInitialView && (
+                    <div className="lg:col-span-8 space-y-3">
+                      <div className="flex items-center justify-between px-1">
+                        <h3 className="text-base font-black text-[#1E1B4B] dark:text-white">
+                          Daftar Jurusan / Prodi
+                        </h3>
+                        <span className="text-xs font-bold text-slate-400">
+                          {totalResults} data
+                        </span>
+                      </div>
+
+                      <div className="space-y-2.5 max-h-[560px] overflow-y-auto pr-1">
+                        {loading ? (
+                          <div className="p-8 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col items-center justify-center">
+                            <Loader2 className="w-6 h-6 text-[#4DB69A] animate-spin mb-2" />
+                            <span className="text-xs font-bold text-slate-500">Memuat kode pendidikan...</span>
+                          </div>
+                        ) : results.length === 0 ? (
+                          <div className="p-8 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center">
+                            <p className="text-xs font-bold text-slate-500">Tidak ada jurusan/prodi.</p>
+                          </div>
+                        ) : (
+                          results.map(item => {
+                            const isCopied = copiedId === item.id;
+                            return (
+                              <div
+                                key={item.id}
+                                onClick={() => handleSelectItem(item)}
+                                className="flex items-center justify-between p-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 hover:border-[#4DB69A] hover:shadow-xs transition-all cursor-pointer"
+                              >
+                                <div className="flex items-center gap-3 min-w-0">
+                                  <div className="px-2.5 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 text-[#0F766E] dark:text-emerald-300 font-bold text-xs shrink-0 border border-emerald-200/70">
+                                    Kode: {item.kode}
+                                  </div>
+                                  <div className="min-w-0">
+                                    <div className="text-xs font-extrabold text-slate-800 dark:text-slate-100 truncate">
+                                      {item.nama_jurusan}
+                                    </div>
+                                    <div className="text-[10px] text-slate-500 dark:text-slate-400 truncate">
+                                      {item.kode_bagian} {item.nama_rumpun ? `• ${item.nama_rumpun}` : ''}
+                                      {item.kompetensi_keahlian.length > 0 ? ` • ${item.kompetensi_keahlian.length} prodi` : ''}
+                                    </div>
+                                  </div>
+                                </div>
+
+                                <button
+                                  type="button"
+                                  onClick={e => handleCopyKode(e, item)}
+                                  className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-[11px] font-bold shrink-0 ml-2 transition-colors cursor-pointer ${
+                                    isCopied
+                                      ? 'bg-[#4DB69A] text-white'
+                                      : 'bg-slate-100 dark:bg-slate-800 hover:bg-[#FF6B4A] hover:text-white text-slate-700 dark:text-slate-200'
+                                  }`}
+                                  title="Salin kode pendidikan"
+                                >
+                                  {isCopied ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
+                                  <span>{isCopied ? 'Tersalin' : item.kode}</span>
+                                </button>
+                              </div>
+                            );
+                          })
+                        )}
+                      </div>
+                    </div>
+                  )}
+                </>
               )}
             </div>
-          </div>
-        </div>
+          );
+        })()}
       </div>
 
       {/* MODAL DETAIL JURUSAN / KOMPETENSI KEAHLIAN */}

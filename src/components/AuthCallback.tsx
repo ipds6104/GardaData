@@ -48,7 +48,7 @@ export const AuthCallback: React.FC<AuthCallbackProps> = ({ onSuccess, onError }
           } else {
             window.location.href = '/';
           }
-        }, 1200);
+        }, 250);
       } else {
         setStatus('error');
         setErrorMessage(res.message || 'Gagal menyinkronkan akun pegawai dengan SSO rIDM.');
