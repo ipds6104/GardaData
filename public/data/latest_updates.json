@@ -1,5 +1,15 @@
 [
   {
+    "title": "Antarmuka Sistem",
+    "date": "3 Des 2026",
+    "desc": "Mobile layout refinements, role-gender profile avatars, and avatar popup"
+  },
+  {
+    "title": "Pembaruan Rutin",
+    "date": "3 Des 2026",
+    "desc": "Sync latest_updates.json with Kamus Komoditas popup update"
+  },
+  {
     "title": "komoditas",
     "date": "3 Des 2026",
     "desc": "Render commodity detail in cute pastel popup with mobile back and top-right arrow close"
@@ -13,15 +23,5 @@
     "title": "auth,pendidikan",
     "date": "3 Des 2026",
     "desc": "Optimize SSO callback latency and instant client-side Kode Pendidikan search + LandingPage card"
-  },
-  {
-    "title": "Pembaruan Rutin",
-    "date": "3 Des 2026",
-    "desc": "Sync latest_updates.json with new Kamus Komoditas commit"
-  },
-  {
-    "title": "Fitur Baru",
-    "date": "3 Des 2026",
-    "desc": "Add Kamus Komoditas (VPKRT-BL validation, VPKRT27 fuzzy search, Susenas 2025-2026 frequency) and secure popstate navigation"
   }
 ]
