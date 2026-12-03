@@ -1,5 +1,15 @@
 [
   {
+    "title": "komoditas",
+    "date": "3 Des 2026",
+    "desc": "Render commodity detail in cute pastel popup with mobile back and top-right arrow close"
+  },
+  {
+    "title": "Pembaruan Rutin",
+    "date": "3 Des 2026",
+    "desc": "Sync latest_updates.json with auth and Kode Pendidikan updates"
+  },
+  {
     "title": "auth,pendidikan",
     "date": "3 Des 2026",
     "desc": "Optimize SSO callback latency and instant client-side Kode Pendidikan search + LandingPage card"
@@ -13,15 +23,5 @@
     "title": "Fitur Baru",
     "date": "3 Des 2026",
     "desc": "Add Kamus Komoditas (VPKRT-BL validation, VPKRT27 fuzzy search, Susenas 2025-2026 frequency) and secure popstate navigation"
-  },
-  {
-    "title": "Pembaruan Rutin",
-    "date": "1 Des 2026",
-    "desc": "Sync latest_updates.json"
-  },
-  {
-    "title": "pendidikan",
-    "date": "1 Des 2026",
-    "desc": "Add Kode Pendidikan module with KBJI-style search, telemetry, and role access"
   }
 ]
