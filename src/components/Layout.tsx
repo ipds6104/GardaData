@@ -2,7 +2,7 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { LogOut, Settings, BookOpenCheck, Briefcase, User, Menu, X, Home, BookOpen, Map, FileEdit, Users, TrendingUp, 
   MonitorPlay, Ruler, Search, Moon, Bell, Activity, Database, WifiOff, RefreshCw, 
   MapPin, ScanLine, Award, ChevronLeft, ChevronRight, HelpCircle, Sun, Palette, Sparkles,
-  Maximize2, Minimize2, Calculator, BarChart3, ShieldCheck, GraduationCap
+  Maximize2, Minimize2, Calculator, BarChart3, ShieldCheck, GraduationCap, ShoppingCart
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { useAuth, isAhmadAuliaUser } from '../lib/auth';
@@ -160,7 +160,8 @@ export const Layout: React.FC<LayoutProps> = ({ children, currentPage = 'landing
       currentPage === 'rasionalitas-ntb' ||
       currentPage === 'kbli-2025' ||
       currentPage === 'kbji-2014' ||
-      currentPage === 'kode-pendidikan'
+      currentPage === 'kode-pendidikan' ||
+      currentPage === 'kamus-komoditas'
     ) {
       setIsSidebarCollapsed(true);
     }
@@ -170,7 +171,8 @@ export const Layout: React.FC<LayoutProps> = ({ children, currentPage = 'landing
     { id: 'lms', title: 'Learning Management System', desc: 'Pelatihan, e-learning, materi, sakernas agustus', keywords: ['lms', 'pelatihan', 'sakernas', 'susenas', 'agustus', 'materi', 'kuis', 'jadwal'] },
     ...((user?.role === 'admin' || user?.role === 'petugas' || user?.role === 'petugas_pengolahan') ? [
       { id: 'kbli-2025', title: 'KBLI 2025', desc: 'Klasifikasi Baku Lapangan Usaha Indonesia 2025 standar BPS', keywords: ['kbli', 'kbli 2025', 'konsep', 'definisi', 'lapangan usaha', 'se2026', 'sektor', 'industri'] },
-      { id: 'kbji-2014', title: 'KBJI 2026', desc: 'Klasifikasi Baku Jabatan Indonesia 2026 konsep dan definisi tugas', keywords: ['kbji', 'kbji 2026', 'jabatan', 'pekerjaan', 'profesi', 'tugas', 'fungsi', 'mempawah'] }
+      { id: 'kbji-2014', title: 'KBJI 2026', desc: 'Klasifikasi Baku Jabatan Indonesia 2026 konsep dan definisi tugas', keywords: ['kbji', 'kbji 2026', 'jabatan', 'pekerjaan', 'profesi', 'tugas', 'fungsi', 'mempawah'] },
+      { id: 'kamus-komoditas', title: 'Kamus Komoditas', desc: 'Validasi konsistensi VPKRT-BL dan pencarian fuzzy komoditas VPKRT27-LK & VPKRT27-S', keywords: ['kamus', 'komoditas', 'vpkrt', 'vpkrt27', 'validasi', 'konsistensi', 'makanan', 'non makanan', 'kode kualitas', 'merek'] }
     ] : []),
     ...((user?.role && user.role !== 'tamu') ? [
       { id: 'kode-pendidikan', title: 'Kode Pendidikan', desc: 'Klasifikasi Kode Pendidikan Menurut Bidang Studi Sakernas Agustus 2025', keywords: ['pendidikan', 'kode pendidikan', 'jurusan', 'prodi', 'sma', 'smk', 'kuliah', 'sarjana', 'diploma', 'toga'] }
@@ -242,7 +244,8 @@ export const Layout: React.FC<LayoutProps> = ({ children, currentPage = 'landing
       items: [
         ...((user?.role === 'admin' || user?.role === 'petugas' || user?.role === 'petugas_pengolahan') ? [
           { id: 'kbli-2025', label: 'KBLI 2025', icon: BookOpenCheck },
-          { id: 'kbji-2014', label: 'KBJI 2026', icon: Briefcase }
+          { id: 'kbji-2014', label: 'KBJI 2026', icon: Briefcase },
+          { id: 'kamus-komoditas', label: 'Kamus Komoditas', icon: ShoppingCart }
         ] : []),
         ...((user?.role && user.role !== 'tamu') ? [
           { id: 'kode-pendidikan', label: 'Kode Pendidikan', icon: GraduationCap }

@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useState, useEffect, Suspense, lazy } from 'react';
+import { useState, useEffect, useCallback, Suspense, lazy } from 'react';
 import { Loader2, ScanLine, Award, LogIn } from 'lucide-react';
 import { AuthProvider, useAuth } from './lib/auth';
 import { Layout } from './components/Layout';
@@ -12,6 +12,7 @@ const ClassificationModule = lazy(() => import('./components/ClassificationModul
 const Kbli2025Module = lazy(() => import('./components/pendataan/Kbli2025Module').then(m => ({ default: m.Kbli2025Module })));
 const Kbji2014Module = lazy(() => import('./components/pendataan/Kbji2014Module').then(m => ({ default: m.Kbji2014Module })));
 const KodePendidikanModule = lazy(() => import('./components/pendataan/KodePendidikanModule').then(m => ({ default: m.KodePendidikanModule })));
+const KamusKomoditasModule = lazy(() => import('./components/pendataan/KamusKomoditasModule').then(m => ({ default: m.KamusKomoditasModule })));
 const InfrastructureModule = lazy(() => import('./components/InfrastructureModule').then(m => ({ default: m.InfrastructureModule })));
 const BuildingAreaModule = lazy(() => import('./components/BuildingAreaModule').then(m => ({ default: m.BuildingAreaModule })));
 const AdminBuildingDashboard = lazy(() => import('./components/AdminBuildingDashboard').then(m => ({ default: m.AdminBuildingDashboard })));
@@ -41,6 +42,7 @@ const VALID_PAGES = new Set([
   'kbli-2025',
   'kbji-2014',
   'kode-pendidikan',
+  'kamus-komoditas',
   'kbli-kbji',
   'building-area',
   'imputation',
@@ -120,6 +122,85 @@ function AppContent() {
       trackPageView(currentPage, user);
     }
   }, [currentPage, user]);
+
+  const canAccessPage = useCallback((page: string, currentUser: typeof user): boolean => {
+    if (!currentUser) return false;
+    if (currentUser.role === 'pengunjung') {
+      return page === 'landing' || page === 'visitor-dashboard';
+    }
+    if (page === 'kbli-2025' || page === 'kbji-2014' || page === 'kamus-komoditas') {
+      return currentUser.role === 'admin' || currentUser.role === 'petugas' || currentUser.role === 'petugas_pengolahan';
+    }
+    if (page === 'peta-responden-se2026' || page === 'rasionalitas-ntb') {
+      return currentUser.role === 'admin' || currentUser.role === 'petugas_pengolahan';
+    }
+    if (page === 'admin-sls' || page === 'identifikasi-sls' || page === 'penilaian-mitra') {
+      return currentUser.role === 'admin';
+    }
+    if (page === 'analytics-ahmad') {
+      return isAhmadAuliaUser(currentUser);
+    }
+    if (page === 'backup-system') {
+      return isAhmadAuliaUser(currentUser) || currentUser.role === 'admin';
+    }
+    return VALID_PAGES.has(page);
+  }, []);
+
+  const navigateToPage = useCallback((nextPage: string) => {
+    if (!VALID_PAGES.has(nextPage)) return;
+    if (user && !canAccessPage(nextPage, user)) {
+      setCurrentPage('landing');
+      try {
+        window.history.replaceState({ gardaPage: 'landing' }, '');
+      } catch {}
+      return;
+    }
+    setCurrentPage(prev => {
+      if (prev !== nextPage) {
+        try {
+          window.history.pushState({ gardaPage: nextPage }, '');
+        } catch {}
+      }
+      return nextPage;
+    });
+  }, [user, canAccessPage]);
+
+  useEffect(() => {
+    if (!user) return;
+    try {
+      const st = window.history.state;
+      if (!st || typeof st.gardaPage !== 'string' || !VALID_PAGES.has(st.gardaPage)) {
+        window.history.replaceState({ gardaPage: currentPage }, '');
+      }
+    } catch {}
+  }, [user, currentPage]);
+
+  useEffect(() => {
+    const handlePopState = (event: PopStateEvent) => {
+      const st = event.state;
+      if (!user) {
+        setCurrentPage('landing');
+        return;
+      }
+      // Jika masih berada di dalam sub-navigasi internal Kamus Komoditas, biarkan modul menanganinya
+      if (st && st.gardaPage === 'kamus-komoditas' && st.kamusInternal && currentPage === 'kamus-komoditas') {
+        return;
+      }
+      if (st && typeof st.gardaPage === 'string' && VALID_PAGES.has(st.gardaPage)) {
+        if (canAccessPage(st.gardaPage, user)) {
+          setCurrentPage(st.gardaPage);
+        } else {
+          // Proteksi keamanan: tolak navigasi history jika role tidak berhak
+          setCurrentPage('landing');
+          try {
+            window.history.replaceState({ gardaPage: 'landing' }, '');
+          } catch {}
+        }
+      }
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, [user, currentPage, canAccessPage]);
 
   useEffect(() => {
     if (!user) return;
@@ -314,6 +395,22 @@ function AppContent() {
           );
         }
         return <KodePendidikanModule onBack={() => setCurrentPage('landing')} />;
+      case 'kamus-komoditas':
+        if (user?.role !== 'admin' && user?.role !== 'petugas' && user?.role !== 'petugas_pengolahan') {
+          return (
+            <div className="min-h-[50vh] flex flex-col items-center justify-center text-center p-6">
+              <h2 className="text-xl font-black text-slate-800 dark:text-white tracking-tight">Akses Ditolak</h2>
+              <p className="text-sm text-slate-500 mt-2">Halaman Kamus Komoditas hanya dapat diakses oleh Petugas Pendataan, Petugas Pengolahan, dan Administrator.</p>
+              <button 
+                onClick={() => setCurrentPage('landing')} 
+                className="mt-4 px-5 py-2.5 bg-primary-600 hover:bg-primary-700 text-white rounded-xl text-xs font-bold transition-all shadow-md"
+              >
+                Kembali ke Beranda
+              </button>
+            </div>
+          );
+        }
+        return <KamusKomoditasModule onBack={() => setCurrentPage('landing')} />;
       case 'kbli-kbji':
         return <ClassificationModule onBack={() => setCurrentPage('landing')} />;
       case 'infrastructure':
@@ -467,12 +564,12 @@ function AppContent() {
         if (user.role === 'pengunjung') {
           return <VisitorDashboard />;
         }
-        return <LandingPage onNavigate={setCurrentPage} />;
+        return <LandingPage onNavigate={navigateToPage} />;
     }
   };
 
   return (
-    <Layout currentPage={currentPage} onNavigate={setCurrentPage}>
+    <Layout currentPage={currentPage} onNavigate={navigateToPage}>
       <Suspense fallback={<div className="flex items-center justify-center min-h-[50vh]"><Loader2 className="w-10 h-10 animate-spin text-primary-600" /></div>}>
         {renderContent()}
       </Suspense>

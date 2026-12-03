@@ -3,7 +3,7 @@ import {
   BookOpen, BookOpenCheck, Briefcase, Ruler, Map, FileEdit, Users, 
   TrendingUp, MonitorPlay, ArrowRight, Activity, MapPin, ScanLine, 
   Award, Calculator, BarChart3, ShieldCheck, LayoutGrid, List, 
-  SlidersHorizontal, Check, Eye, EyeOff, X, Sparkles
+  SlidersHorizontal, Check, Eye, EyeOff, X, Sparkles, ShoppingCart
 } from 'lucide-react';
 import { useAuth, isAhmadAuliaUser } from '../lib/auth';
 
@@ -142,6 +142,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate }) => {
     { id: 'lms', name: 'Learning Management System', desc: 'Pelatihan & Kuis' },
     { id: 'kbli-2025', name: 'KBLI 2025', desc: 'Klasifikasi Baku Lapangan Usaha' },
     { id: 'kbji-2014', name: 'KBJI 2026', desc: 'Klasifikasi Baku Jabatan Indonesia' },
+    { id: 'kamus-komoditas', name: 'Kamus Komoditas', desc: 'Validasi VPKRT-BL & Pencarian Fuzzy VPKRT27' },
     { id: 'imputation', name: 'Imputasi Susenas-Seruti', desc: 'Panduan batas nilai lapangan' },
     { id: 'infrastructure', name: 'Infrastruktur Desa', desc: 'Monitoring infrastruktur desa' },
     { id: 'monitoring', name: 'Dashboad Monitoing', desc: 'Pantau akumulasi progres lapangan' },
@@ -404,6 +405,27 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate }) => {
                       iconColor="text-emerald-600 dark:text-emerald-400"
                       bgColor="bg-emerald-50"
                       onClick={() => onNavigate('kbji-2014')}
+                    />
+                  )
+                )}
+                {isAppVisible('kamus-komoditas') && (
+                  viewMode === 'card' ? (
+                    <FeatureCard
+                      title="Kamus Komoditas"
+                      description="Validasi konsistensi karakteristik ruta VPKRT-BL dan pencarian fuzzy komoditas VPKRT27-LK & VPKRT27-S."
+                      icon={ShoppingCart}
+                      iconColor="text-purple-600 dark:text-purple-400"
+                      bgColor="bg-purple-50"
+                      onClick={() => onNavigate('kamus-komoditas')}
+                    />
+                  ) : (
+                    <FeatureListItem
+                      title="Kamus Komoditas"
+                      description="Validasi konsistensi karakteristik ruta VPKRT-BL dan pencarian fuzzy komoditas VPKRT27-LK & VPKRT27-S."
+                      icon={ShoppingCart}
+                      iconColor="text-purple-600 dark:text-purple-400"
+                      bgColor="bg-purple-50"
+                      onClick={() => onNavigate('kamus-komoditas')}
                     />
                   )
                 )}
