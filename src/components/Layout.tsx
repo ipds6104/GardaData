@@ -2,13 +2,65 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { LogOut, Settings, BookOpenCheck, Briefcase, User, Menu, X, Home, BookOpen, Map, FileEdit, Users, TrendingUp, 
   MonitorPlay, Ruler, Search, Moon, Bell, Activity, Database, WifiOff, RefreshCw, 
   MapPin, ScanLine, Award, ChevronLeft, ChevronRight, HelpCircle, Sun, Palette, Sparkles,
-  Maximize2, Minimize2, Calculator, BarChart3, ShieldCheck, GraduationCap, ShoppingCart
+  Maximize2, Minimize2, Calculator, BarChart3, ShieldCheck, GraduationCap, ShoppingCart, ZoomIn
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { useAuth, isAhmadAuliaUser } from '../lib/auth';
 import { useTheme, PRESET_LIST } from '../lib/theme';
 import { ThemeSelector } from './ThemeSelector';
 import { clearAppCacheAndReload } from '../lib/pwaUpdater';
+import avatarPr from '../assets/avatar-pr.jpg';
+import avatarLk from '../assets/avatar-lk.jpg';
+import avatarPetugas from '../assets/avatar-petugas.jpg';
+
+const PEGAWAI_JK_BY_USERNAME: Record<string, 'LK' | 'PR'> = {
+  munawir: 'LK',
+  'abdul.karim': 'LK',
+  supandi: 'LK',
+  'sy.apriani': 'PR',
+  firmansyah2: 'LK',
+  alhaq: 'LK',
+  'arief.yuandi': 'LK',
+  'yulfi.ramanda': 'LK',
+  arinif: 'PR',
+  listiojati: 'LK',
+  'sarah.pratiwi': 'PR',
+  'wantri.mukti': 'PR',
+  'safira.nurrosyid': 'PR',
+  'najia.helmiah': 'PR',
+  allersilaban: 'LK',
+  ihzakarunia: 'LK',
+  'ahmad.aulia': 'LK',
+  ahmadaulia: 'LK',
+  'sukma.andini': 'PR',
+  'vaya.difa': 'PR',
+  'arsita.indah': 'PR',
+  mullahrifky: 'LK',
+  'vaniya.dewi': 'PR',
+  akmabatrisyia: 'PR',
+  claralagum: 'PR',
+  'muh.adwin': 'LK',
+  'iskandar-pppk': 'LK',
+  'haddadsaputra-pppk': 'LK',
+  'rizakurniawan-pppk': 'LK'
+};
+
+function getProfileAvatar(user: { role?: string | null; nip?: string; username?: string } | null): string | null {
+  if (!user) return null;
+  if (user.role === 'petugas' || user.role === 'petugas_pengolahan') {
+    return avatarPetugas;
+  }
+  const cleanNip = (user.nip || '').replace(/\D/g, '');
+  if (cleanNip.length === 18) {
+    if (cleanNip[14] === '2') return avatarPr;
+    if (cleanNip[14] === '1') return avatarLk;
+  }
+  const uname = (user.username || '').trim().toLowerCase();
+  const jk = PEGAWAI_JK_BY_USERNAME[uname];
+  if (jk === 'PR') return avatarPr;
+  if (jk === 'LK') return avatarLk;
+  return user.role === 'admin' ? avatarLk : null;
+}
 
 interface LayoutProps {
   children: React.ReactNode;
@@ -18,6 +70,7 @@ interface LayoutProps {
 
 export const Layout: React.FC<LayoutProps> = ({ children, currentPage = 'landing', onNavigate }) => {
   const { user, logout } = useAuth();
+  const profileAvatar = useMemo(() => getProfileAvatar(user), [user]);
   const { preset, setPreset, presetInfo, mode, toggleMode } = useTheme();
 
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
@@ -27,6 +80,7 @@ export const Layout: React.FC<LayoutProps> = ({ children, currentPage = 'landing
   const [showHelpModal, setShowHelpModal] = useState(false);
   const [isFeatureFullscreen, setIsFeatureFullscreen] = useState(false);
   const [showUserMenu, setShowUserMenu] = useState(false);
+  const [showProfilePhotoModal, setShowProfilePhotoModal] = useState(false);
   const userMenuRef = React.useRef<HTMLDivElement>(null);
 
   const getGreeting = (fullName?: string) => {
@@ -56,6 +110,35 @@ export const Layout: React.FC<LayoutProps> = ({ children, currentPage = 'landing
       document.removeEventListener('mousedown', handleClickOutside);
     };
   }, [showUserMenu]);
+
+  useEffect(() => {
+    if (!showProfilePhotoModal) return;
+
+    let closedByPopState = false;
+    window.history.pushState({ gardaProfilePhotoModal: true }, '');
+
+    const handlePopState = () => {
+      closedByPopState = true;
+      setShowProfilePhotoModal(false);
+    };
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setShowProfilePhotoModal(false);
+      }
+    };
+
+    window.addEventListener('popstate', handlePopState);
+    window.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      window.removeEventListener('popstate', handlePopState);
+      window.removeEventListener('keydown', handleKeyDown);
+      if (!closedByPopState && window.history.state?.gardaProfilePhotoModal) {
+        window.history.back();
+      }
+    };
+  }, [showProfilePhotoModal]);
 
   const toggleSidebarCollapse = () => {
     setIsSidebarCollapsed(prev => {
@@ -928,8 +1011,12 @@ export const Layout: React.FC<LayoutProps> = ({ children, currentPage = 'landing
                   className="flex items-center gap-2.5 px-2 py-1 rounded-2xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer group"
                   title="Klik profil untuk melihat NIP, Role & Logout"
                 >
-                  <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-primary-600 to-secondary-500 flex items-center justify-center text-white shrink-0 shadow-xs ring-2 ring-primary-100 dark:ring-primary-900/40 group-hover:scale-105 transition-transform">
-                    <User className="w-4 h-4" />
+                  <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-primary-600 to-secondary-500 flex items-center justify-center text-white shrink-0 shadow-xs ring-2 ring-primary-100 dark:ring-primary-900/40 group-hover:scale-105 transition-transform overflow-hidden">
+                    {profileAvatar ? (
+                      <img src={profileAvatar} alt={user.name || user.username} className="w-full h-full object-cover object-top" />
+                    ) : (
+                      <User className="w-4 h-4" />
+                    )}
                   </div>
                   <div className="hidden sm:flex flex-col text-left">
                     <span className="text-xs font-black text-slate-800 dark:text-slate-100 leading-tight">
@@ -952,9 +1039,26 @@ export const Layout: React.FC<LayoutProps> = ({ children, currentPage = 'landing
                       className="absolute right-0 top-full mt-2 w-64 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl p-4 z-50 space-y-3"
                     >
                       <div className="flex items-center gap-3 pb-3 border-b border-slate-100 dark:border-slate-800">
-                        <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-primary-600 to-secondary-500 flex items-center justify-center text-white shrink-0 shadow-xs font-black text-sm">
-                          {(user.name || user.username || 'U').charAt(0).toUpperCase()}
-                        </div>
+                        {profileAvatar ? (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setShowUserMenu(false);
+                              setShowProfilePhotoModal(true);
+                            }}
+                            title="Klik untuk melihat foto profil"
+                            className="relative w-12 h-12 rounded-full bg-gradient-to-tr from-primary-600 to-secondary-500 flex items-center justify-center text-white shrink-0 shadow-sm ring-2 ring-primary-100 dark:ring-primary-900/40 hover:ring-primary-400 dark:hover:ring-primary-500 transition-all overflow-hidden cursor-pointer group/avatar"
+                          >
+                            <img src={profileAvatar} alt={user.name || user.username} className="w-full h-full object-cover object-top group-hover/avatar:scale-105 transition-transform" />
+                            <span className="absolute inset-0 bg-slate-900/0 group-hover/avatar:bg-slate-900/25 flex items-center justify-center transition-colors">
+                              <ZoomIn className="w-4 h-4 text-white opacity-0 group-hover/avatar:opacity-100 transition-opacity drop-shadow" />
+                            </span>
+                          </button>
+                        ) : (
+                          <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-primary-600 to-secondary-500 flex items-center justify-center text-white shrink-0 shadow-xs font-black text-sm overflow-hidden">
+                            {(user.name || user.username || 'U').charAt(0).toUpperCase()}
+                          </div>
+                        )}
                         <div className="min-w-0">
                           <h4 className="text-sm font-black text-slate-900 dark:text-slate-100 truncate">
                             {user.name || user.username}
@@ -972,18 +1076,33 @@ export const Layout: React.FC<LayoutProps> = ({ children, currentPage = 'landing
                         </div>
                       </div>
 
-                      {/* Logout Button */}
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setShowUserMenu(false);
-                          logout();
-                        }}
-                        className="w-full flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-2xl text-xs font-bold text-rose-600 bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/40 dark:hover:bg-rose-950/70 dark:text-rose-300 transition-colors cursor-pointer"
-                      >
-                        <LogOut className="w-4 h-4" />
-                        <span>Keluar (Logout)</span>
-                      </button>
+                      {/* View Photo & Logout Buttons */}
+                      <div className="space-y-1.5">
+                        {profileAvatar && (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setShowUserMenu(false);
+                              setShowProfilePhotoModal(true);
+                            }}
+                            className="w-full flex items-center justify-center gap-2 px-3.5 py-2 rounded-2xl text-xs font-bold text-primary-700 bg-primary-50 hover:bg-primary-100 dark:bg-primary-950/40 dark:hover:bg-primary-950/70 dark:text-primary-300 transition-colors cursor-pointer"
+                          >
+                            <ZoomIn className="w-4 h-4" />
+                            <span>Lihat Foto Profil</span>
+                          </button>
+                        )}
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setShowUserMenu(false);
+                            logout();
+                          }}
+                          className="w-full flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-2xl text-xs font-bold text-rose-600 bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/40 dark:hover:bg-rose-950/70 dark:text-rose-300 transition-colors cursor-pointer"
+                        >
+                          <LogOut className="w-4 h-4" />
+                          <span>Keluar (Logout)</span>
+                        </button>
+                      </div>
                     </motion.div>
                   )}
                 </AnimatePresence>
@@ -1034,6 +1153,65 @@ export const Layout: React.FC<LayoutProps> = ({ children, currentPage = 'landing
           );
         })()}
       </div>
+
+      {/* Profile Photo Pop-up Modal */}
+      <AnimatePresence>
+        {showProfilePhotoModal && user && profileAvatar && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setShowProfilePhotoModal(false)}
+              className="fixed inset-0 bg-slate-950/75 backdrop-blur-sm transition-opacity"
+            />
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9, y: 12 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.9, y: 12 }}
+              transition={{ type: 'spring', stiffness: 320, damping: 26 }}
+              className="relative bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200/80 dark:border-slate-800 max-w-xs sm:max-w-sm w-full overflow-hidden z-10"
+            >
+              <button
+                type="button"
+                onClick={() => setShowProfilePhotoModal(false)}
+                aria-label="Tutup foto profil"
+                className="absolute top-3 right-3 z-20 p-2 rounded-full bg-slate-900/55 hover:bg-slate-900/80 text-white backdrop-blur-xs transition-colors cursor-pointer shadow-md"
+              >
+                <X className="w-4 h-4" />
+              </button>
+
+              <div className="relative bg-slate-100 dark:bg-slate-950">
+                <img
+                  src={profileAvatar}
+                  alt={user.name || user.username}
+                  className="w-full max-h-[68vh] object-cover object-top select-none"
+                />
+              </div>
+
+              <div className="p-4 flex items-center justify-between gap-3 bg-white dark:bg-slate-900 border-t border-slate-100 dark:border-slate-800">
+                <div className="min-w-0">
+                  <h3 className="text-sm font-black text-slate-900 dark:text-slate-100 truncate">
+                    {user.name || user.username}
+                  </h3>
+                  {user.nip ? (
+                    <p className="text-[11px] font-mono font-medium text-slate-500 dark:text-slate-400 truncate">
+                      NIP. {user.nip}
+                    </p>
+                  ) : (
+                    <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400 truncate">
+                      @{user.username}
+                    </p>
+                  )}
+                </div>
+                <span className="shrink-0 inline-flex items-center px-2.5 py-1 rounded-lg text-[10px] font-extrabold bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border border-blue-200/60 dark:border-blue-800 uppercase tracking-wider">
+                  {user.role === 'admin' ? 'ADMIN SSO' : user.role}
+                </span>
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
 
       {/* Help & Guide Modal Dialog */}
       <AnimatePresence>

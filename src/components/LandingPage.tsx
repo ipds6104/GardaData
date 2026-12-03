@@ -155,40 +155,53 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate }) => {
   ];
 
   return (
-    <div className="space-y-8">
-      {/* Hero Banner - Lightweight, GPU-friendly gradient & smooth dark mode */}
-      <div className="bg-gradient-to-br from-primary-50 via-white to-secondary-50 dark:from-slate-900 dark:via-slate-850 dark:via-slate-800/90 dark:to-slate-900 rounded-[2.5rem] p-8 md:p-14 lg:p-16 relative overflow-hidden flex flex-col md:flex-row items-center justify-between min-h-[400px] shadow-md border border-primary-100/90 dark:border-slate-800">
+    <div className="space-y-5 md:space-y-8">
+      {/* Hero Banner - Compact & aesthetic on mobile, spacious on desktop */}
+      <div className="bg-gradient-to-br from-primary-50 via-white to-secondary-50 dark:from-slate-900 dark:via-slate-850 dark:via-slate-800/90 dark:to-slate-900 rounded-3xl md:rounded-[2.5rem] p-5 sm:p-7 md:p-14 lg:p-16 relative overflow-hidden flex flex-col md:flex-row items-center justify-between md:min-h-[400px] shadow-md border border-primary-100/90 dark:border-slate-800">
         
         {/* Subtle decorative background */}
-        <div className="absolute top-0 right-0 w-80 h-80 bg-primary-100/40 dark:bg-primary-900/10 rounded-full pointer-events-none -mr-16 -mt-16"></div>
-        <div className="absolute bottom-0 left-0 w-72 h-72 bg-secondary-100/35 dark:bg-secondary-900/10 rounded-full pointer-events-none -ml-16 -mb-16"></div>
+        <div className="absolute top-0 right-0 w-48 h-48 md:w-80 md:h-80 bg-primary-100/40 dark:bg-primary-900/10 rounded-full pointer-events-none -mr-12 -mt-12 md:-mr-16 md:-mt-16"></div>
+        <div className="absolute bottom-0 left-0 w-44 h-44 md:w-72 md:h-72 bg-secondary-100/35 dark:bg-secondary-900/10 rounded-full pointer-events-none -ml-12 -mb-12 md:-ml-16 md:-mb-16"></div>
 
         {/* Left Column (Text & Quote) */}
-        <div className="relative z-10 flex flex-col items-start text-left space-y-6 w-full md:w-1/2 max-w-xl mx-auto md:mx-0">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white dark:bg-slate-800 text-primary-700 dark:text-primary-300 text-xs font-black uppercase tracking-wider border border-primary-200 dark:border-slate-700 shadow-xs">
-            <span className="w-2 h-2 rounded-full bg-primary-500 animate-pulse"></span>
-            BPS Kabupaten Mempawah
+        <div className="relative z-10 flex flex-col items-start text-left space-y-3.5 md:space-y-6 w-full md:w-1/2 max-w-xl mx-auto md:mx-0">
+          <div className="w-full flex items-center justify-between gap-3">
+            <div className="inline-flex items-center gap-2 px-3 py-1 md:px-3.5 md:py-1.5 rounded-full bg-white dark:bg-slate-800 text-primary-700 dark:text-primary-300 text-[10px] md:text-xs font-black uppercase tracking-wider border border-primary-200 dark:border-slate-700 shadow-xs">
+              <span className="w-2 h-2 rounded-full bg-primary-500 animate-pulse"></span>
+              BPS Kabupaten Mempawah
+            </div>
+
+            {/* Compact Logo for Mobile Top-Right */}
+            <img
+              src="/logo.png"
+              alt="Garda Data Logo"
+              className="md:hidden w-auto h-12 object-contain drop-shadow-sm shrink-0"
+              onError={(e) => {
+                e.currentTarget.style.display = 'none';
+              }}
+            />
           </div>
 
-          <h1 className="text-slate-800 dark:text-slate-100 text-[26px] sm:text-3xl md:text-4xl lg:text-5xl leading-[1.25] font-serif font-bold tracking-tight break-words hyphens-auto">
-            Portal Integrasi Menjaga Kualitas Data & <br className="hidden md:block" />
-            <span className="bg-clip-text text-transparent bg-gradient-to-r from-primary-600 to-secondary-600 dark:from-primary-400 dark:to-secondary-400 italic block mt-1 md:mt-0 md:inline">
-              Akuntabilitas Proses Pendataan
+          <h1 className="text-slate-800 dark:text-slate-100 text-[21px] sm:text-3xl md:text-4xl lg:text-5xl leading-[1.28] md:leading-[1.25] font-serif font-bold tracking-tight">
+            Portal Integrasi Menjaga Kualitas Data{' '}
+            <br className="hidden md:block" />
+            <span className="bg-clip-text text-transparent bg-gradient-to-r from-primary-600 to-secondary-600 dark:from-primary-400 dark:to-secondary-400 italic inline">
+              &amp; Akuntabilitas Proses Pendataan
             </span>
           </h1>
 
-          <div className="p-4 rounded-2xl bg-white/90 dark:bg-slate-800/90 border border-primary-100 dark:border-slate-700 max-w-md shadow-2xs space-y-1">
-            <p className="text-slate-600 dark:text-slate-300 text-xs md:text-sm leading-relaxed italic font-serif">
+          <div className="w-full p-3 md:p-4 rounded-2xl bg-white/90 dark:bg-slate-800/90 border border-primary-100 dark:border-slate-700 max-w-md shadow-2xs space-y-1">
+            <p className="text-slate-600 dark:text-slate-300 text-[11px] sm:text-xs md:text-sm leading-relaxed italic font-serif">
               "Kesempurnaan tidak datang dengan sendirinya. Kesempurnaan harus diupayakan."
             </p>
-            <span className="font-bold not-italic block text-xs text-slate-800 dark:text-slate-200 tracking-tight">
+            <span className="font-bold not-italic block text-[11px] md:text-xs text-slate-800 dark:text-slate-200 tracking-tight">
               — Prof. Dr. Ing. B.J. Habibie
             </span>
           </div>
         </div>
 
-        {/* Right Column (Logo) */}
-        <div className="relative z-10 w-full md:w-1/2 flex justify-center md:justify-end mt-10 md:mt-0">
+        {/* Right Column (Desktop & Tablet Logo) */}
+        <div className="hidden md:flex relative z-10 w-full md:w-1/2 justify-center md:justify-end mt-10 md:mt-0">
           <div className="relative flex items-center justify-center p-4">
             <img 
               src="/logo.png" 

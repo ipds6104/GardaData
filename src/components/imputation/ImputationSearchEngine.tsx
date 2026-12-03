@@ -232,38 +232,38 @@ export const ImputationSearchEngine: React.FC = () => {
   };
 
   return (
-    <div className="max-w-5xl mx-auto space-y-12 pb-24">
+    <div className="max-w-5xl mx-auto space-y-6 md:space-y-10 pb-20 md:pb-24">
       {/* Hero Search Area */}
-      <div className="text-center space-y-8">
+      <div className="text-center space-y-4 sm:space-y-6 md:space-y-8">
         <h1 className="text-2xl sm:text-4xl md:text-6xl font-black text-slate-900 tracking-tight">
           Cari <span className="text-primary-500">Imputasi</span>
         </h1>
         <div className="relative max-w-3xl mx-auto group">
-          <div className="absolute inset-0 bg-primary-500 rounded-[2rem] blur-xl opacity-20 group-hover:opacity-30 transition-opacity"></div>
-          <div className="relative bg-white border-2 border-slate-100 rounded-[2rem] p-4 flex items-center shadow-lg focus-within:border-primary-500 transition-colors">
-            <Search className="w-8 h-8 text-primary-500 ml-4 shrink-0" />
-              <input
+          <div className="absolute inset-0 bg-primary-500 rounded-2xl md:rounded-[2rem] blur-xl opacity-15 group-hover:opacity-25 transition-opacity"></div>
+          <div className="relative bg-white border-2 border-slate-100 rounded-2xl md:rounded-[2rem] p-2 sm:p-3 md:p-4 flex items-center shadow-lg focus-within:border-primary-500 transition-colors">
+            <Search className="w-5 h-5 sm:w-6 sm:h-6 md:w-8 md:h-8 text-primary-500 ml-2.5 sm:ml-4 shrink-0" />
+            <input
               type="text"
-              className="w-full bg-transparent px-6 py-4 text-xl font-bold text-slate-900 outline-none placeholder:text-slate-300 placeholder:font-medium"
+              className="w-full bg-transparent px-3 sm:px-5 py-2 sm:py-3 md:py-4 text-sm sm:text-base md:text-xl font-bold text-slate-900 outline-none placeholder:text-slate-300 placeholder:font-medium"
               placeholder="Cari rubini, listrik, pkh, wajib imputasi..."
               value={query}
               onChange={(e) => setQuery(e.target.value)}
             />
             {query && (
-              <button onClick={() => setQuery('')} className="p-4 text-slate-400 hover:text-slate-600">
-                <X className="w-6 h-6" />
+              <button onClick={() => setQuery('')} className="p-2 sm:p-3 md:p-4 text-slate-400 hover:text-slate-600 shrink-0">
+                <X className="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6" />
               </button>
             )}
           </div>
         </div>
 
         {/* Quick Categories */}
-        <div className="flex gap-2 overflow-x-auto pb-3 w-full justify-start sm:justify-center scrollbar-none snap-x whitespace-nowrap px-4">
+        <div className="flex flex-wrap gap-1.5 sm:gap-2 pb-1 w-full justify-center px-1 sm:px-4">
           {CATEGORIES.map(cat => (
             <button
               key={cat}
               onClick={() => setActiveCategory(cat)}
-              className={`px-5 py-2 rounded-full text-xs font-black uppercase tracking-widest transition-all border shrink-0 snap-align-start ${
+              className={`px-3.5 sm:px-5 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-xs font-black uppercase tracking-wider sm:tracking-widest transition-all border shrink-0 ${
                 activeCategory === cat 
                 ? 'bg-slate-800 text-white border-slate-800 shadow-md' 
                 : 'bg-white text-slate-500 border-slate-200 hover:border-slate-400 hover:bg-slate-50'
@@ -282,7 +282,7 @@ export const ImputationSearchEngine: React.FC = () => {
           
           {/* Multi-Item Simulation Box (Modern Vibrant Emerald Green Theme) */}
           {['BPJS', 'BOS', 'MBG'].includes(activeCategory) && (
-            <div className="bg-gradient-to-br from-emerald-500/5 via-white to-teal-500/5 rounded-3xl p-5 sm:p-7 mb-8 border-2 border-emerald-500/20 shadow-xl shadow-emerald-500/5 space-y-6">
+            <div className="bg-gradient-to-br from-emerald-500/5 via-white to-teal-500/5 rounded-3xl p-4 sm:p-7 mb-6 sm:mb-8 border-2 border-emerald-500/20 shadow-xl shadow-emerald-500/5 space-y-4 sm:space-y-6">
               
               {/* Header Box */}
               <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 border-b border-emerald-100/80 pb-4">

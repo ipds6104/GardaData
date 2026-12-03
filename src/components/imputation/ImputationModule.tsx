@@ -49,19 +49,19 @@ export const ImputationModule: React.FC<ImputationModuleProps> = ({ onBack }) =>
   }, []);
 
   return (
-    <div className="min-h-screen bg-slate-50 p-4 md:p-8">
-      <div className="max-w-7xl mx-auto space-y-8">
+    <div className="min-h-screen bg-slate-50 p-3 sm:p-5 md:p-8">
+      <div className="max-w-7xl mx-auto space-y-5 sm:space-y-8">
         {/* Header */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-4">
           <button
             onClick={onBack}
-            className="flex items-center gap-2 text-slate-500 hover:text-primary-600 transition-colors font-semibold group w-fit"
+            className="flex items-center gap-1.5 sm:gap-2 text-slate-500 hover:text-primary-600 transition-colors font-semibold text-sm group w-fit"
           >
-            <ChevronLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform" />
+            <ChevronLeft className="w-4 h-4 sm:w-5 sm:h-5 group-hover:-translate-x-1 transition-transform" />
             Kembali
           </button>
           
-          <div className="flex flex-col sm:flex-row items-center gap-4">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-4">
             {isOffline && (
               <div className="flex items-center gap-2 bg-slate-200 text-slate-600 px-4 py-2 rounded-full text-xs font-bold uppercase tracking-widest">
                 <WifiOff className="w-4 h-4" /> Mode Offline
